@@ -1,0 +1,98 @@
+###############################################################################
+# Name: <REDACTED>    ID: <REDACTED>
+#
+# bubble.ys - sort a block of 8-byte integers in place, ascending order.
+#
+# Implements  void bubble_sort(long *data, long count)  from examples.c:
+#     long *i, *last;
+#     for (last = data + count - 1; last > data; last--)
+#         for (i = data; i < last; i++)
+#             if (*(i+1) < *i) { long t = *(i+1); *(i+1) = *i; *i = t; }
+#
+# Calling convention: data in %rdi, count in %rsi, no return value.  The
+# function uses the callee-save registers %rbx (data), %rbp (last) and
+# %r12 (i); all three are pushed on entry and popped on exit so the caller
+# sees them unchanged, and %rsp is restored.  Only the count words starting at
+# data are written, so no other memory location is modified.
+#
+# Y86-64 has no multiply instruction, so the pointer `last = data+count-1`
+# is built by adding 8 exactly count-1 times instead of scaling the index.
+# The loop structure and the swap test are otherwise identical to the C code.
+###############################################################################
+
+	.pos 0
+	irmovq stack, %rsp		# Set up the stack pointer
+	call main			# Execute the main program
+	halt				# Terminate
+
+# The six-element block that has to end up sorted in place
+	.align 8
+array:
+	.quad 0xbca
+	.quad 0xcba
+	.quad 0xacb
+	.quad 0xcab
+	.quad 0xabc
+	.quad 0xbac
+
+################################################################################
+# main - set up a stack frame, invoke bubble_sort(array, 6) and return
+################################################################################
+main:
+	pushq %rbp			# build a stack frame
+	rrmovq %rsp, %rbp
+	irmovq array, %rdi		# arg1: data
+	irmovq $6, %rsi			# arg2: count
+	call bubble_a			# bubble_sort(array, 6)
+	rrmovq %rbp, %rsp		# tear the frame down
+	popq %rbp
+	ret
+
+################################################################################
+# void bubble_a(long *data, long count)   -  bubble_sort
+#   data in %rdi, count in %rsi
+################################################################################
+bubble_a:
+	pushq %rbx			# save callee-save registers
+	pushq %rbp
+	pushq %r12
+	rrmovq %rdi, %rbx		# data
+	irmovq $1, %r10			# constant 1
+	irmovq $8, %r11			# constant 8 (sizeof(long))
+	rrmovq %rdi, %rbp		# last = data
+	subq %r10, %rsi			# n = count - 1
+	jle bubble_done			# count <= 1 -> already sorted
+bubble_init:
+	addq %r11, %rbp			# last += 8
+	subq %r10, %rsi			# n--
+	jg bubble_init			# repeat until last = data + 8*(count-1)
+bubble_outer:
+	rrmovq %rbp, %r9
+	subq %rbx, %r9			# last - data
+	jle bubble_done			# last <= data -> finished
+	rrmovq %rbx, %r12		# i = data
+bubble_inner:
+	rrmovq %r12, %r9
+	subq %rbp, %r9			# i - last
+	jge bubble_shrink		# i >= last -> end of this pass
+	mrmovq (%r12), %r8		# *i
+	mrmovq 8(%r12), %rdi		# *(i+1)
+	rrmovq %rdi, %r9
+	subq %r8, %r9			# *(i+1) - *i
+	jge bubble_next			# *(i+1) >= *i -> no swap
+	rmmovq %r8, 8(%r12)		# *(i+1) = *i
+	rmmovq %rdi, (%r12)		# *i = t
+bubble_next:
+	addq %r11, %r12			# i++
+	jmp bubble_inner
+bubble_shrink:
+	subq %r11, %rbp			# last--
+	jmp bubble_outer
+bubble_done:
+	popq %r12			# restore callee-save registers
+	popq %rbp
+	popq %rbx
+	ret
+
+	.pos 0x200
+stack:

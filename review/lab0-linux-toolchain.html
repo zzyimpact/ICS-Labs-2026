@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PKU-ICS L0 Linux 与工具链闭卷复习指南</title>
+  <style>
+
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4fa;
+      --border: #dfe5ef;
+      --text: #1b2432;
+      --text-muted: #5a677d;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-dark: #1d4ed8;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --code-bg: #1e2433;
+      --code-text: #e6edf7;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0f1420;
+      --surface: #171e2e;
+      --surface-alt: #1f293d;
+      --border: #2b3750;
+      --text: #e8eef9;
+      --text-muted: #9aa7bd;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-dark: #93c5fd;
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --code-bg: #0b0f19;
+      --code-text: #e2e8f0;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      max-width: 1320px;
+      margin: 0 auto;
+      gap: 28px;
+      padding: 24px 24px 80px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+    .hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+    }
+    .hub-link:hover { filter: brightness(0.95); }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    .toc-group {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 14px 0 6px;
+    }
+    .toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 2px;
+      transition: all 0.15s;
+    }
+    .toc a:hover, .toc a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .score-widget {
+      margin-top: 16px;
+      padding: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+    .score-widget .score-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .progress-bar {
+      height: 7px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s;
+    }
+
+    .lab-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .lab-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .lab-nav a:hover { color: var(--accent); }
+
+    main { min-width: 0; }
+
+    .hero {
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 32px 34px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.94;
+      font-size: 0.98rem;
+      max-width: 820px;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.38rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--surface-alt);
+    }
+    h2 .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    p { margin: 8px 0 12px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--accent-dark);
+    }
+    body.dark code { color: #93c5fd; }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 15px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      margin: 12px 0 16px;
+    }
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .callout {
+      border-radius: 11px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .callout.tip { border-left-color: var(--green); background: var(--green-soft); }
+    .callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+    .callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+    .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); }
+    .callout-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+    .mini-card .k {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .mini-card .v {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 4px 0;
+    }
+    .mini-card .d { font-size: 0.84rem; color: var(--text-muted); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface-alt); font-weight: 700; }
+
+    .diagram-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 16px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .diagram-box svg { max-width: 100%; height: auto; }
+
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 11px;
+      margin-bottom: 18px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn.primary:hover { filter: brightness(1.06); color: #ffffff; }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      transition: border-color 0.2s;
+    }
+    .q-card.correct { border-color: var(--green); }
+    .q-card.wrong { border-color: var(--red); }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .q-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .q-tag.real { background: var(--purple-soft); color: var(--purple); }
+    .q-tag.hot { background: var(--amber-soft); color: var(--amber); }
+
+    .q-stem { font-weight: 650; margin-bottom: 12px; font-size: 0.97rem; }
+    .q-code {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin: 8px 0 12px;
+      white-space: pre;
+    }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1.5px solid transparent;
+      border-radius: 9px;
+      padding: 10px 13px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.91rem;
+      line-height: 1.5;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .opt-btn.selected-correct { background: var(--green-soft); border-color: var(--green); }
+    .opt-btn.selected-correct .opt-letter { background: var(--green); color: #fff; border-color: var(--green); }
+    .opt-btn.selected-wrong { background: var(--red-soft); border-color: var(--red); }
+    .opt-btn.selected-wrong .opt-letter { background: var(--red); color: #fff; border-color: var(--red); }
+    .opt-btn.reveal-correct { border-color: var(--green); background: var(--green-soft); }
+
+    .q-explain {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border-left: 3.5px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .q-explain.show { display: block; }
+    .q-explain strong { color: var(--accent); }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .cheat-box {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px 16px;
+      background: var(--surface-alt);
+    }
+    .cheat-box h4 { margin: 0 0 8px; font-size: 0.95rem; color: var(--accent); }
+    .cheat-box ul { margin: 0; padding-left: 18px; font-size: 0.87rem; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 14px; }
+      .sidebar { position: static; max-height: none; }
+      .grid-2, .grid-3, .grid-4, .cheat-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="hub-link" href="index.html">← 返回 ICS Lab 复习总目录</a>
+      <div class="brand">
+        <span class="brand-title">L0 工具链复习</span>
+        <button class="theme-btn" id="themeToggle" type="button">深色模式</button>
+      </div>
+
+      <nav class="toc">
+        <div class="toc-group">核心知识模块</div>
+        <a href="#overview">1. 一图看懂：L0 考什么？</a>
+        <a href="#linux-cli">2. Linux 常用命令与权限位</a>
+        <a href="#ssh-scp">3. SSH 密钥与 SCP 传输</a>
+        <a href="#makefile">4. Makefile 与 make 机制</a>
+        <a href="#toolchain">5. GCC 与二进制工具链</a>
+        <div class="toc-group">刷题与冲刺</div>
+        <a href="#real-2025">6. 2025 Lab Test L0 真题（10题）</a>
+        <a href="#mock-exam">7. L0 高频拓展模拟题（8题）</a>
+        <a href="#cheatsheet">8. 考前 3 分钟极速记忆卡</a>
+      </nav>
+
+      <div class="score-widget">
+        <div>刷题进度：<strong id="answeredCount">0</strong> / <strong id="totalCount">18</strong></div>
+        <div style="margin-top:4px;">当前得分：<span class="score-num" id="scoreNum">0</span> / <span id="maxScoreNum">36</span> 分</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="lab-nav">
+        <span></span>
+        <a href="lab1-datalab.html">L1 DataLab →</a>
+      </div>
+    </aside>
+
+    <main>
+      <header class="hero" style="background: linear-gradient(135deg, #0f172a 0%, #047857 55%, #10b981 100%);">
+        <div class="hero-badges">
+          <span class="badge">PKU-ICS L0（20分大头）</span>
+          <span class="badge">Linux CLI · SSH/SCP</span>
+          <span class="badge">Makefile · Binutils</span>
+          <span class="badge">闭卷必拿满分</span>
+        </div>
+        <h1>L0 闭卷全攻略：Linux 命令行、SSH/SCP、Makefile 与工具链</h1>
+        <p>L0 在 2025 年 Lab Test 中独占 <strong>20 分（10 道题）</strong>，相当于两个普通 Lab！零代码负担，把命令参数、权限位、SSH 公私钥、scp -P、Makefile 规则与 gcc/objdump/ldd/nm/strings 全部一次扫清。</p>
+      </header>
+
+      
+      <section class="card" id="overview">
+        <h2><span class="sec-num">1</span>一图看懂：L0 到底考什么？（占全卷 20 分！）</h2>
+        <p>
+          <strong>L0 是整张 Lab Test 试卷中性价比最高的送分板块</strong>——在 2025 年试卷中足足占了 <strong>20 分（10 道单选题，相当于两个普通 Lab 的分值）</strong>！它不考任何复杂算法，只考你在 Linux 服务器（xLab 容器）上做实验时最常用的四大类基础工具：
+        </p>
+        <div class="grid-4">
+          <div class="mini-card"><div class="k">板块一</div><div class="v">Linux 命令行</div><div class="d"><code>ls / cd / chmod / rm / tar / grep</code> 常用选项与权限位</div></div>
+          <div class="mini-card"><div class="k">板块二</div><div class="v">SSH 与 SCP</div><div class="d">公私钥存放位置、<code>ssh-keygen</code>、<code>scp -P</code> 非默认端口传输</div></div>
+          <div class="mini-card"><div class="k">板块三</div><div class="v">Makefile &amp; make</div><div class="d">模式规则 <code>%.o: %.c</code>、默认执行第一个目标、依赖链</div></div>
+          <div class="mini-card"><div class="k">板块四</div><div class="v">编译与二进制工具</div><div class="d"><code>gcc -c / -o / -O / -g</code>、<code>objdump / readelf / nm / strings / ldd</code></div></div>
+        </div>
+        <div class="diagram-box">
+          <svg viewBox="0 0 860 150" width="860" height="150" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+            <rect x="10" y="20" width="180" height="110" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="100" y="48" text-anchor="middle" font-weight="800" font-size="14" fill="#065f46">1. 远程连接与传输</text>
+            <text x="100" y="74" text-anchor="middle" font-size="12" fill="#1b2432">ssh-keygen：私钥本地</text>
+            <text x="100" y="94" text-anchor="middle" font-size="12" fill="#1b2432">公钥上传服务器</text>
+            <text x="100" y="114" text-anchor="middle" font-size="12" fill="#047857" font-weight="700">scp -P 端口 源 目标</text>
+
+            <text x="208" y="80" text-anchor="middle" font-size="22" fill="#64748b">→</text>
+
+            <rect x="225" y="20" width="190" height="110" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="320" y="48" text-anchor="middle" font-weight="800" font-size="14" fill="#1d4ed8">2. Linux 文件与权限</text>
+            <text x="320" y="74" text-anchor="middle" font-size="12" fill="#1b2432">tar 在 Linux 下解压</text>
+            <text x="320" y="94" text-anchor="middle" font-size="12" fill="#1b2432">chmod 755 = rwxr-xr-x</text>
+            <text x="320" y="114" text-anchor="middle" font-size="12" fill="#1d4ed8" font-weight="700">ls -a / cd - / grep -i</text>
+
+            <text x="433" y="80" text-anchor="middle" font-size="22" fill="#64748b">→</text>
+
+            <rect x="450" y="20" width="185" height="110" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="542" y="48" text-anchor="middle" font-weight="800" font-size="14" fill="#b45309">3. 自动化构建</text>
+            <text x="542" y="74" text-anchor="middle" font-size="12" fill="#1b2432">make 默认执行首规则</text>
+            <text x="542" y="94" text-anchor="middle" font-size="12" fill="#1b2432">%.o: %.c 同名依赖</text>
+            <text x="542" y="114" text-anchor="middle" font-size="12" fill="#b45309" font-weight="700">gcc -c / -o / -O / -g</text>
+
+            <text x="653" y="80" text-anchor="middle" font-size="22" fill="#64748b">→</text>
+
+            <rect x="670" y="20" width="180" height="110" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+            <text x="760" y="48" text-anchor="middle" font-weight="800" font-size="14" fill="#6d28d9">4. 二进制剖析工具</text>
+            <text x="760" y="74" text-anchor="middle" font-size="12" fill="#1b2432">objdump -d 反汇编</text>
+            <text x="760" y="94" text-anchor="middle" font-size="12" fill="#1b2432">nm 符号 / strings 字串</text>
+            <text x="760" y="114" text-anchor="middle" font-size="12" fill="#6d28d9" font-weight="700">ldd / readelf 查依赖</text>
+          </svg>
+        </div>
+      </section>
+
+      <section class="card" id="linux-cli">
+        <h2><span class="sec-num">2</span>Linux 常用命令、目录导航与权限位</h2>
+        <table>
+          <thead><tr><th>命令 / 参数</th><th>核心作用</th><th>闭卷易错点与干扰项</th></tr></thead>
+          <tbody>
+            <tr><td><code>ls -a</code> / <code>-l</code> / <code>-h</code> / <code>-t</code></td><td><code>-a</code> 显示所有文件（含 <code>.</code> 开头隐藏文件）；<code>-l</code> 详细信息；<code>-h</code> 人类可读大小；<code>-t</code> 按修改时间排序</td><td>看到“隐藏文件 / 以 <code>.</code> 开头”立刻选 <code>-a</code></td></tr>
+            <tr><td><code>cd -</code> / <code>~</code> / <code>..</code> / <code>/</code></td><td><code>-</code> 上一次所在目录；<code>~</code> 主目录；<code>..</code> 上级目录；<code>/</code> 根目录</td><td><code>cd -</code> 是高频送分题！</td></tr>
+            <tr><td><code>chmod 755 file</code></td><td>三位八进制分别对应 <strong>所有者(u) / 组(g) / 其他(o)</strong>；每位由 <code>r=4, w=2, x=1</code> 相加</td><td><code>7=rwx</code>, <code>6=rw-</code>, <code>5=r-x</code>, <code>4=r--</code>；<code>chmod +x</code> 增加可执行权限</td></tr>
+            <tr><td><code>rm</code> vs <code>rmdir</code></td><td><code>rm</code> 删文件，<code>rm -d</code> 删空目录，<code>rm -r</code> 递归删目录；<code>rmdir</code> 只能删空目录</td><td><strong>陷阱</strong>：“删空目录<em>只能</em>用 <code>rmdir</code>”是错的！<code>rm -d</code> 和 <code>rm -r</code> 都能删</td></tr>
+            <tr><td><code>tar xvf</code> / <code>tar czvf</code></td><td>在 Linux 下解包/打包（<code>x</code>解压 <code>c</code>创建 <code>z</code>gzip <code>v</code>详细 <code>f</code>文件名）</td><td>绝不在 Windows 下解压 <code>.tar</code>：会<strong>丢失可执行权限位</strong>并引发<strong>大小写冲突</strong></td></tr>
+            <tr><td><code>grep -i / -r / -n</code></td><td><code>-i</code> 忽略大小写；<code>-r</code> 递归目录；<code>-n</code> 显示行号；<code>-v</code> 反向匹配</td><td>匹配 Hello / HELLO → <code>grep -i</code></td></tr>
+            <tr><td>重定向 <code>&lt;</code> <code>&gt;</code> <code>&gt;&gt;</code> <code>|</code></td><td><code>&lt;</code> 输入重定向；<code>&gt;</code> 覆盖输出；<code>&gt;&gt;</code> 追加输出；<code>|</code> 管道（前输出接后输入）</td><td><code>2&gt;&amp;1</code> 将标准错误合并到标准输出</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card" id="ssh-scp">
+        <h2><span class="sec-num">3</span>SSH 密钥登录与 SCP 远程拷贝（必考区分大小写！）</h2>
+        <div class="grid-2">
+          <div class="callout tip">
+            <div class="callout-title">SSH 密钥对存放口诀：私钥锁家里，公钥贴门上</div>
+            <p><code>ssh-keygen</code> 生成一对密钥：<strong>私钥</strong>（如 <code>id_rsa</code> / <code>key</code>）严密留存在<strong>本地客户端</strong>（权限通常 <code>600</code>）；<strong>公钥</strong>（<code>*.pub</code>）上传并追加到远程服务器的 <code>~/.ssh/authorized_keys</code>。</p>
+          </div>
+          <div class="callout warn">
+            <div class="callout-title">⚠️ 大小写端口陷阱：ssh -p vs scp -P</div>
+            <p><code>ssh</code> 指定端口用<strong>小写 <code>-p 2222</code></strong>；<br><code>scp</code> 指定端口用<strong>大写 <code>-P 2222</code></strong>！（<code>scp</code> 的小写 <code>-p</code> 是保留时间戳和权限！）</p>
+          </div>
+        </div>
+        <pre><code># 正确：本地文件 → 远程主机（注意 -P 大写，且 源在前、目标在后）
+scp -P 2222 data.tar.gz ubuntu@10.0.0.5:~/backup/
+
+# 正确：远程目录 → 本地（目录拷贝加 -r）
+scp -P 2222 -r ubuntu@10.0.0.5:~/backup/ ./local_dir/
+
+# 正确：SSH 端口转发（ProxyLab RealPages 远程调试用过）
+ssh -L 127.0.0.1:本地端口:127.0.0.1:远程端口 user@host</code></pre>
+      </section>
+
+      <section class="card" id="makefile">
+        <h2><span class="sec-num">4</span>Makefile 与 make 执行机制</h2>
+        <pre><code>target: prerequisite1 prerequisite2
+&lt;TAB&gt;recipe command    # 注意：命令行前必须是 TAB，不能是空格！
+
+%.o: %.c               # 模式规则：每个 .o 依赖同名 .c
+&lt;TAB&gt;$(CC) $(CFLAGS) -c $&lt; -o $@</code></pre>
+        <ul>
+          <li><strong>默认目标规则</strong>：直接运行 <code>make</code> 不带参数时，<strong>只执行 Makefile 中出现的第一个规则</strong>（及其递归依赖），绝不会按顺序执行文件里所有不相关的规则！</li>
+          <li><strong>时间戳增量编译</strong>：仅当目标文件不存在，或任一依赖文件的修改时间<strong>晚于</strong>目标文件时，才重新执行该规则的命令。</li>
+          <li><strong>模式规则 <code>%.o: %.c</code></strong>：<code>%</code> 匹配相同的词干（如 <code>foo.o</code> 只依赖 <code>foo.c</code>），绝不是“改一个 <code>.c</code> 重编所有 <code>.o</code>”，也不是字面文件名 <code>%.c</code>。</li>
+          <li><strong>三大高频自动变量</strong>：<code>$@</code> = 目标文件名；<code>$&lt;</code> = 第一个依赖文件名；<code>$^</code> = 所有去重后的依赖文件名。</li>
+          <li><strong>伪目标 <code>.PHONY: clean all</code></strong>：防止当前目录下存在同名文件 <code>clean</code> 导致 <code>make clean</code> 误判为“已是最新”而跳过。</li>
+        </ul>
+      </section>
+
+      <section class="card" id="toolchain">
+        <h2><span class="sec-num">5</span>GCC 编译四阶段与二进制工具链（binutils / ldd）</h2>
+        <div class="diagram-box">
+          <svg viewBox="0 0 860 110" width="860" height="110" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+            <rect x="10" y="25" width="110" height="58" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="65" y="50" text-anchor="middle" font-weight="700" font-size="13" fill="#1d4ed8">hello.c</text>
+            <text x="65" y="70" text-anchor="middle" font-size="11" fill="#5a677d">C 源码</text>
+            <text x="152" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">gcc -E</text>
+            <text x="152" y="62" text-anchor="middle" font-size="16" fill="#64748b">→</text>
+
+            <rect x="185" y="25" width="115" height="58" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="242" y="50" text-anchor="middle" font-weight="700" font-size="13" fill="#065f46">hello.i</text>
+            <text x="242" y="70" text-anchor="middle" font-size="11" fill="#5a677d">预处理展开</text>
+            <text x="332" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706">gcc -S</text>
+            <text x="332" y="62" text-anchor="middle" font-size="16" fill="#64748b">→</text>
+
+            <rect x="365" y="25" width="115" height="58" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="422" y="50" text-anchor="middle" font-weight="700" font-size="13" fill="#b45309">hello.s</text>
+            <text x="422" y="70" text-anchor="middle" font-size="11" fill="#5a677d">汇编代码</text>
+            <text x="512" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed">gcc -c</text>
+            <text x="512" y="62" text-anchor="middle" font-size="16" fill="#64748b">→</text>
+
+            <rect x="545" y="25" width="115" height="58" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+            <text x="602" y="50" text-anchor="middle" font-weight="700" font-size="13" fill="#6d28d9">hello.o</text>
+            <text x="602" y="70" text-anchor="middle" font-size="11" fill="#5a677d">可重定位目标文件</text>
+            <text x="692" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">链接 ld</text>
+            <text x="692" y="62" text-anchor="middle" font-size="16" fill="#64748b">→</text>
+
+            <rect x="725" y="25" width="125" height="58" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+            <text x="787" y="50" text-anchor="middle" font-weight="700" font-size="13" fill="#991b1b">hello (ELF)</text>
+            <text x="787" y="70" text-anchor="middle" font-size="11" fill="#5a677d">可执行文件</text>
+          </svg>
+        </div>
+        <table>
+          <thead><tr><th>工具 / 选项</th><th>核心功能</th><th>在哪些 Lab 里用过？</th></tr></thead>
+          <tbody>
+            <tr><td><code>gcc -c</code> / <code>-o</code> / <code>-O</code> / <code>-g</code></td><td><code>-c</code> 只编译/汇编生成 <code>.o</code> 不链接（可直接把 <code>.s</code> 编成 <code>.o</code>）；<code>-o</code> 指定输出名；<code>-O2/-Og</code> 优化级别；<code>-g</code> 加入 GDB 调试信息</td><td>AttackLab 附录 B、MallocLab、ProxyLab</td></tr>
+            <tr><td><code>objdump -d</code> / <code>-t</code> / <code>-s -j .rodata</code></td><td><code>-d</code> 反汇编机器码；<code>-t</code> 查看符号表；<code>-s -j .rodata</code> 查看只读数据节十六进制内容</td><td>BombLab、AttackLab</td></tr>
+            <tr><td><code>strings</code></td><td>提取二进制文件中的所有可打印 ASCII 字符串</td><td>BombLab（快速找 phase_1 字符串）</td></tr>
+            <tr><td><code>nm</code></td><td>列出目标文件/可执行文件中的<strong>符号表</strong>（函数名、全局变量及地址/类型）</td><td>BombLab、链接分析</td></tr>
+            <tr><td><code>readelf</code></td><td>全面查看 ELF 文件头（<code>-h</code>）、节头（<code>-S</code>）、符号表（<code>-s</code>）、动态段（<code>-d</code>）</td><td>BombLab、ELF 结构分析</td></tr>
+            <tr><td><code>ldd</code></td><td><strong>查看可执行文件或共享库的动态共享库依赖关系</strong>（注：严格属于 glibc，但课程常与 binutils 一并考查）</td><td>L0 真题第 10 题！</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card" id="real-2025">
+        <h2><span class="sec-num">6</span>2025 年 Lab Test L0 原题精讲（10 题 · 共 20 分）</h2>
+        <div class="quiz-toolbar">
+          <div>点击选项即可判分；这 10 道题全部还原自 2025 年试卷第 1–10 题。</div>
+          <div class="btn-row">
+            <button class="btn" type="button" onclick="toggleAllExplain(true)">展开全部解析</button>
+            <button class="btn" type="button" onclick="toggleAllExplain(false)">收起全部解析</button>
+            <button class="btn primary" type="button" onclick="resetQuiz()">重置全部作答</button>
+          </div>
+        </div>
+        <div id="realQuizContainer"></div>
+      </section>
+
+      <section class="card" id="mock-exam">
+        <h2><span class="sec-num">7</span>L0 高频拓展模拟题（8 题 · 共 16 分）</h2>
+        <p>覆盖 2025 未考但极易在 2026 轮换考查的 L0 重点：<code>tar</code> 参数、<code>gcc</code> 编译阶段、Makefile 自动变量与 <code>.PHONY</code>、<code>chmod</code> 符号模式、管道重定向与 <code>readelf/nm</code> 区分。</p>
+        <div id="mockQuizContainer"></div>
+      </section>
+
+      <section class="card" id="cheatsheet">
+        <h2><span class="sec-num">8</span>考前 3 分钟极速记忆卡（L0）</h2>
+        <div class="cheat-grid">
+          <div class="cheat-box">
+            <h4>Linux 命令必背速查</h4>
+            <ul>
+              <li><code>ls -a</code> 显隐藏文件；<code>ls -l</code> 详情；<code>ls -h</code> 可读大小；<code>ls -t</code> 按时间</li>
+              <li><code>cd -</code> 上次目录；<code>cd ~</code> 家目录；<code>cd ..</code> 上级目录</li>
+              <li><code>chmod 755</code> = <code>rwxr-xr-x</code>；<code>644</code> = <code>rw-r--r--</code>；<code>600</code> = <code>rw-------</code></li>
+              <li>删空目录可用 <code>rmdir</code>，也可用 <code>rm -d</code> / <code>rm -r</code></li>
+              <li><code>grep -i</code> 忽略大小写；永远在 Linux 下用 <code>tar</code> 解压</li>
+            </ul>
+          </div>
+          <div class="cheat-box">
+            <h4>SSH / Makefile / Binutils 速查</h4>
+            <ul>
+              <li><code>ssh-keygen</code>：<strong>公钥上传服务器，私钥留本地</strong></li>
+              <li><code>ssh -p 端口</code>（小写） vs <strong><code>scp -P 端口 源 目标</code>（大写！）</strong></li>
+              <li><code>make</code> 无参数只执行<strong>第一个规则</strong>；<code>%.o: %.c</code> 同名 <code>.o</code> 依赖 <code>.c</code></li>
+              <li><code>gcc -c foo.s</code> 直接汇编出 <code>foo.o</code>，再 <code>objdump -d</code> 反汇编</li>
+              <li><code>ldd</code> 查共享库依赖；<code>nm</code> 查符号；<code>strings</code> 查字符串；<code>readelf</code> 查 ELF 头/节</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const realQuestions = [
+  {
+    "id": "L0R1",
+    "badge": "2025 真题 · 第1题",
+    "badgeClass": "real",
+    "stem": "以下哪个 ls 命令选项用于显示所有文件（包括隐藏文件，以 . 开头的文件）？",
+    "options": [
+      "ls -l",
+      "ls -a",
+      "ls -h",
+      "ls -t"
+    ],
+    "answer": 1,
+    "explain": "-a (all) 显示所有文件含隐藏文件；-l 显示详细信息；-h 以 KB/MB 人类可读格式显示大小；-t 按修改时间排序。"
+  },
+  {
+    "id": "L0R2",
+    "badge": "2025 真题 · 第2题",
+    "badgeClass": "real",
+    "stem": "使用 cd 命令时，哪个参数表示“上一次所在目录”？",
+    "options": [
+      "~（波浪符）",
+      "..（两个点）",
+      "-（减号）",
+      "/（斜杠）"
+    ],
+    "answer": 2,
+    "explain": "cd - 切换到上一次所在目录（$OLDPWD）；~ 为主目录，.. 为父目录，/ 为根目录。"
+  },
+  {
+    "id": "L0R3",
+    "badge": "2025 真题 · 第3题",
+    "badgeClass": "real",
+    "stem": "执行 chmod 755 file.py 后，文件 file.py 的权限是：",
+    "options": [
+      "所有者：读写执行（rwx），组和其他：读和执行（r-x）",
+      "所有者：读写（rw-），组和其他：读（r--）",
+      "所有者：读和执行（r-x），组和其他：读写（rw-）",
+      "所有者：读写执行（rwx），组和其他：读写（rw-）"
+    ],
+    "answer": 0,
+    "explain": "7 = 4+2+1 = rwx，5 = 4+0+1 = r-x，故 755 对应 rwxr-xr-x。"
+  },
+  {
+    "id": "L0R4",
+    "badge": "2025 真题 · 第4题",
+    "badgeClass": "real",
+    "stem": "下列关于 Linux 命令和命令行的使用，说法错误的一项是：",
+    "options": [
+      "在 Windows 中解压 tar 文件可能导致权限位丢失和文件名大小写问题，因此最好在 Linux 中使用 tar 命令解压",
+      "gcc 命令可用于编译 C 语言代码，其中 -o 选项用来指定输出的文件，-O 选项用来指定优化级别",
+      "rm 命令用于删除单个文件或多个文件，如果要删除空目录只能用 rmdir 命令",
+      "grep 命令中，-i 选项的含义是“忽略大小写”，如 grep -i \"hello\" file.txt 可匹配 Hello、HELLO 等"
+    ],
+    "answer": 2,
+    "explain": "C 错误：删除空目录并不是“只能”用 rmdir，rm -d 和 rm -r 都可以删除空目录。A、B、D 均正确。"
+  },
+  {
+    "id": "L0R5",
+    "badge": "2025 真题 · 第5题",
+    "badgeClass": "real",
+    "stem": "使用 ssh-keygen 命令可以生成用于 SSH 登录的密钥。该命令通常生成两个文件：公钥 key.pub 和私钥 key。这两个文件应存放在：",
+    "options": [
+      "公钥留存在本地；私钥留存在本地",
+      "公钥留存在本地；私钥上传到服务器",
+      "公钥上传到服务器；私钥留存在本地",
+      "公钥上传到服务器；私钥上传到服务器"
+    ],
+    "answer": 2,
+    "explain": "SSH 密钥认证中，公钥（.pub）上传并添加到远程服务器的 ~/.ssh/authorized_keys，私钥必须严格保存在本地客户端不得外泄。"
+  },
+  {
+    "id": "L0R6",
+    "badge": "2025 真题 · 第6题",
+    "badgeClass": "real",
+    "stem": "远程主机 10.0.0.5 的 SSH 服务端口为 2222（非默认 22 端口），若要将本地文件 data.tar.gz 复制到该主机 ubuntu 用户的 ~/backup/ 目录，正确的 scp 命令是：",
+    "options": [
+      "scp -p 2222 ubuntu@10.0.0.5:~/backup/ data.tar.gz",
+      "scp -P 2222 data.tar.gz ubuntu@10.0.0.5:~/backup/",
+      "scp ubuntu@10.0.0.5:2222:~/backup/ data.tar.gz",
+      "scp data.tar.gz ubuntu:2222@10.0.0.5:/backup/"
+    ],
+    "answer": 1,
+    "explain": "scp 指定端口必须使用大写 -P（小写 -p 用于保留权限与时间戳），且参数顺序为“源路径 → 目标路径”。"
+  },
+  {
+    "id": "L0R7",
+    "badge": "2025 真题 · 第7题",
+    "badgeClass": "real",
+    "stem": "在 Makefile 模式规则中，%.o: %.c 表示：",
+    "options": [
+      "任一 .c 文件修改后，所有的 .o 文件都需要重新编译",
+      "每个 .o 文件依赖对应的同名 .c 文件",
+      "当前目录中，需要存在一个名为 %.c 文件，否则 make 会报错",
+      "当前目录中，如果存在一个名为 %.c 文件，会编译生成 %.o 文件"
+    ],
+    "answer": 1,
+    "explain": "% 是 Makefile 模式规则中的通配符（词干），%.o: %.c 表示任意 xxx.o 依赖其对应的 xxx.c。"
+  },
+  {
+    "id": "L0R8",
+    "badge": "2025 真题 · 第8题",
+    "badgeClass": "real",
+    "stem": "关于 make 的执行过程，以下说法正确的是：",
+    "options": [
+      "make 默认会执行 Makefile 中定义的所有规则",
+      "如果没有指定目标，make 会执行第一个规则",
+      "make 会按照规则的书写顺序依次执行",
+      "Makefile 中规则的顺序是任意的，make 会自行决定执行顺序"
+    ],
+    "answer": 1,
+    "explain": "不指定目标直接运行 make 时，默认只构建 Makefile 中定义的第一个目标（以及它所依赖的前置目标），并非全部规则。"
+  },
+  {
+    "id": "L0R9",
+    "badge": "2025 真题 · 第9题",
+    "badgeClass": "real",
+    "stem": "关于汇编和反汇编的说法，下列哪个选项是正确的？",
+    "options": [
+      "反汇编得到的指令与原来的汇编文件的指令只需保证功能相同，并非一一对应",
+      "必须先将汇编代码转换为 C 源文件，然后使用 gcc 编译得到目标文件，最后使用 objdump 反汇编",
+      "可以使用 gcc -c 命令将汇编代码直接生成目标文件，然后使用 objdump -d 命令进行反汇编",
+      "可以直接使用 objdump 直接从汇编代码生成指令的字节编码，gcc 在这个过程中没有作用"
+    ],
+    "answer": 2,
+    "explain": "AttackLab 附录 B 的标准用法：gcc -c example.s 直接汇编生成目标文件 example.o，再用 objdump -d example.o 反汇编得到指令字节码。"
+  },
+  {
+    "id": "L0R10",
+    "badge": "2025 真题 · 第10题",
+    "badgeClass": "real",
+    "stem": "在 binutils 中，哪个工具可以用于查看共享库的依赖关系？",
+    "options": [
+      "ldd",
+      "readelf",
+      "nm",
+      "objdump"
+    ],
+    "answer": 0,
+    "explain": "ldd（List Dynamic Dependencies）是专门用来查看可执行文件/共享库的动态共享库依赖关系的命令。",
+    "multiNote": "置信度提示：严格按 GNU 软件包归属，ldd 属于 glibc 而非 GNU binutils（binutils 中的 readelf -d 也可查看 DT_NEEDED 动态库依赖）。但在 ICS L0 语境下“查看共享库依赖关系”最直接对应 ldd，优先选 A，同时记住 readelf -d 的作用。"
+  }
+];
+    const mockQuestions = [
+  {
+    "id": "L0M1",
+    "badge": "模拟题 1 · GCC 编译流程",
+    "badgeClass": "hot",
+    "stem": "使用 gcc 将 C 源文件 main.c 仅编译到汇编代码文件 main.s（不汇编、不链接），应使用的选项是：",
+    "options": [
+      "gcc -E main.c",
+      "gcc -S main.c",
+      "gcc -c main.c",
+      "gcc -g main.c"
+    ],
+    "answer": 1,
+    "explain": "牢记 E-S-c 顺序：-E 仅预处理生成 .i；-S 编译生成汇编 .s；-c 汇编生成目标文件 .o；-g 添加调试信息。"
+  },
+  {
+    "id": "L0M2",
+    "badge": "模拟题 2 · Makefile 自动变量",
+    "badgeClass": "hot",
+    "stem": "在 Makefile 规则 foo.o: foo.c foo.h 中，命令行 $(CC) -c $< -o $@ 里的 $< 和 $@ 分别代表：",
+    "options": [
+      "所有依赖文件；目标文件",
+      "第一个依赖文件（foo.c）；目标文件（foo.o）",
+      "目标文件（foo.o）；所有依赖文件",
+      "最后一个依赖文件（foo.h）；目标文件（foo.o）"
+    ],
+    "answer": 1,
+    "explain": "$@ 表示目标文件（target），$< 表示第一个前置依赖（first prerequisite），$^ 表示全部前置依赖。"
+  },
+  {
+    "id": "L0M3",
+    "badge": "模拟题 3 · Makefile 语法细节",
+    "badgeClass": "",
+    "stem": "编写 Makefile 时，导致报错 missing separator 的最常见原因是：",
+    "options": [
+      "忘记定义 clean 目标",
+      "命令行前使用了空格而不是 Tab 键缩进",
+      "同时存在多个 .c 文件",
+      "没有写 .PHONY 声明"
+    ],
+    "answer": 1,
+    "explain": "Makefile 语法硬性规定规则下的命令行（recipe）必须以 Tab 字符开头，用空格替代会报 missing separator。"
+  },
+  {
+    "id": "L0M4",
+    "badge": "模拟题 4 · 权限计算",
+    "badgeClass": "hot",
+    "stem": "某 SSH 私钥文件 id_rsa 要求“仅所有者可读写，同组和其他用户无任何权限”，对应的 chmod 命令是：",
+    "options": [
+      "chmod 700 id_rsa",
+      "chmod 600 id_rsa",
+      "chmod 644 id_rsa",
+      "chmod 444 id_rsa"
+    ],
+    "answer": 1,
+    "explain": "仅所有者可读写（rw- = 4+2 = 6），组和其他无权限（--- = 0），因此是 chmod 600 id_rsa。"
+  },
+  {
+    "id": "L0M5",
+    "badge": "模拟题 5 · tar 解压参数",
+    "badgeClass": "",
+    "stem": "要在 Linux 终端中解压一个 gzip 压缩归档文件 proxylab-handin.tar.gz，正确的命令是：",
+    "options": [
+      "tar -czvf proxylab-handin.tar.gz",
+      "tar -xzvf proxylab-handin.tar.gz",
+      "tar -cvf proxylab-handin.tar.gz",
+      "unzip -x proxylab-handin.tar.gz"
+    ],
+    "answer": 1,
+    "explain": "-x 表示解压（extract），-z 表示通过 gzip 过滤，-v 显示详情，-f 指定归档文件名；-c 是创建归档。"
+  },
+  {
+    "id": "L0M6",
+    "badge": "模拟题 6 · binutils 区分",
+    "badgeClass": "hot",
+    "stem": "想快速查看一个二进制可执行文件中定义了哪些函数名和全局变量符号（无需反汇编指令），最简洁的工具是：",
+    "options": [
+      "strings",
+      "nm",
+      "ldd",
+      "chmod"
+    ],
+    "answer": 1,
+    "explain": "nm 专门列出目标文件/可执行文件中的符号表（函数与全局变量）；strings 提取可打印字符串；ldd 查看动态库依赖。"
+  },
+  {
+    "id": "L0M7",
+    "badge": "模拟题 7 · 重定向与管道",
+    "badgeClass": "",
+    "stem": "在 Bash 中，命令 ./prog < in.txt > out.txt 2>&1 的含义是：",
+    "options": [
+      "把 out.txt 作为输入，结果写回 in.txt",
+      "从 in.txt 读取标准输入，并将标准输出与标准错误都重定向写入 out.txt",
+      "只重定向标准错误，不重定向标准输出",
+      "把 prog 放到后台运行"
+    ],
+    "answer": 1,
+    "explain": "< 重定向 stdin，> 重定向 stdout 到 out.txt，2>&1 将 stderr（fd 2）合并指向当前的 stdout（即 out.txt）。"
+  },
+  {
+    "id": "L0M8",
+    "badge": "模拟题 8 · .PHONY 伪目标",
+    "badgeClass": "",
+    "stem": "在 Makefile 中声明 .PHONY: clean 的主要目的是：",
+    "options": [
+      "让 make 默认优先执行 clean",
+      "加快 clean 的执行速度",
+      "即使当前目录下恰好存在名为 clean 的文件，执行 make clean 仍会运行清理命令",
+      "禁止用户执行 make clean"
+    ],
+    "answer": 2,
+    "explain": "如果不声明 .PHONY: clean，当目录里恰好有个叫 clean 的文件时，make 会认为目标 clean 已存在且无依赖而拒绝执行清理命令。"
+  }
+];
+
+    const allQuestions = [...realQuestions, ...mockQuestions];
+    const userAnswers = {};
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderQuizList(list, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const letters = ["A", "B", "C", "D"];
+      container.innerHTML = list.map((q, idx) => `
+        <article class="q-card" id="card-${q.id}">
+          <div class="q-meta">
+            <span class="q-tag ${q.badgeClass || ''}">${escapeHtml(q.badge)}</span>
+            <span style="font-size:0.8rem; color:var(--text-muted);" id="status-${q.id}">未作答</span>
+          </div>
+          <div class="q-stem">${idx + 1}. ${escapeHtml(q.stem)}</div>
+          ${q.code ? `<div class="q-code">${escapeHtml(q.code)}</div>` : ""}
+          <div class="options">
+            ${q.options.map((opt, i) => `
+              <button class="opt-btn" type="button" id="opt-${q.id}-${i}" onclick="selectOption('${q.id}', ${i})">
+                <span class="opt-letter">${letters[i]}</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="q-explain" id="exp-${q.id}">
+            <strong>参考答案：${q.alsoCorrect ? q.alsoCorrect.map(x => letters[x]).join(" 或 ") : letters[q.answer]}</strong><br>
+            ${escapeHtml(q.explain)}
+            ${q.multiNote ? `<div style="margin-top:6px; color:var(--amber);">${escapeHtml(q.multiNote)}</div>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function isCorrectAnswer(q, chosen) {
+      if (q.alsoCorrect) return q.alsoCorrect.includes(chosen);
+      return chosen === q.answer;
+    }
+
+    function selectOption(qid, chosenIdx) {
+      const q = allQuestions.find(item => item.id === qid);
+      if (!q) return;
+      userAnswers[qid] = chosenIdx;
+      const card = document.getElementById(`card-${qid}`);
+      const status = document.getElementById(`status-${qid}`);
+      const exp = document.getElementById(`exp-${qid}`);
+      const correct = isCorrectAnswer(q, chosenIdx);
+
+      card.classList.remove("correct", "wrong");
+      card.classList.add(correct ? "correct" : "wrong");
+
+      q.options.forEach((_, i) => {
+        const btn = document.getElementById(`opt-${qid}-${i}`);
+        btn.classList.remove("selected-correct", "selected-wrong", "reveal-correct");
+        if (i === chosenIdx) {
+          btn.classList.add(correct ? "selected-correct" : "selected-wrong");
+        } else if (!correct && isCorrectAnswer(q, i)) {
+          btn.classList.add("reveal-correct");
+        }
+      });
+
+      status.textContent = correct ? "回答正确 (+2分)" : "回答有误 (0分)";
+      status.style.color = correct ? "var(--green)" : "var(--red)";
+      status.style.fontWeight = "700";
+      exp.classList.add("show");
+      updateScore();
+    }
+
+    function updateScore() {
+      const total = allQuestions.length;
+      let answered = 0;
+      let score = 0;
+      allQuestions.forEach(q => {
+        if (userAnswers[q.id] !== undefined) {
+          answered++;
+          if (isCorrectAnswer(q, userAnswers[q.id])) score += 2;
+        }
+      });
+      document.getElementById("answeredCount").textContent = answered;
+      document.getElementById("totalCount").textContent = total;
+      document.getElementById("scoreNum").textContent = score;
+      document.getElementById("maxScoreNum").textContent = total * 2;
+      document.getElementById("progressFill").style.width = total ? `${Math.round((answered / total) * 100)}%` : "0%";
+    }
+
+    function toggleAllExplain(show) {
+      allQuestions.forEach(q => {
+        const exp = document.getElementById(`exp-${q.id}`);
+        if (exp) exp.classList.toggle("show", show);
+      });
+    }
+
+    function resetQuiz() {
+      allQuestions.forEach(q => {
+        delete userAnswers[q.id];
+        const card = document.getElementById(`card-${q.id}`);
+        const status = document.getElementById(`status-${q.id}`);
+        const exp = document.getElementById(`exp-${q.id}`);
+        card.classList.remove("correct", "wrong");
+        status.textContent = "未作答";
+        status.style.color = "var(--text-muted)";
+        status.style.fontWeight = "400";
+        exp.classList.remove("show");
+        q.options.forEach((_, i) => {
+          const btn = document.getElementById(`opt-${q.id}-${i}`);
+          btn.classList.remove("selected-correct", "selected-wrong", "reveal-correct");
+        });
+      });
+      updateScore();
+    }
+
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "浅色模式" : "深色模式";
+    });
+
+    const sections = document.querySelectorAll("section.card");
+    const navLinks = document.querySelectorAll(".toc a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top <= 120) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
+      });
+    }, { passive: true });
+
+    renderQuizList(realQuestions, "realQuizContainer");
+    renderQuizList(mockQuestions, "mockQuizContainer");
+    updateScore();
+
+  </script>
+</body>
+</html>

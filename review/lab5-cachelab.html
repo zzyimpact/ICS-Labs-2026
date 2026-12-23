@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PKU-ICS L5 CacheLab 闭卷复习指南</title>
+  <style>
+
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4fa;
+      --border: #dfe5ef;
+      --text: #1b2432;
+      --text-muted: #5a677d;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-dark: #1d4ed8;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --code-bg: #1e2433;
+      --code-text: #e6edf7;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0f1420;
+      --surface: #171e2e;
+      --surface-alt: #1f293d;
+      --border: #2b3750;
+      --text: #e8eef9;
+      --text-muted: #9aa7bd;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-dark: #93c5fd;
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --code-bg: #0b0f19;
+      --code-text: #e2e8f0;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      max-width: 1320px;
+      margin: 0 auto;
+      gap: 28px;
+      padding: 24px 24px 80px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+    .hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+    }
+    .hub-link:hover { filter: brightness(0.95); }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    .toc-group {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 14px 0 6px;
+    }
+    .toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 2px;
+      transition: all 0.15s;
+    }
+    .toc a:hover, .toc a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .score-widget {
+      margin-top: 16px;
+      padding: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+    .score-widget .score-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .progress-bar {
+      height: 7px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s;
+    }
+
+    .lab-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .lab-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .lab-nav a:hover { color: var(--accent); }
+
+    main { min-width: 0; }
+
+    .hero {
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 32px 34px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.94;
+      font-size: 0.98rem;
+      max-width: 820px;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.38rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--surface-alt);
+    }
+    h2 .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    p { margin: 8px 0 12px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--accent-dark);
+    }
+    body.dark code { color: #93c5fd; }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 15px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      margin: 12px 0 16px;
+    }
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .callout {
+      border-radius: 11px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .callout.tip { border-left-color: var(--green); background: var(--green-soft); }
+    .callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+    .callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+    .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); }
+    .callout-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+    .mini-card .k {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .mini-card .v {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 4px 0;
+    }
+    .mini-card .d { font-size: 0.84rem; color: var(--text-muted); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface-alt); font-weight: 700; }
+
+    .diagram-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 16px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .diagram-box svg { max-width: 100%; height: auto; }
+
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 11px;
+      margin-bottom: 18px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn.primary:hover { filter: brightness(1.06); color: #ffffff; }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      transition: border-color 0.2s;
+    }
+    .q-card.correct { border-color: var(--green); }
+    .q-card.wrong { border-color: var(--red); }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .q-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .q-tag.real { background: var(--purple-soft); color: var(--purple); }
+    .q-tag.hot { background: var(--amber-soft); color: var(--amber); }
+
+    .q-stem { font-weight: 650; margin-bottom: 12px; font-size: 0.97rem; }
+    .q-code {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin: 8px 0 12px;
+      white-space: pre;
+    }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1.5px solid transparent;
+      border-radius: 9px;
+      padding: 10px 13px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.91rem;
+      line-height: 1.5;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .opt-btn.selected-correct { background: var(--green-soft); border-color: var(--green); }
+    .opt-btn.selected-correct .opt-letter { background: var(--green); color: #fff; border-color: var(--green); }
+    .opt-btn.selected-wrong { background: var(--red-soft); border-color: var(--red); }
+    .opt-btn.selected-wrong .opt-letter { background: var(--red); color: #fff; border-color: var(--red); }
+    .opt-btn.reveal-correct { border-color: var(--green); background: var(--green-soft); }
+
+    .q-explain {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border-left: 3.5px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .q-explain.show { display: block; }
+    .q-explain strong { color: var(--accent); }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .cheat-box {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px 16px;
+      background: var(--surface-alt);
+    }
+    .cheat-box h4 { margin: 0 0 8px; font-size: 0.95rem; color: var(--accent); }
+    .cheat-box ul { margin: 0; padding-left: 18px; font-size: 0.87rem; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 14px; }
+      .sidebar { position: static; max-height: none; }
+      .grid-2, .grid-3, .grid-4, .cheat-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="hub-link" href="index.html">← 返回 ICS Lab 复习总目录</a>
+      <div class="brand">
+        <span class="brand-title">L5 CacheLab 复习</span>
+        <button class="theme-btn" id="themeToggle" type="button">深色模式</button>
+      </div>
+
+      <nav class="toc">
+        <div class="toc-group">核心知识模块</div>
+        <a href="#overview">1. 一图看懂：CacheLab 做什么？</a>
+        <a href="#parta">2. Part A：地址切分与 Trace 规则</a>
+        <a href="#partb">3. Part B：矩阵分块与冲突消除</a>
+        <div class="toc-group">刷题与冲刺</div>
+        <a href="#real-2025">4. 2025 Lab Test L5 真题（5题）</a>
+        <a href="#mock-exam">5. CacheLab 高仿真模拟题（8题）</a>
+        <a href="#cheatsheet">6. 考前 3 分钟极速记忆卡</a>
+      </nav>
+
+      <div class="score-widget">
+        <div>刷题进度：<strong id="answeredCount">0</strong> / <strong id="totalCount">13</strong></div>
+        <div style="margin-top:4px;">当前得分：<span class="score-num" id="scoreNum">0</span> / <span id="maxScoreNum">26</span> 分</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="lab-nav">
+        <a href="lab4-archlab.html">← L4 ArchLab</a>
+        <a href="lab6-shelllab.html">L6 ShellLab →</a>
+      </div>
+    </aside>
+
+    <main>
+      <header class="hero" style="background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 55%, #38bdf8 100%);">
+        <div class="hero-badges">
+          <span class="badge">PKU-ICS L5（10分）</span>
+          <span class="badge">满分 100/100</span>
+          <span class="badge">LRU 缓存模拟器</span>
+          <span class="badge">分块转置与冲突分析</span>
+        </div>
+        <h1>L5 CacheLab 闭卷全攻略：地址切分、Trace 规则与矩阵分块</h1>
+        <p>CacheLab 是最容易拿满 10 分的实验之一！看懂 <strong>(s, E, b) 地址切分</strong>、<strong>Valgrind 四类操作（I/L/S/M）</strong>、<strong>1KB 直接映射缓存的对角线冲突</strong>与 <strong>12 变量限制</strong>，直接稳吃满分！</p>
+      </header>
+
+      
+      <section class="card" id="overview">
+        <h2><span class="sec-num">1</span>一图看懂：CacheLab 到底做了什么？</h2>
+        <p>
+          <strong>一句话总结</strong>：CacheLab 用两部分让你亲手摸透 CPU 高速缓存（Cache）的运作与局部性优化——<strong>Part A 自己写一个软件版 Cache 模拟器（<code>csim.c</code>）</strong>来统计 hits / misses / evictions；<strong>Part B 针对一个 1KB 直接映射缓存（<code>s=5, E=1, b=5</code>）极致优化矩阵转置（<code>trans.c</code>）</strong>，用分块（Blocking）与局部变量把缓存未命中次数压到极限！
+        </p>
+        <div class="grid-4">
+          <div class="mini-card"><div class="k">Part A（27原始分）</div><div class="v">csim.c</div><div class="d">初始目录<strong>不存在</strong>，需从零创建；用 <code>malloc</code> 支持任意 <code>(s, E, b)</code>，替换策略 <strong>LRU</strong></div></div>
+          <div class="mini-card"><div class="k">Part B（26原始分）</div><div class="v">trans.c</div><div class="d">优化 <code>32×32</code> / <code>64×64</code> / <code>60×68</code> 矩阵转置；最多 <strong>12 个 <code>int</code></strong> 局部变量</div></div>
+          <div class="mini-card"><div class="k">总分构成</div><div class="v">88 代码 + 12 风格</div><div class="d">53 原始代码分线性映射到 88 分 + 12 分人工风格分</div></div>
+          <div class="mini-card"><div class="k">核心工具</div><div class="v">valgrind</div><div class="d"><code>--tool=lackey --trace-mem=yes</code> 生成程序访存轨迹 trace</div></div>
+        </div>
+      </section>
+
+      <section class="card" id="parta">
+        <h2><span class="sec-num">2</span>Part A 核心考点：地址切分、Valgrind Trace 与 LRU 模拟器</h2>
+        <div class="diagram-box">
+          <svg viewBox="0 0 820 115" width="820" height="115" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+            <text x="410" y="20" text-anchor="middle" font-weight="800" font-size="13" fill="#1b2432">64 位内存地址切分（S = 2^s 组，每组 E 行，每块 B = 2^b 字节，总容量 C = S × E × B）</text>
+            <rect x="20" y="34" width="380" height="50" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="210" y="56" text-anchor="middle" font-weight="800" font-size="13" fill="#1d4ed8">Tag 标记位（t = 64 - s - b 位）</text>
+            <text x="210" y="74" text-anchor="middle" font-size="11.5" fill="#1e40af">tag = addr &gt;&gt; (s + b)</text>
+
+            <rect x="408" y="34" width="210" height="50" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="513" y="56" text-anchor="middle" font-weight="800" font-size="13" fill="#065f46">Set Index 组索引（s 位）</text>
+            <text x="513" y="74" text-anchor="middle" font-size="11.5" fill="#065f46">set = (addr &gt;&gt; b) &amp; ((1&lt;&lt;s)-1)</text>
+
+            <rect x="626" y="34" width="174" height="50" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="713" y="56" text-anchor="middle" font-weight="800" font-size="13" fill="#b45309">Block Offset（b 位）</text>
+            <text x="713" y="74" text-anchor="middle" font-size="11.5" fill="#92400e">对齐假设下可忽略 size</text>
+
+            <text x="410" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">
+              Part B 评测缓存参数：s = 5 (32 组), E = 1 (直接映射), b = 5 (每块 32 字节 = 8 个 int) → 总容量 1024 字节 (1 KiB)！
+            </text>
+          </svg>
+        </div>
+
+        <h3>2.1 Valgrind 轨迹文件四种操作（2025 第 31、32、33 题直接出处！）</h3>
+        <table>
+          <thead><tr><th>操作类型</th><th>行格式（注意前导空格！）</th><th>含义</th><th><code>csim.c</code> 处理方式</th></tr></thead>
+          <tbody>
+            <tr><td><strong><code>I</code></strong></td><td><code>I 0400d7d4,8</code>（<strong>无前导空格</strong>）</td><td>Instruction Load（指令加载）</td><td><strong>直接忽略！</strong>（实验只模拟数据缓存 Data Cache）</td></tr>
+            <tr><td><strong><code>L</code></strong></td><td><code> L 04f6b868,8</code>（有 1 个空格）</td><td>Data Load（数据加载）</td><td>查 Cache 1 次：<code>hit</code>，或 <code>miss</code>（组满则伴随 <code>eviction</code>）</td></tr>
+            <tr><td><strong><code>S</code></strong></td><td><code> S 7ff0005c8,8</code>（有 1 个空格）</td><td>Data Store（数据存储）</td><td>查 Cache 1 次：同 <code>L</code>（假设写回+写分配，只计 hit/miss/evict）</td></tr>
+            <tr><td><strong><code>M</code></strong></td><td><code> M 0421c7f0,4</code>（有 1 个空格）</td><td>Data Modify（数据修改）</td><td><strong>等价于一次 <code>L</code> 紧跟一次 <code>S</code>！</strong>结果只能是 <strong><code>hit hit</code></strong> 或 <strong><code>miss [eviction] hit</code></strong>！</td></tr>
+          </tbody>
+        </table>
+
+        <h3>2.2 Part A 必背编程规则</h3>
+        <ul>
+          <li><strong>命令行解析</strong>：推荐使用 <strong><code>getopt</code></strong>（<code>&lt;getopt.h&gt;</code>）解析 <code>-h -v -s &lt;s&gt; -E &lt;E&gt; -b &lt;b&gt; -t &lt;trace&gt;</code>（2025 第 35 题原题！）。</li>
+          <li><strong>动态内存分配</strong>：必须支持任意 <code>s, E, b</code>，因此必须用 <code>malloc</code> 动态分配模拟缓存结构（每行含 <code>valid</code>、<code>tag</code>、LRU 时间戳/链表）。</li>
+          <li><strong>对齐假设</strong>：假设每次访存都正确对齐、<strong>绝不跨越缓存块边界</strong>，因此可以忽略 trace 中的 <code>size</code> 字段；但地址是 <strong>64 位十六进制</strong>！</li>
+          <li><strong>结果输出</strong>：程序末尾必须调用 <code>cachelab.h</code> 里的 <strong><code>printSummary(hits, misses, evictions)</code></strong> 并返回 <code>0</code>；可用 <code>csim-ref -v</code> 逐行比对调试。</li>
+        </ul>
+      </section>
+
+      <section class="card" id="partb">
+        <h2><span class="sec-num">3</span>Part B 核心考点：矩阵转置、分块（Blocking）与对角线冲突</h2>
+        <div class="callout tip">
+          <div class="callout-title">为什么朴素转置 <code>B[j][i] = A[i][j]</code> 慢如蜗牛？</div>
+          <p>按行读 <code>A</code> 时每加载 1 块（32B = 8 个 <code>int</code>）能连续命中 7 次（空间局部性极好）；但按<strong>列</strong>写 <code>B</code> 时步幅是一整行，每次写都换一个新块！更惨的是在 <strong>32×32</strong> 矩阵中，每行 32 个 <code>int</code> = 128 字节（占 4 组），<strong>每隔 8 行就会映射到同一个 Cache 组</strong>，直接映射（<code>E=1</code>）下立刻发生疯狂的<strong>冲突不命中（Conflict Miss）</strong>！</p>
+        </div>
+        <h3>3.1 分块（Blocking）与对角线冲突消除（2025 第 34 题！）</h3>
+        <ul>
+          <li><strong>分块核心思想</strong>：把大矩阵切分成能装进 1KB Cache 的小块（如 <code>32×32</code> 用 <strong>8×8</strong> 分块，<code>64×64</code> 用 <strong>8×8 内套 4×4</strong> 借 <code>B</code> 暂存，<code>60×68</code> 用 <strong>16×16</strong> 或自定义分块），一次专注转置一个小块，同时最大化读 <code>A</code> 与写 <code>B</code> 的空间/时间局部性！</li>
+          <li><strong>对角线块冲突（<code>A</code> 与 <code>B</code> 撞组）</strong>：在 <code>32×32</code> 和 <code>64×64</code> 中，<code>A[i][j]</code> 与 <code>B[i][j]</code> 映射到<strong>完全相同的缓存组</strong>！如果在对角线块中边读 <code>A</code> 边写 <code>B</code>，会互相把对方踢出缓存（抖动 thrashing）。解法：<strong>一次用 8 个 <code>int</code> 局部变量先把 <code>A</code> 的一整行（8 个元素）读到寄存器里，再依次写入 <code>B</code>！</strong></li>
+          <li><strong>64×64 为什么 8×8 简单分块不行？</strong>64 个 <code>int</code> = 256 字节 = 占 8 组，整个 Cache 只有 32 组，<strong>每 4 行就会发生自冲突</strong>！所以 <code>8×8</code> 块内上下两半（前 4 行 vs 后 4 行）会撞组，必须分成 4 个 <code>4×4</code> 子块并巧用 <code>B</code> 的右上角暂存中转！</li>
+        </ul>
+        <h3>3.2 Part B 严格规则（闭卷最爱考！）</h3>
+        <table>
+          <thead><tr><th>规则项</th><th>具体限制</th><th>为什么这样规定？</th></tr></thead>
+          <tbody>
+            <tr><td><strong>局部变量上限</strong></td><td>调用栈上同时最多 <strong>12 个 <code>int</code> 变量</strong>（含辅助函数累加！）；禁止 <code>long</code> 或位拼接塞多值、禁止内联汇编</td><td>因为 Valgrind trace 过滤掉了栈访问！不限制局部变量，就能把整个矩阵塞进栈数组白嫖 0 miss！</td></tr>
+            <tr><td><strong>数组与内存</strong></td><td><strong>禁止</strong>定义任何局部数组，<strong>禁止</strong>调用 <code>malloc</code>，<strong>禁止</strong>递归</td><td>同上，防止绕过数据缓存统计</td></tr>
+            <tr><td><strong>修改权限</strong></td><td><strong>禁止修改 <code>A</code></strong>，但可以任意读写/暂存利用 <strong><code>B</code></strong></td><td>所以 <code>64×64</code> 可以合法地拿 <code>B</code> 的未写入子块当临时缓冲区！</td></tr>
+            <tr><td><strong>函数注册与满分线</strong></td><td>不能改描述串 <code>"Transpose submission"</code>；满分线：<code>32×32</code> &lt; <strong>300</strong>、<code>64×64</code> &lt; <strong>1300</strong>、<code>60×68</code> &lt; <strong>1600</strong></td><td>评分器靠精确匹配描述串找到提交函数；允许针对三种尺寸分别特化</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card" id="real-2025">
+        <h2><span class="sec-num">4</span>2025 年 Lab Test L5 原题精讲（5 题 · 共 10 分）</h2>
+        <div class="quiz-toolbar">
+          <div>完整还原 2025 试卷第 31–35 题——几乎全是 writeup 原话送分题！</div>
+          <div class="btn-row">
+            <button class="btn" type="button" onclick="toggleAllExplain(true)">展开全部解析</button>
+            <button class="btn" type="button" onclick="toggleAllExplain(false)">收起全部解析</button>
+            <button class="btn primary" type="button" onclick="resetQuiz()">重置全部作答</button>
+          </div>
+        </div>
+        <div id="realQuizContainer"></div>
+      </section>
+
+      <section class="card" id="mock-exam">
+        <h2><span class="sec-num">5</span>CacheLab 高仿真模拟题（8 题 · 共 16 分）</h2>
+        <div id="mockQuizContainer"></div>
+      </section>
+
+      <section class="card" id="cheatsheet">
+        <h2><span class="sec-num">6</span>考前 3 分钟极速记忆卡（L5 CacheLab）</h2>
+        <div class="cheat-grid">
+          <div class="cheat-box">
+            <h4>Part A 必背</h4>
+            <ul>
+              <li><code>valgrind</code> 用途：生成程序运行时的<strong>内存访问轨迹（trace）</strong></li>
+              <li><code>I</code>（指令加载，无空格）<strong>忽略</strong>；<code>L/S</code>（1 次访存）；<code>M</code> = <strong><code>L + S</code></strong>（最多 1 miss，必伴 1 hit）</li>
+              <li>CLI 解析推荐 <strong><code>getopt</code></strong>；末尾调用 <code>printSummary</code>；替换策略 <strong>LRU</strong></li>
+              <li>对齐假设：单次访存不跨块，可忽略 <code>size</code>；地址为 <strong>64 位十六进制</strong></li>
+            </ul>
+          </div>
+          <div class="cheat-box">
+            <h4>Part B 必背</h4>
+            <ul>
+              <li>评测缓存：<code>s=5, E=1, b=5</code>（32 组 × 1 行 × 32B = <strong>1KB 直接映射</strong>，每块 8 个 <code>int</code>）</li>
+              <li>硬性限制：栈上最多 <strong>12 个 <code>int</code></strong>，禁数组/<code>malloc</code>/递归/改 <code>A</code>（可改 <code>B</code>）</li>
+              <li>32×32 满 8 行撞组（对角线用 8 变量防 <code>A/B</code> 冲突）；64×64 满 4 行撞组</li>
+              <li>满分线：<code>32×32</code> &lt; 300、<code>64×64</code> &lt; 1300、<code>60×68</code> &lt; 1600；测试用 <code>test-trans</code>、<code>driver.py</code></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const realQuestions = [
+  {
+    "id": "L5R1",
+    "badge": "2025 真题 · 第31题",
+    "badgeClass": "real",
+    "stem": "在 CacheLab 实验中，valgrind 工具的主要用途是什么？",
+    "options": [
+      "作为参考缓存模拟器 (csim-ref) 来检查输出结果",
+      "编译 csim.c 和 trans.c 文件",
+      "生成程序运行时的内存访问轨迹 (trace files)",
+      "自动评估 Part B 矩阵转置的性能得分"
+    ],
+    "answer": 2,
+    "explain": "valgrind --tool=lackey --trace-mem=yes 用来捕获程序运行期间的内存访问轨迹（trace files）。"
+  },
+  {
+    "id": "L5R2",
+    "badge": "2025 真题 · 第32题",
+    "badgeClass": "real",
+    "stem": "在 CacheLab Part A (csim.c) 中，模拟器需要解析轨迹文件中的内存访问操作。根据 writeup，下列哪个操作类型应该被忽略？",
+    "options": [
+      "M (数据修改)",
+      "L (数据加载)",
+      "S (数据存储)",
+      "I (指令加载)"
+    ],
+    "answer": 3,
+    "explain": "Part A 仅模拟数据缓存，必须忽略所有指令加载 I（行首无空格）。"
+  },
+  {
+    "id": "L5R3",
+    "badge": "2025 真题 · 第33题",
+    "badgeClass": "real",
+    "stem": "当缓存模拟器 (csim.c) 解析到一行 M（数据修改）操作时，它应该如何处理？",
+    "options": [
+      "将其视为单次内存访问，最多导致一次 miss 和一次可能的 eviction",
+      "将其视为一次数据加载 (L) 和紧随其后的一次数据存储 (S)。这可能导致两次命中，或者一次未命中和一次命中（可能伴随淘汰）",
+      "忽略此操作，因为实验只关心 L 和 S",
+      "只将其视为一次数据存储 (S)"
+    ],
+    "answer": 1,
+    "explain": "cachelab.pdf 原话：M = 一次 L 紧跟一次同地址 S，因此结果是 hit hit，或者 miss [eviction] hit。"
+  },
+  {
+    "id": "L5R4",
+    "badge": "2025 真题 · 第34题",
+    "badgeClass": "real",
+    "stem": "针对 Part B 朴素逐行扫描转置性能不佳，Blocking（分块）策略的核心思想是如何解决这个问题的？",
+    "options": [
+      "交换 i 和 j 循环顺序改为逐列扫描",
+      "一次只处理一个对角线元素再处理非对角线",
+      "将大矩阵划分为适合装入缓存的小子矩阵（块），通过一次只对一个块进行转置，最大化局部性，重复使用从 A 读入缓存的数据同时改善对 B 写入的局部性",
+      "利用 12 个局部变量一次性读 12 个元素写入 B 的不同行"
+    ],
+    "answer": 2,
+    "explain": "分块将大矩阵拆成可驻留 Cache 的子块，同时提升对 A 读取和 B 写入的空间与时间局部性。"
+  },
+  {
+    "id": "L5R5",
+    "badge": "2025 真题 · 第35题",
+    "badgeClass": "real",
+    "stem": "在 CacheLab Part A 编写缓存模拟器 (csim.c) 时，推荐使用哪个 C 语言函数来解析命令行参数（如 -s, -E, -b 等）？",
+    "options": [
+      "scanf",
+      "getopt",
+      "mmap",
+      "fopen"
+    ],
+    "answer": 1,
+    "explain": "cachelab.pdf §6.1 明确推荐使用 getopt（包含 <getopt.h> / <unistd.h>）解析命令行选项。"
+  }
+];
+    const mockQuestions = [
+  {
+    "id": "L5M1",
+    "badge": "模拟题 1 · Part B 硬件参数",
+    "badgeClass": "hot",
+    "stem": "CacheLab Part B 评测矩阵转置性能时使用的缓存参数为 (s=5, E=1, b=5)。该缓存的总数据容量以及每个缓存块能存放多少个 4 字节 int 分别是：",
+    "options": [
+      "512 字节，4 个 int",
+      "1024 字节（1KB），8 个 int",
+      "2048 字节（2KB），16 个 int",
+      "4096 字节（4KB），32 个 int"
+    ],
+    "answer": 1,
+    "explain": "S = 2^5 = 32 组，E = 1 行/组（直接映射），B = 2^5 = 32 字节/块 = 8 个 int；总容量 = 32 × 1 × 32 = 1024 字节 = 1KB！"
+  },
+  {
+    "id": "L5M2",
+    "badge": "模拟题 2 · 12 变量限制的原因",
+    "badgeClass": "hot",
+    "stem": "CacheLab Part B 严格规定栈上同时最多只能定义 12 个 int 局部变量、且禁用局部数组和 malloc，这样规定的根本原因是：",
+    "options": [
+      "编译器在 64 位机器上只支持 12 个局部变量",
+      "为了过滤 valgrind 引入的无关栈访存，评测框架屏蔽了所有栈访问统计，因此必须限制局部变量以防作弊绕过缓存",
+      "为了防止栈溢出攻击",
+      "因为矩阵大小只能被 12 整除"
+    ],
+    "answer": 1,
+    "explain": "cachelab.pdf 第 5 页和第 9 页脚注 2 原话：评测过滤了所有栈访问，如果不限制局部数组/变量，就可以把数据全拷贝到栈上从而统计出极低的 miss！"
+  },
+  {
+    "id": "L5M3",
+    "badge": "模拟题 3 · 地址位切分计算",
+    "badgeClass": "hot",
+    "stem": "在 (s=4, E=2, b=4) 的缓存中，访问地址 0x0000000000000138 时，其组索引（Set Index）和标记（Tag）分别是：",
+    "options": [
+      "Set = 3, Tag = 1",
+      "Set = 8, Tag = 0x13",
+      "Set = 1, Tag = 0x38",
+      "Set = 0x13, Tag = 0"
+    ],
+    "answer": 0,
+    "explain": "b=4（低 4 位 0x8 是块偏移），s=4（次低 4 位 0x3 是组索引 Set=3），剩余高位 0x1 是 Tag！"
+  },
+  {
+    "id": "L5M4",
+    "badge": "模拟题 4 · 冲突未命中计算",
+    "badgeClass": "hot",
+    "stem": "在 Part B 的 1KB 直接映射缓存（s=5, E=1, b=5）上转置 64×64 的 int 矩阵，同一个矩阵 A 内部每隔多少行就会映射到相同的缓存组从而产生冲突不命中？",
+    "options": [
+      "每 2 行",
+      "每 4 行",
+      "每 8 行",
+      "每 16 行"
+    ],
+    "answer": 1,
+    "explain": "64×64 矩阵每行占 64×4 = 256 字节 = 8 个缓存块（占 8 组）；总共有 32 组，32 / 8 = 4 行！所以每隔 4 行就撞组（32×32 则是每 8 行撞组）！"
+  },
+  {
+    "id": "L5M5",
+    "badge": "模拟题 5 · 对角线优化与 B 数组权限",
+    "badgeClass": "hot",
+    "stem": "关于 CacheLab Part B 的编写限制与技巧，下列说法正确的是：",
+    "options": [
+      "不能修改数组 A，也不能把数组 B 当作临时中转区写入中间结果",
+      "允许修改数组 A 以节省局部变量",
+      "禁止修改数组 A，但可以任意读写数组 B（如 64×64 中利用 B 暂存子块）",
+      "可以使用 6 个 long 变量把 12 个 int 压缩存进去，且不算违规"
+    ],
+    "answer": 2,
+    "explain": "cachelab.pdf §4.3：严禁修改 A、严禁用 long 或位技巧塞多值，但明确写着 You may, however, do whatever you want with the contents of array B!"
+  },
+  {
+    "id": "L5M6",
+    "badge": "模拟题 6 · 忽略 size 字段的前提",
+    "badgeClass": "",
+    "stem": "在 CacheLab Part A 中，csim.c 可以直接忽略 trace 文件每行末尾的 size（访问字节数）字段，这是因为实验做出了什么假设？",
+    "options": [
+      "每次访存大小永远是 1 字节",
+      "所有内存访问都正确对齐，单次访存绝不会跨越缓存块边界",
+      "硬件缓存会自动合并跨块访问",
+      "valgrind 不记录 size 字段"
+    ],
+    "answer": 1,
+    "explain": "cachelab.pdf §4.2 原话：assume that memory accesses are aligned properly, such that a single memory access never crosses block boundaries."
+  },
+  {
+    "id": "L5M7",
+    "badge": "模拟题 7 · LRU 替换推演",
+    "badgeClass": "hot",
+    "stem": "某缓存参数为 (s=2, E=2, b=3)，初始全空。依次访问三块（均映射到 Set 0）：块 A（miss）、块 B（miss）、块 A（hit）、块 C（miss）。在 LRU 策略下，访问块 C 时被淘汰的是：",
+    "options": [
+      "块 A，因为它是最早进入缓存的",
+      "块 B，因为块 A 刚命中被刷新为最近使用，块 B 是最久未使用的",
+      "不发生淘汰，因为每组有 4 行",
+      "随机淘汰 A 或 B"
+    ],
+    "answer": 1,
+    "explain": "E=2 每组 2 行。访问顺序 A → B → A 后，A 是最近使用（MRU），B 是最久未使用（LRU），故 C 进来淘汰 B！注意不要和 FIFO 混淆！"
+  },
+  {
+    "id": "L5M8",
+    "badge": "模拟题 8 · 描述串与工具",
+    "badgeClass": "",
+    "stem": "关于 CacheLab Part B 的测试与提交，下列说法错误的是：",
+    "options": [
+      "不能修改 transpose_submit_desc 的字符串内容 \"Transpose submission\"，因为评分器靠它识别提交函数",
+      "test-trans 会为第 i 个注册的转置函数生成 trace.fi，可用 csim-ref -v 逐步排查 miss 来源",
+      "允许在 transpose_submit 中针对 32×32、64×64、60×68 三种尺寸分别写不同的优化分支",
+      "提交时可以将 csim.c 和 trans.c 在 Windows 上打成 .zip 上传到 Autolab"
+    ],
+    "answer": 3,
+    "explain": "cachelab.pdf §7 明确要求在 Linux 下运行 make 生成 handin.tar 上传，禁止在 Windows/Mac 打包或使用 .zip/.tgz！"
+  }
+];
+
+    const allQuestions = [...realQuestions, ...mockQuestions];
+    const userAnswers = {};
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderQuizList(list, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const letters = ["A", "B", "C", "D"];
+      container.innerHTML = list.map((q, idx) => `
+        <article class="q-card" id="card-${q.id}">
+          <div class="q-meta">
+            <span class="q-tag ${q.badgeClass || ''}">${escapeHtml(q.badge)}</span>
+            <span style="font-size:0.8rem; color:var(--text-muted);" id="status-${q.id}">未作答</span>
+          </div>
+          <div class="q-stem">${idx + 1}. ${escapeHtml(q.stem)}</div>
+          ${q.code ? `<div class="q-code">${escapeHtml(q.code)}</div>` : ""}
+          <div class="options">
+            ${q.options.map((opt, i) => `
+              <button class="opt-btn" type="button" id="opt-${q.id}-${i}" onclick="selectOption('${q.id}', ${i})">
+                <span class="opt-letter">${letters[i]}</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="q-explain" id="exp-${q.id}">
+            <strong>参考答案：${q.alsoCorrect ? q.alsoCorrect.map(x => letters[x]).join(" 或 ") : letters[q.answer]}</strong><br>
+            ${escapeHtml(q.explain)}
+            ${q.multiNote ? `<div style="margin-top:6px; color:var(--amber);">${escapeHtml(q.multiNote)}</div>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function isCorrectAnswer(q, chosen) {
+      if (q.alsoCorrect) return q.alsoCorrect.includes(chosen);
+      return chosen === q.answer;
+    }
+
+    function selectOption(qid, chosenIdx) {
+      const q = allQuestions.find(item => item.id === qid);
+      if (!q) return;
+      userAnswers[qid] = chosenIdx;
+      const card = document.getElementById(`card-${qid}`);
+      const status = document.getElementById(`status-${qid}`);
+      const exp = document.getElementById(`exp-${qid}`);
+      const correct = isCorrectAnswer(q, chosenIdx);
+
+      card.classList.remove("correct", "wrong");
+      card.classList.add(correct ? "correct" : "wrong");
+
+      q.options.forEach((_, i) => {
+        const btn = document.getElementById(`opt-${qid}-${i}`);
+        btn.classList.remove("selected-correct", "selected-wrong", "reveal-correct");
+        if (i === chosenIdx) {
+          btn.classList.add(correct ? "selected-correct" : "selected-wrong");
+        } else if (!correct && isCorrectAnswer(q, i)) {
+          btn.classList.add("reveal-correct");
+        }
+      });
+
+      status.textContent = correct ? "回答正确 (+2分)" : "回答有误 (0分)";
+      status.style.color = correct ? "var(--green)" : "var(--red)";
+      status.style.fontWeight = "700";
+      exp.classList.add("show");
+      updateScore();
+    }
+
+    function updateScore() {
+      const total = allQuestions.length;
+      let answered = 0;
+      let score = 0;
+      allQuestions.forEach(q => {
+        if (userAnswers[q.id] !== undefined) {
+          answered++;
+          if (isCorrectAnswer(q, userAnswers[q.id])) score += 2;
+        }
+      });
+      document.getElementById("answeredCount").textContent = answered;
+      document.getElementById("totalCount").textContent = total;
+      document.getElementById("scoreNum").textContent = score;
+      document.getElementById("maxScoreNum").textContent = total * 2;
+      document.getElementById("progressFill").style.width = total ? `${Math.round((answered / total) * 100)}%` : "0%";
+    }
+
+    function toggleAllExplain(show) {
+      allQuestions.forEach(q => {
+        const exp = document.getElementById(`exp-${q.id}`);
+        if (exp) exp.classList.toggle("show", show);
+      });
+    }
+
+    function resetQuiz() {
+      allQuestions.forEach(q => {
+        delete userAnswers[q.id];
+        const card = document.getElementById(`card-${q.id}`);
+        const status = document.getElementById(`status-${q.id}`);
+        const exp = document.getElementById(`exp-${q.id}`);
+        card.classList.remove("correct", "wrong");
+        status.textContent = "未作答";
+        status.style.color = "var(--text-muted)";
+        status.style.fontWeight = "400";
+        exp.classList.remove("show");
+        q.options.forEach((_, i) => {
+          const btn = document.getElementById(`opt-${q.id}-${i}`);
+          btn.classList.remove("selected-correct", "selected-wrong", "reveal-correct");
+        });
+      });
+      updateScore();
+    }
+
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "浅色模式" : "深色模式";
+    });
+
+    const sections = document.querySelectorAll("section.card");
+    const navLinks = document.querySelectorAll(".toc a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top <= 120) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
+      });
+    }, { passive: true });
+
+    renderQuizList(realQuestions, "realQuizContainer");
+    renderQuizList(mockQuestions, "mockQuizContainer");
+    updateScore();
+
+  </script>
+</body>
+</html>

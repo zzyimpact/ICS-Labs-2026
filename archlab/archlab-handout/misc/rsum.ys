@@ -1,0 +1,59 @@
+###############################################################################
+# Name: <REDACTED>    ID: <REDACTED>
+#
+# rsum.ys - recursively sum the elements of a linked list.
+#
+# Implements  long rsum_list(list_ptr ls)  from examples.c:
+#     if (!ls) return 0;
+#     else { long val = ls->val;
+#            long rest = rsum_list(ls->next);
+#            return val + rest; }
+#
+# Calling convention: the list head is passed in %rdi, the sum is returned in
+# %rax.  %rbx is callee-save, so it is pushed before use and popped before the
+# return; %rdi is pushed across the recursive call because the callee consumes
+# the argument register.  Every push is matched by a pop, so %rsp is restored
+# on exit and the stack usage is 24 bytes per level of recursion.
+###############################################################################
+
+	.pos 0
+	irmovq stack, %rsp		# Set up the stack pointer
+	irmovq ele1, %rdi		# Argument: head of the sample list
+	call rsum_list			# rsum_list(ele1) -> %rax
+	halt				# %rax should be 0xfed
+
+# Sample three-element linked list
+	.align 8
+ele1:
+	.quad 0x00d
+	.quad ele2
+ele2:
+	.quad 0x0e0
+	.quad ele3
+ele3:
+	.quad 0xf00
+	.quad 0
+
+###############################################################################
+# long rsum_list(list_ptr ls)
+#   ls in %rdi, result in %rax
+###############################################################################
+rsum_list:
+	andq %rdi, %rdi			# ls == NULL ?
+	je rsum_base			# yes -> return 0
+	pushq %rbx			# save callee-save register
+	mrmovq (%rdi), %rbx		# val = ls->val
+	pushq %rdi			# save ls across the recursive call
+	mrmovq 8(%rdi), %rdi		# argument = ls->next
+	call rsum_list			# rest = rsum_list(ls->next) -> %rax
+	popq %rdi			# restore ls (not needed later, keeps %rsp balanced)
+	addq %rbx, %rax			# return val + rest
+	popq %rbx			# restore callee-save register
+	ret
+rsum_base:
+	xorq %rax, %rax			# return 0
+	ret
+
+# The stack starts here and grows towards lower addresses
+	.pos 0x200
+stack:

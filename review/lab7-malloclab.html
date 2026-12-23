@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PKU-ICS L7 MallocLab 闭卷复习指南</title>
+  <style>
+
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4fa;
+      --border: #dfe5ef;
+      --text: #1b2432;
+      --text-muted: #5a677d;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-dark: #1d4ed8;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --code-bg: #1e2433;
+      --code-text: #e6edf7;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0f1420;
+      --surface: #171e2e;
+      --surface-alt: #1f293d;
+      --border: #2b3750;
+      --text: #e8eef9;
+      --text-muted: #9aa7bd;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-dark: #93c5fd;
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --code-bg: #0b0f19;
+      --code-text: #e2e8f0;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      max-width: 1320px;
+      margin: 0 auto;
+      gap: 28px;
+      padding: 24px 24px 80px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+    .hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+    }
+    .hub-link:hover { filter: brightness(0.95); }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    .toc-group {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 14px 0 6px;
+    }
+    .toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 2px;
+      transition: all 0.15s;
+    }
+    .toc a:hover, .toc a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .score-widget {
+      margin-top: 16px;
+      padding: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+    .score-widget .score-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .progress-bar {
+      height: 7px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s;
+    }
+
+    .lab-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .lab-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .lab-nav a:hover { color: var(--accent); }
+
+    main { min-width: 0; }
+
+    .hero {
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 32px 34px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.94;
+      font-size: 0.98rem;
+      max-width: 820px;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.38rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--surface-alt);
+    }
+    h2 .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    p { margin: 8px 0 12px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--accent-dark);
+    }
+    body.dark code { color: #93c5fd; }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 15px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      margin: 12px 0 16px;
+    }
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .callout {
+      border-radius: 11px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .callout.tip { border-left-color: var(--green); background: var(--green-soft); }
+    .callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+    .callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+    .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); }
+    .callout-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+    .mini-card .k {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .mini-card .v {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 4px 0;
+    }
+    .mini-card .d { font-size: 0.84rem; color: var(--text-muted); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface-alt); font-weight: 700; }
+
+    .diagram-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 16px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .diagram-box svg { max-width: 100%; height: auto; }
+
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 11px;
+      margin-bottom: 18px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn.primary:hover { filter: brightness(1.06); color: #ffffff; }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      transition: border-color 0.2s;
+    }
+    .q-card.correct { border-color: var(--green); }
+    .q-card.wrong { border-color: var(--red); }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .q-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .q-tag.real { background: var(--purple-soft); color: var(--purple); }
+    .q-tag.hot { background: var(--amber-soft); color: var(--amber); }
+
+    .q-stem { font-weight: 650; margin-bottom: 12px; font-size: 0.97rem; }
+    .q-code {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin: 8px 0 12px;
+      white-space: pre;
+    }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1.5px solid transparent;
+      border-radius: 9px;
+      padding: 10px 13px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.91rem;
+      line-height: 1.5;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .opt-btn.selected-correct { background: var(--green-soft); border-color: var(--green); }
+    .opt-btn.selected-correct .opt-letter { background: var(--green); color: #fff; border-color: var(--green); }
+    .opt-btn.selected-wrong { background: var(--red-soft); border-color: var(--red); }
+    .opt-btn.selected-wrong .opt-letter { background: var(--red); color: #fff; border-color: var(--red); }
+    .opt-btn.reveal-correct { border-color: var(--green); background: var(--green-soft); }
+
+    .q-explain {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border-left: 3.5px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .q-explain.show { display: block; }
+    .q-explain strong { color: var(--accent); }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .cheat-box {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px 16px;
+      background: var(--surface-alt);
+    }
+    .cheat-box h4 { margin: 0 0 8px; font-size: 0.95rem; color: var(--accent); }
+    .cheat-box ul { margin: 0; padding-left: 18px; font-size: 0.87rem; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 14px; }
+      .sidebar { position: static; max-height: none; }
+      .grid-2, .grid-3, .grid-4, .cheat-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="hub-link" href="index.html">← 返回 ICS Lab 复习总目录</a>
+      <div class="brand">
+        <span class="brand-title">L7 MallocLab 复习</span>
+        <button class="theme-btn" id="themeToggle" type="button">深色模式</button>
+      </div>
+
+      <nav class="toc">
+        <div class="toc-group">核心知识模块</div>
+        <a href="#overview">1. 一图看懂：MallocLab 做什么？</a>
+        <a href="#api-rules">2. 六大函数语义与严禁红线</a>
+        <a href="#design-space">3. 块结构、空闲链表与性能权衡</a>
+        <div class="toc-group">刷题与冲刺</div>
+        <a href="#real-2025">4. 2025 Lab Test L7 真题（5题）</a>
+        <a href="#mock-exam">5. MallocLab 高仿真模拟题（8题）</a>
+        <a href="#cheatsheet">6. 考前 3 分钟极速记忆卡</a>
+      </nav>
+
+      <div class="score-widget">
+        <div>刷题进度：<strong id="answeredCount">0</strong> / <strong id="totalCount">13</strong></div>
+        <div style="margin-top:4px;">当前得分：<span class="score-num" id="scoreNum">0</span> / <span id="maxScoreNum">26</span> 分</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="lab-nav">
+        <a href="lab6-shelllab.html">← L6 ShellLab</a>
+        <a href="lab8-proxylab.html">L8 ProxyLab →</a>
+      </div>
+    </aside>
+
+    <main>
+      <header class="hero" style="background: linear-gradient(135deg, #831843 0%, #be185d 55%, #ec4899 100%);">
+        <div class="hero-badges">
+          <span class="badge">PKU-ICS L7（10分）</span>
+          <span class="badge">满分 100/100</span>
+          <span class="badge">8字节对齐 · 2^32 偏移</span>
+          <span class="badge">分离链表与堆检查器</span>
+        </div>
+        <h1>L7 MallocLab 闭卷全攻略：分配器规范、空闲链表与空间/速度权衡</h1>
+        <p>不用背一行指针宏！用一张块布局图 + 一张语义对照表，把 <strong>8 字节对齐陷阱</strong>、<strong><code>mem_sbrk</code> 规则</strong>、<strong><code>realloc/calloc/free(NULL)</code> 细节</strong>、<strong>2<sup>32</sup> 偏移量优化</strong>与 <strong><code>mm_checkheap</code> 不变量</strong>全部牢记于心！</p>
+      </header>
+
+      
+      <section class="card" id="overview">
+        <h2><span class="sec-num">1</span>一图看懂：MallocLab 到底做了什么？</h2>
+        <p>
+          <strong>一句话总结</strong>：让你在 <code>mm.c</code> 中从零实现一套通用 <strong>C 语言动态内存分配器</strong>（<code>mm_init</code>、<code>malloc</code>、<code>free</code>、<code>realloc</code>、<code>calloc</code>、以及堆一致性检查器 <code>mm_checkheap</code>），不能偷调系统 <code>libc</code> 的 <code>malloc</code> 或 <code>sbrk/mmap</code>，只能向模拟内存库 <code>memlib.c</code> 的 <strong><code>mem_sbrk</code></strong> 要大块堆空间，然后自己切块、合并、管理空闲链表，同时把<strong>空间利用率（U）</strong>和<strong>吞吐量（T）</strong>推向极致！
+        </p>
+        <div class="grid-4">
+          <div class="mini-card"><div class="k">对齐要求（必考坑！）</div><div class="v">8 字节对齐</div><div class="d">虽然是 64 位机器，但实验规定返回指针满足 <strong>8 字节对齐</strong>（不是 16！）</div></div>
+          <div class="mini-card"><div class="k">唯一扩堆接口</div><div class="v">mem_sbrk()</div><div class="d">严禁调 <code>libc malloc / sbrk / brk / mmap</code>；且 <code>incr</code> 只能正数</div></div>
+          <div class="mini-card"><div class="k">核心优化红利</div><div class="v">堆 &lt; 2^32 字节</div><div class="d">用 <strong>4 字节偏移量</strong>替代 8 字节指针存空闲链表，空间利用率飙升！</div></div>
+          <div class="mini-card"><div class="k">总分 100 分</div><div class="v">80 性能 + 10 检查 + 10 风格</div><div class="d">性能权重：<strong>利用率 w = 0.60</strong>，吞吐量 0.40；堆检查器占 10 分！</div></div>
+        </div>
+      </section>
+
+      <section class="card" id="api-rules">
+        <h2><span class="sec-num">2</span>六大函数语义与严禁红线（2025 第 41–43 题出处！）</h2>
+        <table>
+          <thead><tr><th>函数</th><th>闭卷必考精确语义</th><th>常见考坑</th></tr></thead>
+          <tbody>
+            <tr><td><code>int mm_init(void)</code></td><td>初始化空堆和所有全局指针；成功返 <code>0</code>，失败返 <code>-1</code></td><td>每个 trace 开始都会重调 <code>mm_init</code>，必须重置全部全局变量；<strong>不要在里面调 <code>mem_init()</code></strong>！</td></tr>
+            <tr><td><code>void *malloc(size_t size)</code></td><td>返回至少 <code>size</code> 字节有效载荷指针，位于堆内、不重叠、<strong>8 字节对齐</strong></td><td>内容<strong>未初始化</strong>（可能有垃圾数据）</td></tr>
+            <tr><td><code>void free(void *ptr)</code></td><td>释放由本分配器分配且未释放的块</td><td><strong><code>free(NULL)</code> 完全合法，什么也不做</strong>（绝不会崩溃！）</td></tr>
+            <tr><td><code>void *realloc(void *ptr, size_t size)</code></td><td>调整已分配块大小，保留 <code>min(old, new)</code> 字节内容，多余部分未初始化</td><td>① <code>realloc(NULL, s)</code> ≡ <code>malloc(s)</code>；<br>② <strong><code>realloc(ptr, 0)</code> ≡ <code>free(ptr)</code> 并返回 <code>NULL</code></strong>；<br>③ 若搬家到新地址，<strong>旧块自动被释放</strong>，用户绝不能再释放旧块！</td></tr>
+            <tr><td><code>void *calloc(size_t nmemb, size_t size)</code></td><td>分配 <code>nmemb * size</code> 字节并<strong>全部清零初始化</strong></td><td>与 <code>malloc</code> 不仅参数不同，还会清零；不计入吞吐量评分</td></tr>
+            <tr><td><code>void mm_checkheap(int lineno)</code></td><td>堆一致性检查器（占 <strong>10 分</strong>！），通常传 <code>__LINE__</code></td><td><strong>正常时必须保持沉默（不输出任何信息）</strong>，只在发现错误时报错并 <code>exit</code>！</td></tr>
+          </tbody>
+        </table>
+        <div class="callout warn">
+          <div class="callout-title">⚠️ 严禁定义全局数组/链表/树！（<code>malloclab.pdf</code> §8）</div>
+          <p><code>mm.c</code> 中只允许定义全局<strong>标量、指针和小型 struct</strong>，严禁定义全局数组/链表/树（因为 driver 无法把全局变量计入堆利用率统计！）。如果需要存放分离空闲链表的桶头数组，可以把它放在<strong>堆的最开头</strong>（计入堆大小）！此外禁止针对特定 trace 作弊（发现扣 16 分），也不能直接照搬教材隐式链表（直接 0 分）。</p>
+        </div>
+      </section>
+
+      <section class="card" id="design-space">
+        <h2><span class="sec-num">3</span>分配器架构设计、合并技术与性能权衡（2025 第 44–45 题！）</h2>
+        <div class="diagram-box">
+          <svg viewBox="0 0 820 140" width="820" height="140" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+            <text x="410" y="20" text-anchor="middle" font-weight="800" font-size="13" fill="#1b2432">典型已分配块 vs 空闲块结构（利用 8 字节对齐 → 头部低 3 位腾出来存标志位！）</text>
+            <rect x="20" y="36" width="120" height="50" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+            <text x="80" y="57" text-anchor="middle" font-weight="800" font-size="12" fill="#991b1b">Header (4B)</text>
+            <text x="80" y="75" text-anchor="middle" font-size="10.5" fill="#991b1b">size | prev_alloc | alloc</text>
+
+            <rect x="145" y="36" width="125" height="50" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="207" y="57" text-anchor="middle" font-weight="800" font-size="12" fill="#1d4ed8">pred 偏移 (4B)</text>
+            <text x="207" y="75" text-anchor="middle" font-size="10.5" fill="#1e40af">仅空闲块！堆&lt;2^32</text>
+
+            <rect x="275" y="36" width="125" height="50" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="337" y="57" text-anchor="middle" font-weight="800" font-size="12" fill="#1d4ed8">succ 偏移 (4B)</text>
+            <text x="337" y="75" text-anchor="middle" font-size="10.5" fill="#1e40af">相对 mem_heap_lo()</text>
+
+            <rect x="405" y="36" width="275" height="50" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="542" y="57" text-anchor="middle" font-weight="800" font-size="12" fill="#065f46">Payload / 未使用空间（已分配块无 pred/succ/footer！）</text>
+            <text x="542" y="75" text-anchor="middle" font-size="10.5" fill="#065f46">起始地址 8 字节对齐（Header 位于 4 mod 8）</text>
+
+            <rect x="685" y="36" width="115" height="50" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="742" y="57" text-anchor="middle" font-weight="800" font-size="12" fill="#b45309">Footer (4B)</text>
+            <text x="742" y="75" text-anchor="middle" font-size="10.5" fill="#92400e">边界标记（O(1)合并）</text>
+
+            <text x="410" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">
+              最小空闲块 = 4(Hdr)+4(pred)+4(succ)+4(Ftr) = 16 字节！（若存 8B 指针则需 24 字节，内部碎片大增！）
+            </text>
+            <text x="410" y="133" text-anchor="middle" font-size="11.5" fill="#059669">
+              进阶优化：在 Header 借用倒数第 2 位存“前一块是否已分配（prev_alloc）”，已分配块可彻底省掉 4 字节 Footer！
+            </text>
+          </svg>
+        </div>
+
+        <h3>3.1 三种空闲链表组织 × 三种查找策略</h3>
+        <table>
+          <thead><tr><th>维度</th><th>方案对比</th><th>核心优缺点与权衡</th></tr></thead>
+          <tbody>
+            <tr><td><strong>空闲链表结构</strong></td><td>① <strong>隐式空闲链表</strong>（Implicit）<br>② <strong>显式空闲链表</strong>（Explicit）<br>③ <strong>分离空闲链表</strong>（Segregated）</td><td>① 分配 O(总块数)，太慢（禁止提交）；<br>② 只串空闲块，分配 O(空闲块数)；<br>③ <strong>按大小类分桶</strong>，分配接近 O(1) 且天然近似 Best Fit（高分标配！）</td></tr>
+            <tr><td><strong>查找/放置策略</strong></td><td>① <strong>First Fit</strong>（首次适配）<br>② <strong>Next Fit</strong>（下次适配）<br>③ <strong>Best Fit</strong>（最佳适配）</td><td><strong>核心权衡（2025 第 44 题！）</strong>：追求高<strong>空间利用率</strong>需要更彻底（因而更慢）的扫描（如 Best Fit）；追求高<strong>吞吐量</strong>需要快但更粗糙的扫描（如 First/Next Fit）！二者存在根本冲突！</td></tr>
+            <tr><td><strong>边界标记与合并</strong></td><td>Footer（脚部）+ 立即合并（Coalescing）</td><td>靠 Footer 实现 <strong>O(1) 常数时间向后（前驱物理块）合并</strong>，防止假碎片（相邻两个空闲块未合并导致大请求失败）；堆首尾放 <strong>序言块（Prologue）</strong> 与 <strong>结尾块（Epilogue）</strong> 消除边界特判！</td></tr>
+          </tbody>
+        </table>
+
+        <h3>3.2 <code>mm_checkheap</code> 应检查哪些不变量？（writeup §9 列表）</h3>
+        <ul>
+          <li><strong>堆级检查</strong>：序言块/结尾块正确性、每块地址 8 字节对齐、所有块在 <code>mem_heap_lo()</code>~<code>mem_heap_hi()</code> 内、Header/Footer 大小与标志位一致、<strong>不存在连续两个未合并的空闲块</strong>！</li>
+          <li><strong>空闲链表级检查</strong>：双向指针一致性（A 的 next 是 B 则 B 的 prev 必是 A）、所有指针在堆范围内、按堆遍历数的空闲块总数 == 按链表遍历数的空闲块总数、分离链表每个桶内块大小均落入该桶区间！</li>
+        </ul>
+      </section>
+
+      <section class="card" id="real-2025">
+        <h2><span class="sec-num">4</span>2025 年 Lab Test L7 原题精讲（5 题 · 共 10 分）</h2>
+        <div class="quiz-toolbar">
+          <div>完整还原 2025 试卷第 41–45 题——全在 <code>malloclab.pdf</code> 的字里行间！</div>
+          <div class="btn-row">
+            <button class="btn" type="button" onclick="toggleAllExplain(true)">展开全部解析</button>
+            <button class="btn" type="button" onclick="toggleAllExplain(false)">收起全部解析</button>
+            <button class="btn primary" type="button" onclick="resetQuiz()">重置全部作答</button>
+          </div>
+        </div>
+        <div id="realQuizContainer"></div>
+      </section>
+
+      <section class="card" id="mock-exam">
+        <h2><span class="sec-num">5</span>MallocLab 高仿真模拟题（8 题 · 共 16 分）</h2>
+        <div id="mockQuizContainer"></div>
+      </section>
+
+      <section class="card" id="cheatsheet">
+        <h2><span class="sec-num">6</span>考前 3 分钟极速记忆卡（L7 MallocLab）</h2>
+        <div class="cheat-grid">
+          <div class="cheat-box">
+            <h4>规则与数字必背</h4>
+            <ul>
+              <li>返回指针对齐要求：<strong>8 字节对齐</strong>（千万别选 16！）</li>
+              <li>堆上限：<strong>&lt; 2<sup>32</sup> 字节</strong> → 指针可压缩为 <strong>4 字节偏移量</strong></li>
+              <li>唯一扩堆方式：<code>mem_sbrk(incr)</code>（<code>incr &gt; 0</code>）；严禁 <code>libc malloc / sbrk / mmap</code></li>
+              <li>禁止全局数组/链表/树（只许标量/指针/struct）；大表放堆开头</li>
+              <li>评分：80 性能（<code>w=0.6</code> 偏重利用率，<code>Umax=0.9, Tmax=0.9</code>）+ 10 <code>mm_checkheap</code> + 10 风格</li>
+            </ul>
+          </div>
+          <div class="cheat-box">
+            <h4>语义与数据结构必背</h4>
+            <ul>
+              <li><code>free(NULL)</code> 无操作合法；<code>calloc</code> <strong>清零</strong>；<code>realloc(ptr, 0)</code> 等价 <code>free</code> 并返 <code>NULL</code></li>
+              <li><code>realloc</code> 搬迁新地址时<strong>自动释放旧块</strong>，保留 <code>min(old, new)</code> 内容</li>
+              <li>空间利用率 vs 吞吐量存在根本权衡：彻底扫描（Best Fit）利用率高但慢</li>
+              <li>边界标记 Footer 实现 O(1) 合并；已分配块可用 <code>prev_alloc</code> 位去脚部省 4B</li>
+              <li><code>mm_checkheap</code> 正常时必须<strong>静默无输出</strong>；<code>mdriver -D</code> 开启最高级随机字节破坏检测</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const realQuestions = [
+  {
+    "id": "L7R1",
+    "badge": "2025 真题 · 第41题",
+    "badgeClass": "real",
+    "stem": "MallocLab 实现的分配器需保证返回的指针满足什么样的对齐要求？",
+    "options": [
+      "4 字节对齐",
+      "8 字节对齐",
+      "16 字节对齐",
+      "根据请求大小动态对齐"
+    ],
+    "answer": 1,
+    "explain": "malloclab.pdf §5 & §8 多次明确要求：Your malloc implementation must always return 8-byte aligned pointers!（最经典易错点：不要与 glibc 的 16 字节混淆）"
+  },
+  {
+    "id": "L7R2",
+    "badge": "2025 真题 · 第42题",
+    "badgeClass": "real",
+    "stem": "在 MallocLab 中关于系统调用和库函数的使用，以下说法正确的是？",
+    "options": [
+      "可以使用 libc 的 malloc",
+      "可以使用 sbrk 系统调用来扩展堆",
+      "必须通过调用 memlib.c 中的 mem_sbrk 函数来扩展堆",
+      "分配大空间时，可以使用 mmap 等内存管理函数"
+    ],
+    "answer": 2,
+    "explain": "malloclab.pdf 严禁调用任何外部内存管理库函数或系统调用（malloc/sbrk/brk/mmap 均禁止），必须调用 memlib.c 提供的 mem_sbrk！"
+  },
+  {
+    "id": "L7R3",
+    "badge": "2025 真题 · 第43题",
+    "badgeClass": "real",
+    "stem": "以下关于各函数行为的描述中，哪一项是正确的？",
+    "options": [
+      "free(NULL) 是非法的，会导致程序崩溃或未定义行为",
+      "当 realloc 为了扩容而将数据移动到新地址时，旧块会自动被释放，用户不需要再调用其他函数释放该块",
+      "calloc 与 malloc 区别仅在于参数形式不同，两个函数分配的内存区域都是未初始化的",
+      "realloc(ptr, 0)（其中 ptr 不为 NULL）的行为是将该块的大小标记为 0，但保留已分配状态并返回原指针"
+    ],
+    "answer": 1,
+    "explain": "A 错（free(NULL) 合法且无操作）；C 错（calloc 会把内存清零）；D 错（realloc(ptr,0) 等价于 free(ptr) 并返回 NULL）；B 正确！"
+  },
+  {
+    "id": "L7R4",
+    "badge": "2025 真题 · 第44题",
+    "badgeClass": "real",
+    "stem": "在设计分配器时，关于空闲块查找策略以及空间利用率和吞吐量的描述，哪一项是正确的？",
+    "options": [
+      "获得更高的空间利用率往往需要对空闲块进行更彻底（因此也更慢）的扫描，以选出最适合当前需求的块",
+      "为了追求极致的吞吐量，总是应该使用最佳适配（best fit）策略，因为它能最快定位到大小刚好合适的块",
+      "高空间利用率和高运行速度之间不存在冲突，好的算法可以同时最大化这两个指标",
+      "对于内存较大的机器，在设计分配器时应当更关注空间利用率，而不是吞吐量"
+    ],
+    "answer": 0,
+    "explain": "malloclab.pdf §12 原文：高利用率与高吞吐量存在核心权衡，更彻底的扫描（如 best fit）能提升利用率但会降低速度。"
+  },
+  {
+    "id": "L7R5",
+    "badge": "2025 真题 · 第45题",
+    "badgeClass": "real",
+    "stem": "虽然实验环境是 64 位的，但 writeup 指出了堆大小有一个特殊限制，并且该限制为我们提供了一种优化思路，这个限制是？",
+    "options": [
+      "堆的大小不会超过 2^32 字节",
+      "堆的大小不会超过 2^64 字节",
+      "堆大小受限于物理内存大小",
+      "堆中的数据不会被交换到外部存储中"
+    ],
+    "answer": 0,
+    "explain": "malloclab.pdf §5 原话：the size of the heap will never be greater than or equal to 2^32 bytes。利用这一点可用 4 字节相对偏移量代替 8 字节指针存放空闲链表前后继，大幅减少最小块开销！"
+  }
+];
+    const mockQuestions = [
+  {
+    "id": "L7M1",
+    "badge": "模拟题 1 · 2^32 优化落地",
+    "badgeClass": "hot",
+    "stem": "利用“堆大小不超过 2^32 字节”的限制，在 64 位机器上最经典的内存优化手法是：",
+    "options": [
+      "把所有 char 改成 int",
+      "在显式/分离空闲链表中，用 4 字节无符号整数存储块相对于堆起始地址 mem_heap_lo() 的偏移量，替代 8 字节原始指针",
+      "把 Header 压缩到 1 字节",
+      "直接把所有空闲块存进全局数组"
+    ],
+    "answer": 1,
+    "explain": "因为堆内任意块距 mem_heap_lo() 的偏移量都不超过 2^32，只需 uint32_t（4 字节）即可唯一还原 64 位指针，前驱+后继从 16B 降为 8B！"
+  },
+  {
+    "id": "L7M2",
+    "badge": "模拟题 2 · 全局变量限制",
+    "badgeClass": "hot",
+    "stem": "MallocLab 禁止在 mm.c 中定义全局数组、树或链表（只允许标量、指针和 struct），如果使用分离空闲链表需要存放 16 个桶头指针，规范且合法的做法是：",
+    "options": [
+      "直接定义为 static void *seg_lists[16];",
+      "把这 16 个桶头指针存放在通过 mem_sbrk 申请的堆起始区域中",
+      "用 libc malloc 申请一块数组来存",
+      "放到栈上作为局部数组"
+    ],
+    "answer": 1,
+    "explain": "malloclab.pdf §8 原话：If you need space for large data structures, you can put them at the beginning of the heap（这样就会被正确计入堆大小统计）！"
+  },
+  {
+    "id": "L7M3",
+    "badge": "模拟题 3 · 去脚部优化",
+    "badgeClass": "hot",
+    "stem": "在 8 字节对齐的分配器中，块大小总是 8 的倍数，因此 Header 的低 3 位始终为 0 可作标志位。若利用其中 1 位记录“前一个物理块是否已分配（prev_alloc）”，带来的直接好处是：",
+    "options": [
+      "空闲块不再需要 Header",
+      "已分配块不再需要 4 字节的 Footer（脚部），降低内部碎片并提升小块利用率",
+      "可以跳过 mm_init",
+      "不需要再做块合并"
+    ],
+    "answer": 1,
+    "explain": "Footer 只在“前一个物理块是空闲块、需要向上合并读取其大小”时才会用到！只要当前块 Header 记着 prev_alloc，已分配块根本不需要 Footer，直接省下 4 字节开销！"
+  },
+  {
+    "id": "L7M4",
+    "badge": "模拟题 4 · 性能权重与评分",
+    "badgeClass": "hot",
+    "stem": "关于 MallocLab 的评分机制 P(U, T)，下列说法正确的是：",
+    "options": [
+      "空间利用率 U 与吞吐量 T 的权重完全相同（各占 50%）",
+      "性能公式更偏重空间利用率（w = 0.60），且吞吐量是相对于系统 libc malloc 的比值而非绝对 ops/sec",
+      "直接提交教材中的隐式空闲链表代码可以获得 48 分保底",
+      "堆一致性检查器 mm_checkheap 不计分，仅供自己调试"
+    ],
+    "answer": 1,
+    "explain": "malloclab.pdf §9：w = 0.60 偏重利用率；T = T_mm / T_libc 消除机器差异；照交教材隐式链表得 0 分；mm_checkheap 占 10 分！"
+  },
+  {
+    "id": "L7M5",
+    "badge": "模拟题 5 · mm_checkheap 规范",
+    "badgeClass": "hot",
+    "stem": "关于堆一致性检查器 mm_checkheap(int lineno) 的设计要求，下列说法错误的是：",
+    "options": [
+      "正常执行（堆一致、无错误）时应该保持静默，不打印任何输出",
+      "检测到堆结构错误时，应打印错误信息并调用 exit 终止程序",
+      "每次分配或释放后都应在屏幕上详细打印整个堆的所有块信息，方便助教批改",
+      "应该检查是否存在相邻未合并的空闲块、序言/结尾块以及空闲链表指针一致性"
+    ],
+    "answer": 2,
+    "explain": "malloclab.pdf §5 反复强调：It is very important that your heap checker run silently until it detects some error; otherwise it will produce too much output on large traces!"
+  },
+  {
+    "id": "L7M6",
+    "badge": "模拟题 6 · mem_sbrk 特性",
+    "badgeClass": "",
+    "stem": "关于 memlib.c 提供的模拟堆接口 mem_sbrk(int incr)，下列说法正确的是：",
+    "options": [
+      "可以传入负数 incr 来收缩堆大小",
+      "只能接受正的非零整数 incr 来扩展堆，并返回新分配区域首字节指针",
+      "可以在 mm_init 中先调用 mem_init 再调用 mem_sbrk",
+      "返回的地址一定大于 2^60"
+    ],
+    "answer": 1,
+    "explain": "malloclab.pdf §5 & §6：mem_sbrk 只接受正非零整数（不能收缩堆）；严禁在 mm_init 中调用 mem_init！"
+  },
+  {
+    "id": "L7M7",
+    "badge": "模拟题 7 · 序言块与结尾块",
+    "badgeClass": "",
+    "stem": "在堆的起始和末尾放置特殊的序言块（Prologue Block，标为已分配）和结尾块（Epilogue Header，大小 0、标为已分配）的主要目的是：",
+    "options": [
+      "满足 64 字节对齐",
+      "消除合并（coalescing）时检查堆首、堆尾越界的特殊边界条件判断",
+      "用来存放 calloc 的清零模板",
+      "防止缓冲区溢出攻击"
+    ],
+    "answer": 1,
+    "explain": "CS:APP §9.9.12 经典技巧：因为序言块和结尾块永远标为“已分配”，合并相邻空闲块时永远不会越过堆边界，无需写一堆 if 边界特判！"
+  },
+  {
+    "id": "L7M8",
+    "badge": "模拟题 8 · mdriver 调试选项",
+    "badgeClass": "",
+    "stem": "使用 mdriver 调试 mm.c 怀疑有载荷数据被越界覆写时，哪个选项会让驱动在每次操作后都校验所有已分配数组里的随机比特是否被篡改？",
+    "options": [
+      "./mdriver -d0",
+      "./mdriver -D（等价于 -d2）",
+      "./mdriver -l",
+      "./mdriver -h"
+    ],
+    "answer": 1,
+    "explain": "malloclab.pdf §7：-d1（默认）在 free/realloc 时检查随机比特；-D（即 -d2）在每次操作后检查全部已分配数组，能最快揪出内存越界 bug！"
+  }
+];
+
+    const allQuestions = [...realQuestions, ...mockQuestions];
+    const userAnswers = {};
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderQuizList(list, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const letters = ["A", "B", "C", "D"];
+      container.innerHTML = list.map((q, idx) => `
+        <article class="q-card" id="card-${q.id}">
+          <div class="q-meta">
+            <span class="q-tag ${q.badgeClass || ''}">${escapeHtml(q.badge)}</span>
+            <span style="font-size:0.8rem; color:var(--text-muted);" id="status-${q.id}">未作答</span>
+          </div>
+          <div class="q-stem">${idx + 1}. ${escapeHtml(q.stem)}</div>
+          ${q.code ? `<div class="q-code">${escapeHtml(q.code)}</div>` : ""}
+          <div class="options">
+            ${q.options.map((opt, i) => `
+              <button class="opt-btn" type="button" id="opt-${q.id}-${i}" onclick="selectOption('${q.id}', ${i})">
+                <span class="opt-letter">${letters[i]}</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="q-explain" id="exp-${q.id}">
+            <strong>参考答案：${q.alsoCorrect ? q.alsoCorrect.map(x => letters[x]).join(" 或 ") : letters[q.answer]}</strong><br>
+            ${escapeHtml(q.explain)}
+            ${q.multiNote ? `<div style="margin-top:6px; color:var(--amber);">${escapeHtml(q.multiNote)}</div>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function isCorrectAnswer(q, chosen) {
+      if (q.alsoCorrect) return q.alsoCorrect.includes(chosen);
+      return chosen === q.answer;
+    }
+
+    function selectOption(qid, chosenIdx) {
+      const q = allQuestions.find(item => item.id === qid);
+      if (!q) return;
+      userAnswers[qid] = chosenIdx;
+      const card = document.getElementById(`card-${qid}`);
+      const status = document.getElementById(`status-${qid}`);
+      const exp = document.getElementById(`exp-${qid}`);
+      const correct = isCorrectAnswer(q, chosenIdx);
+
+      card.classList.remove("correct", "wrong");
+      card.classList.add(correct ? "correct" : "wrong");
+
+      q.options.forEach((_, i) => {
+        const btn = document.getElementById(`opt-${qid}-${i}`);
+        btn.classList.remove("selected-correct", "selected-wrong", "reveal-correct");
+        if (i === chosenIdx) {
+          btn.classList.add(correct ? "selected-correct" : "selected-wrong");
+        } else if (!correct && isCorrectAnswer(q, i)) {
+          btn.classList.add("reveal-correct");
+        }
+      });
+
+      status.textContent = correct ? "回答正确 (+2分)" : "回答有误 (0分)";
+      status.style.color = correct ? "var(--green)" : "var(--red)";
+      status.style.fontWeight = "700";
+      exp.classList.add("show");
+      updateScore();
+    }
+
+    function updateScore() {
+      const total = allQuestions.length;
+      let answered = 0;
+      let score = 0;
+      allQuestions.forEach(q => {
+        if (userAnswers[q.id] !== undefined) {
+          answered++;
+          if (isCorrectAnswer(q, userAnswers[q.id])) score += 2;
+        }
+      });
+      document.getElementById("answeredCount").textContent = answered;
+      document.getElementById("totalCount").textContent = total;
+      document.getElementById("scoreNum").textContent = score;
+      document.getElementById("maxScoreNum").textContent = total * 2;
+      document.getElementById("progressFill").style.width = total ? `${Math.round((answered / total) * 100)}%` : "0%";
+    }
+
+    function toggleAllExplain(show) {
+      allQuestions.forEach(q => {
+        const exp = document.getElementById(`exp-${q.id}`);
+        if (exp) exp.classList.toggle("show", show);
+      });
+    }
+
+    function resetQuiz() {
+      allQuestions.forEach(q => {
+        delete userAnswers[q.id];
+        const card = document.getElementById(`card-${q.id}`);
+        const status = document.getElementById(`status-${q.id}`);
+        const exp = document.getElementById(`exp-${q.id}`);
+        card.classList.remove("correct", "wrong");
+        status.textContent = "未作答";
+        status.style.color = "var(--text-muted)";
+        status.style.fontWeight = "400";
+        exp.classList.remove("show");
+        q.options.forEach((_, i) => {
+          const btn = document.getElementById(`opt-${q.id}-${i}`);
+          btn.classList.remove("selected-correct", "selected-wrong", "reveal-correct");
+        });
+      });
+      updateScore();
+    }
+
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "浅色模式" : "深色模式";
+    });
+
+    const sections = document.querySelectorAll("section.card");
+    const navLinks = document.querySelectorAll(".toc a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top <= 120) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
+      });
+    }, { passive: true });
+
+    renderQuizList(realQuestions, "realQuizContainer");
+    renderQuizList(mockQuestions, "mockQuizContainer");
+    updateScore();
+
+  </script>
+</body>
+</html>

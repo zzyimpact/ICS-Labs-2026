@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PKU-ICS L4 ArchLab 闭卷复习指南</title>
+  <style>
+
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4fa;
+      --border: #dfe5ef;
+      --text: #1b2432;
+      --text-muted: #5a677d;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-dark: #1d4ed8;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --code-bg: #1e2433;
+      --code-text: #e6edf7;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0f1420;
+      --surface: #171e2e;
+      --surface-alt: #1f293d;
+      --border: #2b3750;
+      --text: #e8eef9;
+      --text-muted: #9aa7bd;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-dark: #93c5fd;
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --code-bg: #0b0f19;
+      --code-text: #e2e8f0;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      max-width: 1320px;
+      margin: 0 auto;
+      gap: 28px;
+      padding: 24px 24px 80px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+    .hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+    }
+    .hub-link:hover { filter: brightness(0.95); }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    .toc-group {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 14px 0 6px;
+    }
+    .toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 2px;
+      transition: all 0.15s;
+    }
+    .toc a:hover, .toc a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .score-widget {
+      margin-top: 16px;
+      padding: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+    .score-widget .score-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .progress-bar {
+      height: 7px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s;
+    }
+
+    .lab-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .lab-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .lab-nav a:hover { color: var(--accent); }
+
+    main { min-width: 0; }
+
+    .hero {
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 32px 34px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.94;
+      font-size: 0.98rem;
+      max-width: 820px;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.38rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--surface-alt);
+    }
+    h2 .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    p { margin: 8px 0 12px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--accent-dark);
+    }
+    body.dark code { color: #93c5fd; }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 15px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      margin: 12px 0 16px;
+    }
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .callout {
+      border-radius: 11px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .callout.tip { border-left-color: var(--green); background: var(--green-soft); }
+    .callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+    .callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+    .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); }
+    .callout-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+    .mini-card .k {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .mini-card .v {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 4px 0;
+    }
+    .mini-card .d { font-size: 0.84rem; color: var(--text-muted); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface-alt); font-weight: 700; }
+
+    .diagram-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 16px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .diagram-box svg { max-width: 100%; height: auto; }
+
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 11px;
+      margin-bottom: 18px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn.primary:hover { filter: brightness(1.06); color: #ffffff; }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      transition: border-color 0.2s;
+    }
+    .q-card.correct { border-color: var(--green); }
+    .q-card.wrong { border-color: var(--red); }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .q-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .q-tag.real { background: var(--purple-soft); color: var(--purple); }
+    .q-tag.hot { background: var(--amber-soft); color: var(--amber); }
+
+    .q-stem { font-weight: 650; margin-bottom: 12px; font-size: 0.97rem; }
+    .q-code {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin: 8px 0 12px;
+      white-space: pre;
+    }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1.5px solid transparent;
+      border-radius: 9px;
+      padding: 10px 13px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.91rem;
+      line-height: 1.5;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .opt-btn.selected-correct { background: var(--green-soft); border-color: var(--green); }
+    .opt-btn.selected-correct .opt-letter { background: var(--green); color: #fff; border-color: var(--green); }
+    .opt-btn.selected-wrong { background: var(--red-soft); border-color: var(--red); }
+    .opt-btn.selected-wrong .opt-letter { background: var(--red); color: #fff; border-color: var(--red); }
+    .opt-btn.reveal-correct { border-color: var(--green); background: var(--green-soft); }
+
+    .q-explain {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border-left: 3.5px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .q-explain.show { display: block; }
+    .q-explain strong { color: var(--accent); }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .cheat-box {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px 16px;
+      background: var(--surface-alt);
+    }
+    .cheat-box h4 { margin: 0 0 8px; font-size: 0.95rem; color: var(--accent); }
+    .cheat-box ul { margin: 0; padding-left: 18px; font-size: 0.87rem; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 14px; }
+      .sidebar { position: static; max-height: none; }
+      .grid-2, .grid-3, .grid-4, .cheat-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="hub-link" href="index.html">← 返回 ICS Lab 复习总目录</a>
+      <div class="brand">
+        <span class="brand-title">L4 ArchLab 复习</span>
+        <button class="theme-btn" id="themeToggle" type="button">深色模式</button>
+      </div>
+
+      <nav class="toc">
+        <div class="toc-group">核心知识模块</div>
+        <a href="#overview">1. 一图看懂：ArchLab 三部分</a>
+        <a href="#partb-iopq">2. Part B：SEQ 扩展 iopq 指令</a>
+        <a href="#pipeline-road">3. Part B：流水线演化之路</a>
+        <a href="#partc-opt">4. Part C：cpe + 2·ac 与关键路径</a>
+        <div class="toc-group">刷题与冲刺</div>
+        <a href="#real-2025">5. 2025 Lab Test L4 真题（5题）</a>
+        <a href="#mock-exam">6. ArchLab 高仿真模拟题（8题）</a>
+        <a href="#cheatsheet">7. 考前 3 分钟极速记忆卡</a>
+      </nav>
+
+      <div class="score-widget">
+        <div>刷题进度：<strong id="answeredCount">0</strong> / <strong id="totalCount">13</strong></div>
+        <div style="margin-top:4px;">当前得分：<span class="score-num" id="scoreNum">0</span> / <span id="maxScoreNum">26</span> 分</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="lab-nav">
+        <a href="lab3-attacklab.html">← L3 AttackLab</a>
+        <a href="lab5-cachelab.html">L5 CacheLab →</a>
+      </div>
+    </aside>
+
+    <main>
+      <header class="hero" style="background: linear-gradient(135deg, #134e4a 0%, #0f766e 55%, #06b6d4 100%);">
+        <div class="hero-badges">
+          <span class="badge">PKU-ICS L4（10分）</span>
+          <span class="badge">满分 100/100</span>
+          <span class="badge">Y86-64 · 流水线演化</span>
+          <span class="badge">关键路径 ac 优化</span>
+        </div>
+        <h1>L4 ArchLab 闭卷全攻略：iopq、流水线演化与 c = cpe + 2·ac</h1>
+        <p>把最抽象的 CPU 硬件实验讲成大白话：一表秒记 <strong><code>iopq</code> 信号修改</strong>、一条主线看穿 <strong><code>pipe_s2 → pipe_std</code> 演化逻辑</strong>、一张图解剖 <strong><code>alu → reg_cc → cond</code> 关键路径降维打击</strong>！</p>
+      </header>
+
+      
+      <section class="card" id="overview">
+        <h2><span class="sec-num">1</span>一图看懂：ArchLab 到底做了什么？</h2>
+        <p>
+          <strong>一句话总结</strong>：ArchLab 让你在一个教学用 64 位精简架构 <strong>Y86-64</strong> 上亲手“造 CPU + 写汇编 + 做软硬件协同优化”！分为三部分：
+        </p>
+        <div class="grid-3">
+          <div class="mini-card"><div class="k">Part A（15分）</div><div class="v">写 3 段 Y86-64 汇编</div><div class="d"><code>sum.ys</code>（链表迭代求和）、<code>rsum.ys</code>（链表递归求和）、<code>bubble.ys</code>（原地冒泡排序）；用 <code>yas</code> 汇编、<code>yis</code> 验证</div></div>
+          <div class="mini-card"><div class="k">Part B（25分）</div><div class="v">扩展 SEQ + 演化流水线</div><div class="d">在 <code>seq_full.hcl</code> 加 <code>iopq</code> 指令；按顺序填完 <code>pipe_s2 → s3a..s3d → s4a..s4c</code> 理解流水线如何从单周期演化到 5 级 PIPE</div></div>
+          <div class="mini-card"><div class="k">Part C（60分）</div><div class="v">软硬件联合优化 ncopy</div><div class="d">同时改 <code>ncopy.ys</code>（循环展开/调度/iaddq）和 <code>ncopy.hcl</code>（压低关键路径 <code>ac</code>），最小化 <strong><code>c = cpe + 2 × ac</code></strong>！</div></div>
+        </div>
+        <div class="callout warn">
+          <div class="callout-title">⚠️ 2025 vs 2026 工具链微调说明</div>
+          <p>2025 年 ArchLab 使用 Rust 宏写架构（文件名 <code>ncopy.rs</code>，命令 <code>./target/debug/ysim</code>）；<strong>2026 年升级为纯文本 <code>.hcl</code> 架构文件</strong>（在 <code>architectures/*.hcl</code> 中直接编辑，无需重新编译 Rust！），工具全部预编译在 <code>bin/</code> 下：<code>yas</code>（汇编器）、<code>yis</code>（ISA 参考模拟器）、<code>ysim</code>（流水线模拟器）、<code>ydb</code>（调试服务器）、<code>y86-lsp</code>、<code>grader</code>。<strong>硬件逻辑、流水线演化步骤、<code>iopq</code>、<code>cpe</code> 与 <code>ac</code> 原理完全不变！</strong></p>
+        </div>
+      </section>
+
+      <section class="card" id="partb-iopq">
+        <h2><span class="sec-num">2</span>Part B 核心一：<code>seq_full.hcl</code> 增加 <code>iopq</code> 指令（2025 第 26 题！）</h2>
+        <p><code>iopq V, rB</code>（立即数算术逻辑运算，包含 <code>iaddq / isubq / iandq / ixorq</code>）语义：计算 <strong><code>rB ← rB op V</code></strong> 并设置条件码 CC。它的编码格式是 <strong><code>irmovq</code>（带立即数 <code>valC</code> 和目标寄存器 <code>rB</code>）与 <code>opq</code>（读 <code>rB</code>、按 <code>ifun</code> 运算、写 <code>rB</code>、设 CC）的结合体</strong>！</p>
+        <table>
+          <thead><tr><th>SEQ 阶段 / 信号</th><th>是否需要添加 <code>IOPQ</code>？</th><th>原因（记住“<code>irmovq + opq</code>”秒杀！）</th></tr></thead>
+          <tbody>
+            <tr><td><code>need_regids</code> / <code>need_valC</code></td><td><strong>✅ 都要加</strong></td><td>指令包含寄存器字节（<code>F, rB</code>）和 8 字节立即数 <code>valC</code>，同 <code>irmovq</code></td></tr>
+            <tr><td><code>srcA</code></td><td><strong>❌ 不加</strong></td><td><code>iopq</code> 不用 <code>rA</code>（没有第一个源寄存器）！</td></tr>
+            <tr><td><code>srcB</code> / <code>dstE</code></td><td><strong>✅ 都要加（<code>ialign.rB</code>）</strong></td><td>从 <code>rB</code> 读第二个操作数，算完写回 <code>rB</code></td></tr>
+            <tr><td><code>aluA</code></td><td><strong>✅ 加在 <code>ialign.valC</code> 分支</strong></td><td>ALU 的 A 端接立即数 <code>valC</code>（绝不是 <code>valA</code>！）</td></tr>
+            <tr><td><code>aluB</code></td><td><strong>✅ 加在 <code>reg_read.valB</code> 分支</strong></td><td>ALU 的 B 端接 <code>rB</code> 的值 <code>valB</code></td></tr>
+            <tr><td><code>alufun</code></td><td><strong>✅ 加在 <code>ifun</code> 分支</strong></td><td>根据功能码决定做 add / sub / and / xor，同 <code>OPQ</code></td></tr>
+            <tr><td><code>set_cc</code></td><td><strong>✅ 要加</strong></td><td>算术运算必须更新条件码 ZF/SF/OF，同 <code>OPQ</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card" id="pipeline-road">
+        <h2><span class="sec-num">3</span>Part B 核心二：流水线演化之路 <code>pipe_s2 → pipe_std</code>（2025 第 27 题！）</h2>
+        <p>记住每一步“<strong>拆了哪个阶段 → 引入了什么新问题 → 用什么机制解决</strong>”，闭卷概念题稳拿满分：</p>
+        <table>
+          <thead><tr><th>架构</th><th>流水线级数</th><th>相对上一步的核心变化</th><th>冒险与控制逻辑要点</th></tr></thead>
+          <tbody>
+            <tr><td><code>seq_std</code> / <code>seq+</code></td><td>1 级（单周期）</td><td>所有操作在一个时钟周期内串行完成，关键路径最长（<code>ac = 8</code>）</td><td>无任何数据/控制冒险，但时钟频率极低</td></tr>
+            <tr><td><code>pipe_s2</code></td><td>2 级（F, D）</td><td>把取指（F）拆出；译码/执行/访存/写回全在 D</td><td>写回仍在 D 末完成，所以<strong>无数据冒险</strong>；只有控制冒险</td></tr>
+            <tr><td><code>pipe_s3a</code></td><td>3 级（F, D, E）</td><td>把执行+访存+写回拆进 E 阶段</td><td><strong>首次引入数据冒险</strong>（D 读时 E 还没写回）→ 用<strong>暂停/插气泡（stall F/D, bubble E）</strong>解决！（⚠️ 不是靠加寄存器解决！）</td></tr>
+            <tr><td><code>pipe_s3b</code></td><td>3 级（F, D, E）</td><td>在 <code>s3a</code> 基础上引入<strong>数据转发（Forwarding / Bypass）</strong></td><td>把 E 算出的 <code>e_valE</code> / <code>e_valM</code> 旁路送回 D，消除数据暂停；注意 <code>dstM</code> 优先级高于 <code>dstE</code>（<code>popq %rsp</code>）</td></tr>
+            <tr><td><code>pipe_s3c</code></td><td>3 级（F, D, E）</td><td>引入<strong>分支预测（预测跳转总成立）</strong></td><td>消除无条件跳转/预测正确时的气泡；仅预测失败或 <code>ret</code> 时冲刷</td></tr>
+            <tr><td><code>pipe_s3d</code></td><td>3 级（F, D, E）</td><td>重构为 <code>hardware pipe</code> 统一寄存器文件 <code>reg_file</code></td><td>控制逻辑同 <code>s3c</code>，同周期内支持写回直通读取</td></tr>
+            <tr><td><code>pipe_s4a</code></td><td>4 级（F, D, E, M）</td><td><strong>把执行（ALU）与访存（dmem+WB）分离</strong>，ALU 与访存可并行！</td><td><strong>首次引入加载/使用冒险（Load/Use Hazard）</strong>（<code>mrmovq</code> 在 E 还没读内存，无法转发给 D，必须 stall 1 周期）；<code>ret</code> 在 M 解析</td></tr>
+            <tr><td><code>pipe_s4b</code></td><td>4 级（F, D, E, M）</td><td>将分支预测错误重定向从 E 推迟到 M（锁存 <code>M.cnd</code>）</td><td>切断 <code>alu→reg_cc→cond→imem→ialign</code> 组合环，关键路径从 6 骤降到 4（代价：分支错误惩罚 +1 周期）</td></tr>
+            <tr><td><code>pipe_s4c</code> → <code>pipe_std</code></td><td>4 级 → 5 级</td><td>复用 <code>valA</code> 传递 <code>valP</code>；最后把写回（W）独立成第 5 级即得 <code>pipe_std</code>（<code>ac = 4</code>）</td><td>标准五级流水线 F-D-E-M-W，具有固定分支预测，可能发生分支预测错误</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card" id="partc-opt">
+        <h2><span class="sec-num">4</span>Part C 核心：<code>c = cpe + 2 × ac</code> 与关键路径降维打击（2025 第 28–30 题！）</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <div class="k">软件指标 · CPE</div>
+            <div class="v">Cycles Per Element</div>
+            <div class="d">拷贝长度 N=1..64 的平均每元素时钟周期数。优化手段：<strong>循环展开</strong>（减少分支与索引更新）、<strong>指令重排</strong>（在 <code>mrmovq</code> 和使用它的指令间插入 <code>iaddq</code> 消除<strong>加载/使用冒险</strong>！）、<strong><code>iaddq</code> 合并指令</strong>、余额处理树。</div>
+          </div>
+          <div class="mini-card">
+            <div class="k">硬件指标 · AC（权重 ×2！）</div>
+            <div class="v">1 + 最长硬件单元链</div>
+            <div class="d">组合逻辑关键路径长度（衡量时钟频率上限）。用 <code>./bin/ysim --arch pipe_std -I</code> 查看拓扑层级与依赖图 HTML。<code>seq_std</code> 的 <code>ac = 8</code>，<code>pipe_std</code> 的 <code>ac = 4</code>！</div>
+          </div>
+        </div>
+
+        <h3>🔥 2025 压轴第 30 题核心解剖：如何把 <code>pipe_std</code> 的 <code>ac</code> 从 4 降到 3 且不显著增加 <code>cpe</code>？</h3>
+        <div class="diagram-box">
+          <svg viewBox="0 0 820 135" width="820" height="135" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+            <text x="15" y="25" font-weight="800" font-size="13" fill="#dc2626">优化前 pipe_std（ac = 4，瓶颈全在 lv.4！）:</text>
+            <rect x="20" y="36" width="110" height="36" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="75" y="59" text-anchor="middle" font-weight="700" font-size="12" fill="#1d4ed8">lv.1: aluA/B</text>
+            <text x="148" y="59" text-anchor="middle" font-size="16" fill="#64748b">→</text>
+            <rect x="166" y="36" width="130" height="36" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="231" y="59" text-anchor="middle" font-weight="700" font-size="12" fill="#b45309">lv.2: alu (单元1)</text>
+            <text x="314" y="59" text-anchor="middle" font-size="16" fill="#64748b">→</text>
+            <rect x="332" y="36" width="145" height="36" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+            <text x="404" y="59" text-anchor="middle" font-weight="700" font-size="12" fill="#991b1b">lv.3: reg_cc (单元2)</text>
+            <text x="495" y="59" text-anchor="middle" font-size="16" fill="#64748b">→</text>
+            <rect x="513" y="36" width="285" height="36" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+            <text x="655" y="59" text-anchor="middle" font-weight="800" font-size="12" fill="#991b1b">lv.4: cond (单元3) → e_cnd, d_bubble, d_valA</text>
+
+            <text x="15" y="100" font-weight="800" font-size="13" fill="#059669">优化后（将“设置条件码 reg_cc”从 E 阶段移到 M 阶段 → ac 降为 3，零额外级数！）:</text>
+            <text x="20" y="122" font-size="12.5" fill="#1b2432">
+              E 阶段只算 <tspan font-weight="800" fill="#047857">alu (lv.2)</tspan> 锁存进 M；下一周期 M 阶段用锁存值更新 <tspan font-weight="800" fill="#047857">reg_cc (lv.2)</tspan>，同时下条 jXX 在 E 阶段算 <tspan font-weight="800" fill="#047857">cond (lv.3)</tspan>！<tspan font-weight="800" fill="#dc2626">无需新增流水线阶段，cpe 不显著增加，ac 直接 4 → 3！</tspan>
+            </text>
+          </svg>
+        </div>
+        <ul>
+          <li><strong>为什么不选“在 E 和 M 之间新增‘设置条件码’阶段”？</strong>新增一整级流水线虽然也能把 <code>ac</code> 降到 3，但会加深流水线、增加冒险和分支错误惩罚，导致 <code>cpe</code> 显著变差！</li>
+          <li><strong>CPE 与 AC 的权衡</strong>：增加流水线级数通常能降低 <code>ac</code>，但会增加控制/数据冒险开销从而可能使 <code>cpe</code> 上升（2025 第 29 题！）。</li>
+        </ul>
+      </section>
+
+      <section class="card" id="real-2025">
+        <h2><span class="sec-num">5</span>2025 年 Lab Test L4 原题精讲（5 题 · 共 10 分）</h2>
+        <div class="quiz-toolbar">
+          <div>完整还原 2025 试卷第 26–30 题。掌握了上面 3 节，这 5 道题能直接秒杀！</div>
+          <div class="btn-row">
+            <button class="btn" type="button" onclick="toggleAllExplain(true)">展开全部解析</button>
+            <button class="btn" type="button" onclick="toggleAllExplain(false)">收起全部解析</button>
+            <button class="btn primary" type="button" onclick="resetQuiz()">重置全部作答</button>
+          </div>
+        </div>
+        <div id="realQuizContainer"></div>
+      </section>
+
+      <section class="card" id="mock-exam">
+        <h2><span class="sec-num">6</span>ArchLab 高仿真模拟题（8 题 · 共 16 分）</h2>
+        <div id="mockQuizContainer"></div>
+      </section>
+
+      <section class="card" id="cheatsheet">
+        <h2><span class="sec-num">7</span>考前 3 分钟极速记忆卡（L4 ArchLab）</h2>
+        <div class="cheat-grid">
+          <div class="cheat-box">
+            <h4>工具链与 Part A/B 必背</h4>
+            <ul>
+              <li>2026 工具：<code>yas</code> 汇编、<code>yis</code> ISA 参考、<code>ysim</code> 流水线模拟、<code>ysim --arch X -I</code> 看关键路径、<code>ysim --check</code> 查语法</li>
+              <li><code>iopq V, rB</code>（<code>rB ← rB op V</code>）：改 <code>dstE</code>、<code>srcB</code>、<code>aluA=valC</code>、<code>aluB=valB</code>、<code>alufun=ifun</code>、<code>set_cc</code>；<strong>不改 <code>srcA</code></strong>！</li>
+              <li><code>pipe_s2 → s3a</code> 引入数据冒险（靠 stall/forwarding 解，不是加寄存器）；<code>s4a</code> 分离 E/M 并引入 Load/Use 冒险</li>
+              <li><code>popq %rsp</code>：<code>dstM</code> 优先级高于 <code>dstE</code>（保留内存弹出的值）</li>
+            </ul>
+          </div>
+          <div class="cheat-box">
+            <h4>Part C 性能公式与优化必背</h4>
+            <ul>
+              <li>评分公式：<strong><code>c = cpe + 2 × ac</code></strong>（<code>c ≤ 15.0</code> 满分 60；代码+栈限 4KB）</li>
+              <li><code>ac</code> = 1 + 最长硬件单元链：<code>seq_std</code> = <strong>8</strong>，<code>pipe_std</code> = <strong>4</strong></li>
+              <li>消除 Load/Use 冒险：在 <code>mrmovq</code> 和使用其结果的指令间插入无关指令（如 <code>iaddq</code>）</li>
+              <li><code>pipe_std</code> 降 <code>ac</code>（4→3）绝招：<strong>将 <code>set_cc / reg_cc</code> 从 E 移到 M</strong>，打断 <code>alu → reg_cc → cond</code> 且不增加级数！</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const realQuestions = [
+  {
+    "id": "L4R1",
+    "badge": "2025 真题 · 第26题",
+    "badgeClass": "real",
+    "stem": "在 SEQ 架构基础上实现 iopq V, rB（计算 rB op V 存入 rB）。在 (1)srcA:rA  (2)dstE:rB  (3)aluA:valA  (4)aluA:valC  (5)alufun:ifun 中，哪些位置需要添加 IOPQ？",
+    "options": [
+      "(1)(2)(3)",
+      "(1)(3)(5)",
+      "(2)(3)(5)",
+      "(2)(4)(5)"
+    ],
+    "answer": 3,
+    "explain": "iopq 不用 rA（排除 1、3）；写回 rB（选 2）；ALU 的 A 端用立即数 valC（选 4）；ALU 运算类型按 ifun 选择（选 5）。故为 (2)(4)(5)。"
+  },
+  {
+    "id": "L4R2",
+    "badge": "2025 真题 · 第27题",
+    "badgeClass": "real",
+    "stem": "在 ArchLab Part B 中，将架构从 SEQ 一步步改进到 pipe_std 五级流水线，下列说法中错误的一项是？",
+    "options": [
+      "随着架构的一步步改进，关键路径的长度逐渐变短，时钟频率可以逐渐提高",
+      "从 pipe_s2 演化到 pipe_s3a 的过程中引入了数据冒险，可通过增加寄存器解决",
+      "pipe_s4a 将架构中的执行阶段分离出来，使内存访问和 ALU 计算可以并行执行",
+      "标准的五级流水线 pipe_std 具有分支预测，可能发生分支预测错误"
+    ],
+    "answer": 1,
+    "explain": "B 错误！pipe_s2→pipe_s3a 引入数据冒险后，是通过暂停/插气泡（pipe_s3a）或数据转发（pipe_s3b）来解决的，而不是“增加寄存器”。"
+  },
+  {
+    "id": "L4R3",
+    "badge": "2025 真题 · 第28题",
+    "badgeClass": "real",
+    "stem": "标准五级流水线下，代码 S 紧邻写 mrmovq (%rdi), %r10; rmmovq %r10, (%rsi)；代码 T 在二者之间插入了 iaddq $8, %rdi。关于两者性能说法正确的是：",
+    "options": [
+      "代码 S 更优，因为集中访存可提高缓存命中率",
+      "代码 S 更优，因为集中 iaddq 便于流水线优化",
+      "代码 T 更优，因为减少了每循环平均指令数量",
+      "代码 T 更优，因为将 iaddq 插入到了前面，避免了加载/使用冒险的发生"
+    ],
+    "answer": 3,
+    "explain": "代码 S 中 mrmovq 后立刻使用 %r10 会触发 1 个周期的加载/使用冒险（Load/Use Hazard）气泡；代码 T 把无关的 iaddq $8, %rdi 插在中间，彻底消除该气泡！两段代码指令总数相同。"
+  },
+  {
+    "id": "L4R4",
+    "badge": "2025 真题 · 第29题",
+    "badgeClass": "real",
+    "stem": "在 ArchLab Part C 中评分标准基于 c = cpe + 2*ac。关于优化策略，下列说法正确的是？",
+    "options": [
+      "应该优先优化 cpe，因为 ac 权重不大，且 cpe 不依赖于架构设计",
+      "应该优先优化 ac，因为可以提高时钟频率，降低执行与调试时间",
+      "cpe 和 ac 相互独立，互不影响",
+      "在架构中添加更多的流水线阶段可以降低 ac，但可能使 cpe 增加"
+    ],
+    "answer": 3,
+    "explain": "增加流水线级数切短组合逻辑关键路径（降低 ac），但通常会增加分支预测错误、ret 或加载/使用等流水线惩罚周期，从而可能使 cpe 增加。"
+  },
+  {
+    "id": "L4R5",
+    "badge": "2025 真题 · 第30题",
+    "badgeClass": "real",
+    "stem": "运行 ysim --arch pipe_std -I 显示 lv.2 有 alu/set_cc、lv.3 有 reg_cc、lv.4 有 cond/e_cnd/d_bubble/d_valA。进行哪项优化可在降低 ac 的同时，不使 cpe 显著增加？",
+    "options": [
+      "在架构中增加 iopq 指令，提高部分指令执行效率",
+      "在架构中缩短 e_cnd, d_bubble 等信号的路径长度",
+      "在架构中执行和访存阶段中间增加“设置条件码”阶段",
+      "在架构中将设置条件码从执行阶段改到访存阶段进行"
+    ],
+    "answer": 3,
+    "explain": "lv.4 的根源是硬件单元链 alu(lv.2) -> reg_cc(lv.3) -> cond(lv.4)。将设置条件码（reg_cc）从 E 阶段移到 M 阶段，直接用 E/M 流水线寄存器打断 alu -> reg_cc，ac 从 4 降到 3 且不新增流水线级数（不像 C 那样拉深流水线拉高 cpe）！"
+  }
+];
+    const mockQuestions = [
+  {
+    "id": "L4M1",
+    "badge": "模拟题 1 · 2026 工具链",
+    "badgeClass": "hot",
+    "stem": "在 2026 年 ArchLab 中，用来作为 Y86-64 指令集“参考真值（ground truth）”的 ISA 模拟器、以及用来检查自定义 .hcl 架构流水线关键路径的命令分别是：",
+    "options": [
+      "yas 和 ydb",
+      "yis 和 ysim --arch [name] -I",
+      "gcc 和 objdump",
+      "yis 和 yas -I"
+    ],
+    "answer": 1,
+    "explain": "archlab.pdf §4 & §11：yis 是 ISA 语义参考模拟器（ground truth），ysim 是流水线模拟器，加 -I 输出关键路径长度与依赖图 HTML。"
+  },
+  {
+    "id": "L4M2",
+    "badge": "模拟题 2 · 2026 HCL 语法",
+    "badgeClass": "hot",
+    "stem": "2026 年 ArchLab 相比教材 HCL 的写法差异，下列对应关系错误的是：",
+    "options": [
+      "教材 D_icode 对应实验 D.icode",
+      "教材 INOP / IHALT 对应实验 NOP / HALT",
+      "教材 IRRMOVQ 对应实验 CMOVX",
+      "修改 .hcl 文件后必须重新执行 cargo build 编译整个 Rust 模拟器才能生效"
+    ],
+    "answer": 3,
+    "explain": "2026 archlab.pdf §4 明确强调：The tools read .hcl files directly, so there is no build step; you write no Rust!"
+  },
+  {
+    "id": "L4M3",
+    "badge": "模拟题 3 · 转发优先级",
+    "badgeClass": "hot",
+    "stem": "在 pipe_s3b 及 pipe_std 中实现数据转发时，若同一条指令同时写 dstM 和 dstE 且目标寄存器相同（典型如 popq %rsp），转发逻辑中谁的优先级更高？",
+    "options": [
+      "e_dstE / M_dstE 更高（保留 %rsp+8）",
+      "e_dstM / m_dstM 更高（保留从内存弹出的值）",
+      "两者等价，随便哪个在前",
+      "都会触发硬件异常"
+    ],
+    "answer": 1,
+    "explain": "x86-64 / Y86-64 规范：popq %rsp 最终应将内存读出的值放入 %rsp，因此 dstM（valM）的转发与写回优先级必须高于 dstE（valE）！"
+  },
+  {
+    "id": "L4M4",
+    "badge": "模拟题 4 · pipe_s4a 冒险",
+    "badgeClass": "hot",
+    "stem": "在从 3 级流水线（pipe_s3d）拆分为 4 级流水线（pipe_s4a，分离 E 和 M）的过程中，新引入的、无法仅靠数据转发消除的冒险是：",
+    "options": [
+      "结构冒险",
+      "加载/使用冒险（Load/Use Hazard）",
+      "写后写冒险",
+      "指令对齐冒险"
+    ],
+    "answer": 1,
+    "explain": "在 3 级流水线中 ALU 和 dmem 同在 E，mrmovq 结果同周期可转发；拆成 4 级后 dmem 移到 M，当 mrmovq 在 E 时数据尚未读出，紧随其后在 D 阶段就要用到该寄存器的指令只能暂停 1 个周期！"
+  },
+  {
+    "id": "L4M5",
+    "badge": "模拟题 5 · Part C 约束",
+    "badgeClass": "",
+    "stem": "关于 ArchLab Part C（ncopy.ys 与 ncopy.hcl）的编码与评测规则，下列说法错误的是：",
+    "options": [
+      "ncopy.ys 必须对任意数组长度正确运行，不能针对特定长度硬编码",
+      "ncopy 汇编后的代码加栈空间总大小限制在 4KB 以内",
+      "ncopy.hcl 只需能正确跑通 ncopy.ys 即可，无需通过通用 Y86-64 正确性测试",
+      "CPE 取数组长度 1 到 64 的平均值"
+    ],
+    "answer": 2,
+    "explain": "archlab.pdf §7 明确规定：Your ncopy.hcl implementation must pass the correctness tests for general y86-64 code!"
+  },
+  {
+    "id": "L4M6",
+    "badge": "模拟题 6 · ac 定义与基准值",
+    "badgeClass": "hot",
+    "stem": "在 ArchLab 中，单周期架构 seq_std 和标准五级流水线 pipe_std 的关键路径长度 ac 分别是多少？",
+    "options": [
+      "seq_std 为 5，pipe_std 为 1",
+      "seq_std 为 8，pipe_std 为 4",
+      "seq_std 为 4，pipe_std 为 2",
+      "seq_std 为 10，pipe_std 为 5"
+    ],
+    "answer": 1,
+    "explain": "archlab.pdf §9 原文给出：ac = 1 + 最长串联硬件单元数，其中 seq_std 的 ac = 8，pipe_std 的 ac = 4。"
+  },
+  {
+    "id": "L4M7",
+    "badge": "模拟题 7 · 条件传送 cmovXX",
+    "badgeClass": "",
+    "stem": "在 Y86-64 流水线中，如果一条条件传送指令 cmovle 在 E 阶段判定条件不成立（e_cnd == 0），处理器如何阻止它修改目标寄存器？",
+    "options": [
+      "在 D 阶段就把它变成 nop",
+      "在 E 阶段将 e_dstE 设为 RNONE",
+      "在 W 阶段触发异常回滚",
+      "在 M 阶段清空整个寄存器文件"
+    ],
+    "answer": 1,
+    "explain": "条件传送的条件 e_cnd 在 E 阶段计算得出；若 e_cnd 为 0，只需将 e_dstE 设为 RNONE，后续转发与写回均不会生效！"
+  },
+  {
+    "id": "L4M8",
+    "badge": "模拟题 8 · Part A 规范",
+    "badgeClass": "",
+    "stem": "ArchLab Part A 的三个 Y86-64 程序 sum.ys、rsum.ys、bubble.ys 必须遵守的函数调用约定包括：",
+    "options": [
+      "所有参数一律通过栈传递",
+      "遵守 x86-64 约定（参数放 %rdi, %rsi 等，返回值放 %rax，并保存和恢复使用的被调用者保存寄存器）",
+      "可以随意破坏 %rbx 和 %rbp 而不恢复",
+      "不需要设置初始栈指针 %rsp"
+    ],
+    "answer": 1,
+    "explain": "archlab.pdf §5 明确要求遵循 x86-64 参数传递、返回值与 callee-save 寄存器保存/恢复约定，并自行初始化栈结构。"
+  }
+];
+
+    const allQuestions = [...realQuestions, ...mockQuestions];
+    const userAnswers = {};
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderQuizList(list, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const letters = ["A", "B", "C", "D"];
+      container.innerHTML = list.map((q, idx) => `
+        <article class="q-card" id="card-${q.id}">
+          <div class="q-meta">
+            <span class="q-tag ${q.badgeClass || ''}">${escapeHtml(q.badge)}</span>
+            <span style="font-size:0.8rem; color:var(--text-muted);" id="status-${q.id}">未作答</span>
+          </div>
+          <div class="q-stem">${idx + 1}. ${escapeHtml(q.stem)}</div>
+          ${q.code ? `<div class="q-code">${escapeHtml(q.code)}</div>` : ""}
+          <div class="options">
+            ${q.options.map((opt, i) => `
+              <button class="opt-btn" type="button" id="opt-${q.id}-${i}" onclick="selectOption('${q.id}', ${i})">
+                <span class="opt-letter">${letters[i]}</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="q-explain" id="exp-${q.id}">
+            <strong>参考答案：${q.alsoCorrect ? q.alsoCorrect.map(x => letters[x]).join(" 或 ") : letters[q.answer]}</strong><br>
+            ${escapeHtml(q.explain)}
+            ${q.multiNote ? `<div style="margin-top:6px; color:var(--amber);">${escapeHtml(q.multiNote)}</div>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function isCorrectAnswer(q, chosen) {
+      if (q.alsoCorrect) return q.alsoCorrect.includes(chosen);
+      return chosen === q.answer;
+    }
+
+    function selectOption(qid, chosenIdx) {
+      const q = allQuestions.find(item => item.id === qid);
+      if (!q) return;
+      userAnswers[qid] = chosenIdx;
+      const card = document.getElementById(`card-${qid}`);
+      const status = document.getElementById(`status-${qid}`);
+      const exp = document.getElementById(`exp-${qid}`);
+      const correct = isCorrectAnswer(q, chosenIdx);
+
+      card.classList.remove("correct", "wrong");
+      card.classList.add(correct ? "correct" : "wrong");
+
+      q.options.forEach((_, i) => {
+        const btn = document.getElementById(`opt-${qid}-${i}`);
+        btn.classList.remove("selected-correct", "selected-wrong", "reveal-correct");
+        if (i === chosenIdx) {
+          btn.classList.add(correct ? "selected-correct" : "selected-wrong");
+        } else if (!correct && isCorrectAnswer(q, i)) {
+          btn.classList.add("reveal-correct");
+        }
+      });
+
+      status.textContent = correct ? "回答正确 (+2分)" : "回答有误 (0分)";
+      status.style.color = correct ? "var(--green)" : "var(--red)";
+      status.style.fontWeight = "700";
+      exp.classList.add("show");
+      updateScore();
+    }
+
+    function updateScore() {
+      const total = allQuestions.length;
+      let answered = 0;
+      let score = 0;
+      allQuestions.forEach(q => {
+        if (userAnswers[q.id] !== undefined) {
+          answered++;
+          if (isCorrectAnswer(q, userAnswers[q.id])) score += 2;
+        }
+      });
+      document.getElementById("answeredCount").textContent = answered;
+      document.getElementById("totalCount").textContent = total;
+      document.getElementById("scoreNum").textContent = score;
+      document.getElementById("maxScoreNum").textContent = total * 2;
+      document.getElementById("progressFill").style.width = total ? `${Math.round((answered / total) * 100)}%` : "0%";
+    }
+
+    function toggleAllExplain(show) {
+      allQuestions.forEach(q => {
+        const exp = document.getElementById(`exp-${q.id}`);
+        if (exp) exp.classList.toggle("show", show);
+      });
+    }
+
+    function resetQuiz() {
+      allQuestions.forEach(q => {
+        delete userAnswers[q.id];
+        const card = document.getElementById(`card-${q.id}`);
+        const status = document.getElementById(`status-${q.id}`);
+        const exp = document.getElementById(`exp-${q.id}`);
+        card.classList.remove("correct", "wrong");
+        status.textContent = "未作答";
+        status.style.color = "var(--text-muted)";
+        status.style.fontWeight = "400";
+        exp.classList.remove("show");
+        q.options.forEach((_, i) => {
+          const btn = document.getElementById(`opt-${q.id}-${i}`);
+          btn.classList.remove("selected-correct", "selected-wrong", "reveal-correct");
+        });
+      });
+      updateScore();
+    }
+
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "浅色模式" : "深色模式";
+    });
+
+    const sections = document.querySelectorAll("section.card");
+    const navLinks = document.querySelectorAll(".toc a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top <= 120) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
+      });
+    }, { passive: true });
+
+    renderQuizList(realQuestions, "realQuizContainer");
+    renderQuizList(mockQuestions, "mockQuizContainer");
+    updateScore();
+
+  </script>
+</body>
+</html>

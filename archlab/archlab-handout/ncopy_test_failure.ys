@@ -1,0 +1,167 @@
+
+            .pos 0
+            irmovq stack, %rsp
+            irmovq data_to_copy, %rdi
+            irmovq data_dst, %rsi
+            irmovq $4, %rdx
+
+            call ncopy
+            halt
+            nop
+            nop
+            nop
+            nop
+            nop
+        
+        ################################################################################
+# Name: <REDACTED>    ID: <REDACTED>
+#
+# ncopy.ys - copy len words from src to dst, returning the number of positive
+#            words in src.  Works for arbitrary (including negative and zero)
+#            len; nothing is specialised for a particular length.
+#
+# HOW THE BASELINE WAS MODIFIED AND WHY
+#
+# The baseline spends 11-13 instructions per element and runs on a non-pipelined
+# SEQ, so its CPE is about 12.8.  Every change below removes instructions from,
+# or stalls around, the inner loop:
+#
+#  1. Branch-free counting (baseline: `jle Npos` + `irmovq $1` + `addq`).
+#     A conditional branch here is unpredictable, and this pipeline always
+#     predicts JX taken, so a not-taken `jle` would cost a misprediction every
+#     time the sign flips.  Instead the invariant  %r8 == %rax + 1  is kept, and
+#     each element costs exactly two instructions with no branch:
+#         andq  %r10, %r10      # set CC from the loaded value
+#         cmovg %r8, %rax       # if val > 0: rax = rax+1
+#         iaddq $1, %r8         # restore the invariant r8 = rax+1
+#     This is data-independent, so the CPE does not depend on the test data.
+#
+#  2. iaddq instead of irmovq+op.  The baseline materialises the constants 1 and
+#     8 in a scratch register before every add/sub.  The architecture now
+#     supports iopq, so `iaddq $8, %rdi` replaces two instructions with one.
+#
+#  3. Loop unrolling by 8 with displacement addressing.  mrmovq/rmmovq take a
+#     constant displacement, so the eight elements of one iteration use
+#     0,8,...,56 off %rdi and %rsi.  The two pointer updates and the loop
+#     control are therefore paid once per eight elements (4 instructions)
+#     instead of once per element (4 instructions), which alone takes the
+#     per-element instruction count from 9 down to 5.5.
+#
+#  4. Instruction scheduling to remove every load/use stall.  On this pipeline a
+#     load followed immediately by a consumer stalls one cycle.  Each block loads
+#     two elements first and only then stores/tests them, so a load is always at
+#     least two instructions away from its first use and the value is forwarded
+#     from the M stage instead.  The loop now retires one instruction per cycle.
+#
+#  5. Branch layout matched to the always-taken predictor.  Every conditional
+#     jump on the hot path (`jg Pos`, `jge Main`, `jg Tail`) is taken in the
+#     common case, so the predictor is right and no bubble is inserted.  The
+#     `len <= 0` and `len < 8` exits are reached by fall-through or by an
+#     unconditional `jmp`, which is also predicted taken.
+#
+#  6. Remainder handling without a division.  %rdx is pre-biased by 8 so the
+#     main loop can be entered with a single `jge`, and on exit
+#     `iaddq $8, %rdx` recovers the 0..7 leftover elements for the scalar tail
+#     loop.  No counter has to be computed up front, so the fixed prologue cost
+#     stays at 8 instructions for every length.
+#
+# Register use: %rdi/%rsi/%rdx are the arguments, %rax the return value, %r8 the
+# count+1 helper, %r10/%r11 the two copy temporaries, %rcx unused.  All are
+# caller-save, so no callee-save register is touched and the stack is untouched.
+################################################################################
+# Do not modify this portion
+# Function prologue.
+# %rdi = src, %rsi = dst, %rdx = len
+ncopy:
+################################################################################
+	xorq %rax, %rax		# count = 0
+	irmovq $1, %r8		# invariant: r8 = count + 1
+	andq %rdx, %rdx		# len
+	jg Pos			# len > 0 (the usual case): predicted taken
+	ret			# len <= 0 -> count = 0
+
+Pos:	irmovq $8, %r10
+	subq %r10, %rdx		# rdx = len - 8, sets CC
+	jge Main		# len >= 8: enter the unrolled loop
+	iaddq $8, %rdx		# 0 < len < 8 -> rdx = len, fall into the tail
+
+Tail:	mrmovq (%rdi), %r10	# scalar tail, at most 7 elements
+	iaddq $8, %rdi
+	rmmovq %r10, (%rsi)
+	iaddq $8, %rsi
+	andq %r10, %r10
+	cmovg %r8, %rax
+	iaddq $1, %r8
+	iaddq $-1, %rdx		# sets CC
+	jg Tail			# predicted taken
+	ret
+
+Main:
+	mrmovq 0(%rdi), %r10
+	mrmovq 8(%rdi), %r11
+	rmmovq %r10, 0(%rsi)
+	andq %r10, %r10
+	cmovg %r8, %rax
+	iaddq $1, %r8
+	rmmovq %r11, 8(%rsi)
+	andq %r11, %r11
+	cmovg %r8, %rax
+	iaddq $1, %r8
+	mrmovq 16(%rdi), %r10
+	mrmovq 24(%rdi), %r11
+	rmmovq %r10, 16(%rsi)
+	andq %r10, %r10
+	cmovg %r8, %rax
+	iaddq $1, %r8
+	rmmovq %r11, 24(%rsi)
+	andq %r11, %r11
+	cmovg %r8, %rax
+	iaddq $1, %r8
+	mrmovq 32(%rdi), %r10
+	mrmovq 40(%rdi), %r11
+	rmmovq %r10, 32(%rsi)
+	andq %r10, %r10
+	cmovg %r8, %rax
+	iaddq $1, %r8
+	rmmovq %r11, 40(%rsi)
+	andq %r11, %r11
+	cmovg %r8, %rax
+	iaddq $1, %r8
+	mrmovq 48(%rdi), %r10
+	mrmovq 56(%rdi), %r11
+	rmmovq %r10, 48(%rsi)
+	andq %r10, %r10
+	cmovg %r8, %rax
+	iaddq $1, %r8
+	rmmovq %r11, 56(%rsi)
+	andq %r11, %r11
+	cmovg %r8, %rax
+	iaddq $1, %r8
+	iaddq $64, %rdi
+	iaddq $64, %rsi
+	iaddq $-8, %rdx		# len -= 8, sets CC
+	jge Main		# predicted taken
+
+	iaddq $8, %rdx		# remaining = 0..7
+	jg Tail			# taken most of the time
+	ret
+
+# In grader, we will add a "trap: jmp trap" here, which traps your program in an
+# infinite loop. Thus your function should always return instead of falling
+# through till the end of the source code :)
+
+
+        # do not fall through to the end of the source!
+        # Otherwise you will encounter this trap :)
+        trapititit: jmp trapititit
+
+            .pos 0x1000 # source code + stack limits to 4kb
+            .align 8
+        stack:
+        data_to_copy:
+            .quad 0xdb7490c75ab5026e
+.quad 0xd87343e6464bc959
+.quad 0x4b7da0a02389f0ff
+.quad 0x1300fc58c0424c16
+        data_dst:
+        

@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PKU-ICS L2 BombLab 闭卷复习指南</title>
+  <style>
+
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4fa;
+      --border: #dfe5ef;
+      --text: #1b2432;
+      --text-muted: #5a677d;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-dark: #1d4ed8;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --code-bg: #1e2433;
+      --code-text: #e6edf7;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0f1420;
+      --surface: #171e2e;
+      --surface-alt: #1f293d;
+      --border: #2b3750;
+      --text: #e8eef9;
+      --text-muted: #9aa7bd;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-dark: #93c5fd;
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --code-bg: #0b0f19;
+      --code-text: #e2e8f0;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      max-width: 1320px;
+      margin: 0 auto;
+      gap: 28px;
+      padding: 24px 24px 80px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+    .hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+    }
+    .hub-link:hover { filter: brightness(0.95); }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    .toc-group {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 14px 0 6px;
+    }
+    .toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 2px;
+      transition: all 0.15s;
+    }
+    .toc a:hover, .toc a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .score-widget {
+      margin-top: 16px;
+      padding: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+    .score-widget .score-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .progress-bar {
+      height: 7px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s;
+    }
+
+    .lab-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .lab-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .lab-nav a:hover { color: var(--accent); }
+
+    main { min-width: 0; }
+
+    .hero {
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 32px 34px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.94;
+      font-size: 0.98rem;
+      max-width: 820px;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.38rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--surface-alt);
+    }
+    h2 .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    p { margin: 8px 0 12px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--accent-dark);
+    }
+    body.dark code { color: #93c5fd; }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 15px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      margin: 12px 0 16px;
+    }
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .callout {
+      border-radius: 11px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .callout.tip { border-left-color: var(--green); background: var(--green-soft); }
+    .callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+    .callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+    .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); }
+    .callout-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+    .mini-card .k {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .mini-card .v {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 4px 0;
+    }
+    .mini-card .d { font-size: 0.84rem; color: var(--text-muted); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface-alt); font-weight: 700; }
+
+    .diagram-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 16px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .diagram-box svg { max-width: 100%; height: auto; }
+
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 11px;
+      margin-bottom: 18px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn.primary:hover { filter: brightness(1.06); color: #ffffff; }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      transition: border-color 0.2s;
+    }
+    .q-card.correct { border-color: var(--green); }
+    .q-card.wrong { border-color: var(--red); }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .q-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .q-tag.real { background: var(--purple-soft); color: var(--purple); }
+    .q-tag.hot { background: var(--amber-soft); color: var(--amber); }
+
+    .q-stem { font-weight: 650; margin-bottom: 12px; font-size: 0.97rem; }
+    .q-code {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin: 8px 0 12px;
+      white-space: pre;
+    }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1.5px solid transparent;
+      border-radius: 9px;
+      padding: 10px 13px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.91rem;
+      line-height: 1.5;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .opt-btn.selected-correct { background: var(--green-soft); border-color: var(--green); }
+    .opt-btn.selected-correct .opt-letter { background: var(--green); color: #fff; border-color: var(--green); }
+    .opt-btn.selected-wrong { background: var(--red-soft); border-color: var(--red); }
+    .opt-btn.selected-wrong .opt-letter { background: var(--red); color: #fff; border-color: var(--red); }
+    .opt-btn.reveal-correct { border-color: var(--green); background: var(--green-soft); }
+
+    .q-explain {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border-left: 3.5px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .q-explain.show { display: block; }
+    .q-explain strong { color: var(--accent); }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .cheat-box {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px 16px;
+      background: var(--surface-alt);
+    }
+    .cheat-box h4 { margin: 0 0 8px; font-size: 0.95rem; color: var(--accent); }
+    .cheat-box ul { margin: 0; padding-left: 18px; font-size: 0.87rem; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 14px; }
+      .sidebar { position: static; max-height: none; }
+      .grid-2, .grid-3, .grid-4, .cheat-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="hub-link" href="index.html">← 返回 ICS Lab 复习总目录</a>
+      <div class="brand">
+        <span class="brand-title">L2 BombLab 复习</span>
+        <button class="theme-btn" id="themeToggle" type="button">深色模式</button>
+      </div>
+
+      <nav class="toc">
+        <div class="toc-group">核心知识模块</div>
+        <a href="#overview">1. 一图看懂：BombLab 做什么？</a>
+        <a href="#gdb-core">2. GDB 断点原理与必背命令</a>
+        <a href="#x86-reading">3. 读懂 x86-64 汇编 5 大口诀</a>
+        <a href="#phases-map">4. 经典 6 关题型全景图</a>
+        <div class="toc-group">刷题与冲刺</div>
+        <a href="#real-2025">5. 2025 Lab Test L2 真题（5题）</a>
+        <a href="#mock-exam">6. BombLab 高仿真模拟题（8题）</a>
+        <a href="#cheatsheet">7. 考前 3 分钟极速记忆卡</a>
+      </nav>
+
+      <div class="score-widget">
+        <div>刷题进度：<strong id="answeredCount">0</strong> / <strong id="totalCount">13</strong></div>
+        <div style="margin-top:4px;">当前得分：<span class="score-num" id="scoreNum">0</span> / <span id="maxScoreNum">26</span> 分</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="lab-nav">
+        <a href="lab1-datalab.html">← L1 DataLab</a>
+        <a href="lab3-attacklab.html">L3 AttackLab →</a>
+      </div>
+    </aside>
+
+    <main>
+      <header class="hero" style="background: linear-gradient(135deg, #7f1d1d 0%, #dc2626 55%, #f97316 100%);">
+        <div class="hero-badges">
+          <span class="badge">PKU-ICS L2（10分）</span>
+          <span class="badge">满分 100/100</span>
+          <span class="badge">GDB 调试大全</span>
+          <span class="badge">x86-64 反汇编速通</span>
+        </div>
+        <h1>L2 BombLab 闭卷全攻略：GDB 原理、反汇编速读与 6 关套路</h1>
+        <p>聚焦闭卷真正会考的两大块：<strong>GDB 命令/INT3 断点底层原理</strong> + <strong>x86-64 反汇编五大看题口诀</strong>（AT&amp;T 方向、LEA 算术、有/无符号跳转、跳转表速算），彻底摆脱汇编恐惧！</p>
+      </header>
+
+      
+      <section class="card" id="overview">
+        <h2><span class="sec-num">1</span>一图看懂：BombLab 到底做了什么？</h2>
+        <p>
+          <strong>一句话总结</strong>：官方给你一个没有源码的 64 位 Linux 可执行文件 <code>bomb</code>（二进制炸弹），里面藏着 6 个关卡（<code>phase_1</code> ~ <code>phase_6</code>，另有一个不计分的隐藏彩蛋 <code>secret_phase</code>）。你不能看 C 源码，只能靠 <strong><code>objdump</code> 反汇编 + <code>strings</code> + <code>GDB</code> 调试器</strong>读懂每关的 x86-64 汇编逻辑，算出能通关而不触发 <code>explode_bomb</code> 的 6 行密码！
+        </p>
+        <div class="grid-4">
+          <div class="mini-card"><div class="k">6 关分值</div><div class="v">15×4 + 20×2</div><div class="d">前 4 关各 15 分，5/6 关各 20 分，共 100 分</div></div>
+          <div class="mini-card"><div class="k">爆炸惩罚</div><div class="v">-0.5 分/次</div><div class="d">每次爆炸自动上报 Autolab，最多扣 20 分</div></div>
+          <div class="mini-card"><div class="k">运行方式</div><div class="v">./bomb psol.txt</div><div class="d">读完文件里已解关卡再切回 stdin，避免重复输入</div></div>
+          <div class="mini-card"><div class="k">防炸绝招</div><div class="v">b explode_bomb</div><div class="d">在爆炸函数入口<strong>暂停</strong>（不会自动跳过！）</div></div>
+        </div>
+        <div class="callout danger">
+          <div class="callout-title">⚠️ 闭卷考试两大核心方向</div>
+          <p>看 2025 年真题（第 16–20 题）就知道，BombLab 闭卷只考两件事：<strong>① GDB 调试命令与底层断点原理（2 题）</strong>；<strong>② 现场读懂 <code>phase_1 / phase_2 / phase_3</code> 级别的 x86-64 反汇编代码，选出不会（或会）爆炸的输入（3 题）</strong>！</p>
+        </div>
+      </section>
+
+      <section class="card" id="gdb-core">
+        <h2><span class="sec-num">2</span>GDB 调试器核心机制与必背命令（高频送分！）</h2>
+        <h3>2.1 软件断点的底层原理（2025 第 16 题原考点）</h3>
+        <div class="diagram-box">
+          <svg viewBox="0 0 820 96" width="820" height="96" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+            <rect x="10" y="18" width="180" height="60" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+            <text x="100" y="42" text-anchor="middle" font-weight="800" font-size="13" fill="#991b1b">1. 下断点 b addr</text>
+            <text x="100" y="62" text-anchor="middle" font-size="11.5" fill="#1b2432">原指令首字节替换为 INT3 (0xCC)</text>
+            <text x="206" y="53" text-anchor="middle" font-size="18" fill="#64748b">→</text>
+
+            <rect x="222" y="18" width="185" height="60" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="314" y="42" text-anchor="middle" font-weight="800" font-size="13" fill="#b45309">2. CPU 执行 INT3</text>
+            <text x="314" y="62" text-anchor="middle" font-size="11.5" fill="#1b2432">触发陷阱（Trap）陷入内核</text>
+            <text x="423" y="53" text-anchor="middle" font-size="18" fill="#64748b">→</text>
+
+            <rect x="439" y="18" width="175" height="60" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="526" y="42" text-anchor="middle" font-weight="800" font-size="13" fill="#1d4ed8">3. 内核转交 GDB</text>
+            <text x="526" y="62" text-anchor="middle" font-size="11.5" fill="#1b2432">发 SIGTRAP，暂停目标进程</text>
+            <text x="630" y="53" text-anchor="middle" font-size="18" fill="#64748b">→</text>
+
+            <rect x="646" y="18" width="164" height="60" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="728" y="42" text-anchor="middle" font-weight="800" font-size="13" fill="#065f46">4. 恢复继续执行</text>
+            <text x="728" y="62" text-anchor="middle" font-size="11.5" fill="#1b2432">写回原字节，%rip 回退 1</text>
+          </svg>
+        </div>
+
+        <h3>2.2 GDB 命令速查表（直接对应 bomblab.pdf Table 1 &amp; 2）</h3>
+        <table>
+          <thead><tr><th>命令</th><th>全称与作用</th><th>经典考坑（必看！）</th></tr></thead>
+          <tbody>
+            <tr><td><code>p / p/x / p/d $rsp</code></td><td><strong>print</strong>：打印表达式或<strong>寄存器本身的值</strong></td><td><strong>与 <code>x</code> 区分！</strong>打印 <code>$rdi</code> 寄存器值用 <code>p/x $rdi</code>，不是 <code>x/x $rdi</code>！</td></tr>
+            <tr><td><code>x/nfu addr</code></td><td><strong>examine</strong>：查看以 <code>addr</code> 为地址的<strong>内存内容</strong></td><td><code>n</code>=数量；格式 <code>x</code>十六进制/<code>d</code>十进制/<code>c</code>字符/<code>s</code>字符串；单位 <code>b</code>1B/<code>h</code>2B/<code>w</code>4B/<code>g</code>8B</td></tr>
+            <tr><td><code>ni</code> vs <code>si</code></td><td>单步执行下一条汇编指令</td><td>遇到 <code>call</code>：<strong><code>ni</code> 不进入函数内部（跨过），<code>si</code> 进入函数内部</strong></td></tr>
+            <tr><td><code>b func</code> / <code>b *addr</code></td><td>设置断点（在地址或偏移处加 <code>*</code>，如 <code>b *(phase_3+0x84)</code>）</td><td><code>b explode_bomb</code> 只是<strong>暂停</strong>，绝不会自动跳过函数！</td></tr>
+            <tr><td><code>info registers</code></td><td>打印所有寄存器的值（16 个通用寄存器 + <code>rip</code> + <code>eflags</code> 等）</td><td>缩写 <code>i r</code>；查看断点是 <code>info breakpoints</code>，删除断点 <code>d 1</code></td></tr>
+            <tr><td><code>layout asm</code> / <code>layout regs</code></td><td>打开 TUI 汇编窗口 / 寄存器窗口</td><td>退出 TUI 视图快捷键：<strong><code>Ctrl+x</code> 然后按 <code>a</code></strong></td></tr>
+            <tr><td><code>.gdbinit</code></td><td>GDB 启动自动配置脚本（如 <code>set args psol.txt</code>、自动下断点）</td><td>需在 <code>~/.config/gdb/gdbinit</code> 中加 <code>set auto-load safe-path /</code></td></tr>
+            <tr><td><code>objdump -t / -d</code> &amp; <code>strings</code></td><td><code>-t</code> 查符号表（函数名地址）；<code>-d</code> 反汇编；<code>strings</code> 提取可打印字符串</td><td><code>objdump -d</code> 对库函数可能只显示 PLT，进 GDB 反汇编最清晰</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card" id="x86-reading">
+        <h2><span class="sec-num">3</span>闭卷看懂 x86-64 反汇编的 5 个救命口诀</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <div class="k">口诀 1 · AT&amp;T 语法方向</div>
+            <div class="v">操作数：源 → 目的</div>
+            <div class="d"><code>mov A, B</code> 是 <code>B = A</code>；<code>sub A, B</code> 是 <code>B = B - A</code>；<strong>特别注意 <code>cmp A, B</code> 算的是 <code>B - A</code>！</strong>所以 <code>cmpl $5, (%rsp); jg</code> 是判断 <code>(%rsp) &gt; 5</code>！</div>
+          </div>
+          <div class="mini-card">
+            <div class="k">口诀 2 · 6 个参数寄存器</div>
+            <div class="v">rdi, rsi, rdx, rcx, r8, r9</div>
+            <div class="d">返回值永远在 <code>%rax / %eax</code>。看到 <code>test %eax, %eax; jne explode</code> 就是检查返回值是否为 0！</div>
+          </div>
+          <div class="mini-card">
+            <div class="k">口诀 3 · LEA 其实是算数器</div>
+            <div class="v">lea D(Rb, Ri, S), Rd</div>
+            <div class="d"><strong>不访存！</strong>直接算 <code>Rb + Ri * S + D</code>。例如 <code>lea -0x1(%rdx, %rdx, 1), %edx</code> 就是 <strong><code>2 * edx - 1</code></strong>（2025 第 19 题核心！）</div>
+          </div>
+          <div class="mini-card">
+            <div class="k">口诀 4 · 有符号 vs 无符号跳转</div>
+            <div class="v">g/l 有符号 · a/b 无符号</div>
+            <div class="d"><code>jg/jl/js</code>（greater/less/sign）看符号位；<code>ja/jb</code>（above/below）是<strong>无符号比较</strong>——<code>cmpl $7, (%rsp); ja</code> 顺带把负数也拦了（负数无符号极大）！</div>
+          </div>
+        </div>
+        <div class="callout tip">
+          <div class="callout-title">口诀 5 · 看到 <code>%fs:0x28</code> 直接忽略！（那是金丝雀 Canary）</div>
+          <p>函数开头 <code>mov %fs:0x28, %rax; mov %rax, 0x18(%rsp)</code> 和结尾 <code>sub %fs:0x28, %rax; jne __stack_chk_fail</code> 只是 GCC 自动插入的栈保护金丝雀，<strong>与题目密码逻辑毫无关系</strong>，读汇编时直接跳过省时间！</p>
+        </div>
+      </section>
+
+      <section class="card" id="phases-map">
+        <h2><span class="sec-num">4</span>BombLab 经典 6 关题型全景图（眼熟就不慌）</h2>
+        <table>
+          <thead><tr><th>关卡</th><th>经典考查主题</th><th>反汇编一眼识别特征</th></tr></thead>
+          <tbody>
+            <tr><td><strong>phase_1</strong></td><td>字符串常量比对</td><td><code>lea 0x...(%rip), %rsi</code> + <code>call strings_not_equal</code>（自定义函数非 libc！）</td></tr>
+            <tr><td><strong>phase_2</strong></td><td>6 个整数的递推数列循环</td><td><code>call read_six_numbers</code> + <code>cmpl</code> 检验首项 + <code>lea</code> 算递推式循环 5 次</td></tr>
+            <tr><td><strong>phase_3</strong></td><td><code>switch</code> 跳转表（<code>.rodata</code>）</td><td><code>ja</code> 判上界 + <code>lea (%rip), %rdx</code> + <code>movslq (%rdx,%rax,4), %rax; add %rdx, %rax; jmp *%rax</code>（注意小端有符号偏移与 fall-through！）</td></tr>
+            <tr><td><strong>phase_4</strong></td><td>递归函数（常见二分搜索 <code>func4</code>）</td><td><code>sscanf</code> 读两数 + 调用递归函数 <code>func4(target, 0, 14)</code> 检查返回值</td></tr>
+            <tr><td><strong>phase_5</strong></td><td>字符数组查表映射（2026 规定仅数字和字母）</td><td>取字符低 4 位 <code>and $0xf</code> 当下标去查 16 字节静态字符串表</td></tr>
+            <tr><td><strong>phase_6</strong></td><td>6 个数字排列 + 链表节点重排与降序/升序检验</td><td>两重循环验证 1~6 互异 → 按序串接 6 个链表节点 → 验证相邻节点值单调</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card" id="real-2025">
+        <h2><span class="sec-num">5</span>2025 年 Lab Test L2 原题精讲（5 题 · 共 10 分）</h2>
+        <div class="quiz-toolbar">
+          <div>完整还原 2025 试卷第 16–20 题（含第 19 题原卷漏字勘误与第 20 题跳转表速算技巧）。</div>
+          <div class="btn-row">
+            <button class="btn" type="button" onclick="toggleAllExplain(true)">展开全部解析</button>
+            <button class="btn" type="button" onclick="toggleAllExplain(false)">收起全部解析</button>
+            <button class="btn primary" type="button" onclick="resetQuiz()">重置全部作答</button>
+          </div>
+        </div>
+        <div id="realQuizContainer"></div>
+      </section>
+
+      <section class="card" id="mock-exam">
+        <h2><span class="sec-num">6</span>BombLab 高仿真模拟题（8 题 · 共 16 分）</h2>
+        <div id="mockQuizContainer"></div>
+      </section>
+
+      <section class="card" id="cheatsheet">
+        <h2><span class="sec-num">7</span>考前 3 分钟极速记忆卡（L2 BombLab）</h2>
+        <div class="cheat-grid">
+          <div class="cheat-box">
+            <h4>GDB 与工具铁律</h4>
+            <ul>
+              <li>断点底层：替换成单字节 <strong><code>INT3</code>（<code>0xCC</code>）</strong>，触发陷阱陷入内核</li>
+              <li><code>b explode_bomb</code> 仅暂停，<strong>不会自动跳过</strong></li>
+              <li><code>p/x $rdi</code> 看寄存器；<code>x/s $rdi</code> 看内存字符串；<code>ni</code> 不进函数、<code>si</code> 进函数</li>
+              <li><code>strings</code> 找可打印字符串；<code>objdump -t</code> 查符号表；<code>objdump -d</code> 反汇编</li>
+              <li>爆炸一次扣 <strong>0.5 分</strong>（上限 20 分）；<code>phase_5</code> 仅限数字与字母</li>
+            </ul>
+          </div>
+          <div class="cheat-box">
+            <h4>读 x86-64 汇编防踩坑</h4>
+            <ul>
+              <li><code>cmp A, B</code> 算 <strong><code>B - A</code></strong>！<code>cmpl $5, (%rsp); jg</code> 判 <code>(%rsp) &gt; 5</code></li>
+              <li><code>lea -1(%rdx, %rdx, 1), %edx</code> = <code>2 * edx - 1</code>（不访存）</li>
+              <li><code>ja / jb</code> 无符号比较（顺便过滤负数）；<code>jg / jl / js</code> 有符号比较</li>
+              <li><code>%fs:0x28</code> 是金丝雀保护，看题直接跳过</li>
+              <li>PIE 跳转表：小端读 4 字节<strong>有符号</strong>偏移量再加基址 <code>%rdx</code></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const realQuestions = [
+  {
+    "id": "L2R1",
+    "badge": "2025 真题 · 第16题",
+    "badgeClass": "real",
+    "stem": "GDB 断点功能的一种实现方式是修改目标程序断点处的机器代码，执行到该位置时将控制权交给 GDB；恢复时写回原指令并回调 %rip。下列哪项最符合实际情况？",
+    "options": [
+      "GDB 将断点处指令修改为 NOP，CPU 执行后不做任何操作，程序暂停等待",
+      "GDB 将断点处指令修改为 INT3，CPU 执行后触发陷阱，陷入内核",
+      "GDB 将断点处指令修改为 sysenter，CPU 执行后陷入内核",
+      "GDB 将断点处指令修改为一条非法指令，类似于系统调用，CPU 执行后陷入内核"
+    ],
+    "answer": 1,
+    "explain": "x86-64 下软件断点由单字节陷阱指令 INT3（机器码 0xCC）实现，执行后触发断点陷阱陷入内核，由内核发 SIGTRAP 唤醒 GDB。"
+  },
+  {
+    "id": "L2R2",
+    "badge": "2025 真题 · 第17题",
+    "badgeClass": "real",
+    "stem": "下列关于 GDB 的用法错误的是？",
+    "options": [
+      "BombLab 中为了避免炸弹爆炸，可使用命令 break explode_bomb 下断点，使程序自动跳过 explode_bomb 函数的执行",
+      "命令 info registers 可显示程序中所有寄存器的值，包括 16 个通用寄存器和程序计数器、条件码寄存器等其他寄存器",
+      "命令 ni, si 都会执行下一条指令，但如果该指令是函数调用，命令 ni 不会进入函数内部，命令 si 会进入函数内部",
+      "命令 p $rsp 表示将 $rsp 寄存器中的值打印出来，如果 p 后面加上 /x 或 /d，表示打印成以十六进制或整数的形式"
+    ],
+    "answer": 0,
+    "explain": "break explode_bomb 只是在进入 explode_bomb 前暂停执行，绝不会自动跳过该函数（如果按 continue 仍会爆炸）。"
+  },
+  {
+    "id": "L2R3",
+    "badge": "2025 真题 · 第18题",
+    "badgeClass": "real",
+    "stem": "给定 phase_1 反汇编（lea 0x1ba1(%rip),%rsi; call 2d52 <strings_not_equal>; test %eax,%eax; jne explode_bomb），下列描述正确的是：",
+    "options": [
+      "即使输入的字符串更长，只要内置字符串是输入字符串的前缀子串，就会判定相等",
+      "strings_not_equal 是库函数，可以通过替换 libc 库使其返回 0 直接完成 phase_1",
+      "利用 binutils 的 strings 命令可以快速找到 phase_1 需要比对的内置字符串",
+      "只查看 phase_1 的反汇编和寄存器信息无法获得需要比对的内置字符串的地址"
+    ],
+    "answer": 2,
+    "explain": "strings 命令提取二进制中的可打印字符串，可直接看到 .rodata 里的比对串。A 错（先比长度再全串比对）；B 错（自定义内部函数，无 @plt）；D 错（%rsi 里的地址就是字符串地址）。"
+  },
+  {
+    "id": "L2R4",
+    "badge": "2025 真题 · 第19题",
+    "badgeClass": "real",
+    "stem": "【原卷题干疑似漏字“不”】phase_2 读入 6 个整数 a[0]..a[5]，检查 cmpl $0,(%rsp); js explode，循环 i=1..5 计算 lea -0x1(%rdx,%rdx,1),%edx 并与 a[i] 比较。下列哪个输入【不会】使 bomb 爆炸？",
+    "code": "27dd: cmpl $0x0, (%rsp)        # a[0] >= 0\n27e1: js   explode_bomb\n...\n2802: mov  (%rsp,%rdx,4), %edx # edx = a[i-1]\n2805: lea  -0x1(%rdx,%rdx,1), %edx  # edx = 2*a[i-1] - 1\n2809: cmp  %edx, (%rsp,%rax,4) # a[i] == 2*a[i-1] - 1 ?\n280c: je   next",
+    "options": [
+      "0 1 1 2 3 5",
+      "0 1 1 3 5 11",
+      "2 3 5 8 12 17",
+      "2 3 5 9 17 33"
+    ],
+    "answer": 3,
+    "explain": "递推规律为 a[0] >= 0 且 a[i] = 2*a[i-1] - 1。检验：D 项 2 -> 3 -> 5 -> 9 -> 17 -> 33 完全满足；A、B（2*0-1=-1!=1）和 C（2*5-1=9!=8）全部爆炸！",
+    "multiNote": "勘误说明：2025 原卷写的是“下列哪个输入使 bomb 爆炸”，但 A/B/C 三项都会爆炸、仅 D 不爆炸，明显是原卷漏印了“不”字。"
+  },
+  {
+    "id": "L2R5",
+    "badge": "2025 真题 · 第20题",
+    "badgeClass": "real",
+    "stem": "phase_3 读入两整数 a, b。在 *phase_3+0x84（即 cmp %eax, 0x4(%rsp) 处）下断点，输入 0 0 测得 rax = 0xffffff3a (-198)。case 0 初始 eax=0x2bf(703) 后进入公共加减链，case 1 初始 eax=0 进入同一加减链；公共链末尾有 cmpl $0x5,(%rsp); jg explode。哪个输入不会爆炸？",
+    "code": "18a7: cmpl $0x5, (%rsp)   # 要求 a <= 5 !\n18ab: jg   explode_bomb\n18ad: cmp  %eax, 0x4(%rsp) # 要求 b == eax\n# case 0: mov $0x2bf,%eax; jmp 1884 -> 最终 eax = -198\n# case 1: mov $0x0,%eax;   fallthrough 1884 -> 最终 eax = -198 - 703 = -901",
+    "options": [
+      "0 -197",
+      "1 -901",
+      "6 0",
+      "7 -772"
+    ],
+    "answer": 1,
+    "explain": "妙用 18a7 行 cmpl $5,(%rsp); jg explode 直接秒杀排除 C(6) 和 D(7)！再用断点 rax=0xffffff3a=-198 排除 A(-197)，并心算 case 1 = -198 - 0x2bf(-703) = -901，锁定 B！"
+  }
+];
+    const mockQuestions = [
+  {
+    "id": "L2M1",
+    "badge": "模拟题 1 · GDB p 与 x",
+    "badgeClass": "hot",
+    "stem": "在 GDB 中调试 phase_1 时，%rsi 寄存器保存着内置字符串的首地址，想直接打印出该字符串的内容，正确的命令是：",
+    "options": [
+      "p/s $rsi",
+      "x/s $rsi",
+      "p $rsi",
+      "x/x $rsi"
+    ],
+    "answer": 1,
+    "explain": "x (examine) 查看内存内容，/s 以 C 字符串格式解析；p (print) 只打印寄存器本身存的地址数值，不解引用内存！"
+  },
+  {
+    "id": "L2M2",
+    "badge": "模拟题 2 · GDB 内存单位",
+    "badgeClass": "hot",
+    "stem": "在 BombLab 的 phase_2 中，栈顶 %rsp 处连续存着 6 个 32 位 int 整数，想用一条 GDB 命令以十进制一次性打印这 6 个整数，正确的是：",
+    "options": [
+      "x/6dw $rsp",
+      "x/6dg $rsp",
+      "x/6db $rsp",
+      "p/6d $rsp"
+    ],
+    "answer": 0,
+    "explain": "32 位 int 是 4 字节即 word (w)，十进制是 d，数量 6，因此是 x/6dw $rsp（g 是 8 字节 giant，b 是 1 字节 byte）。"
+  },
+  {
+    "id": "L2M3",
+    "badge": "模拟题 3 · 反汇编比较方向",
+    "badgeClass": "hot",
+    "stem": "某段反汇编指令为 cmpl $0x10, (%rsp) 紧跟 jle explode_bomb，则为了不触发爆炸，(%rsp) 处的有符号整数必须满足：",
+    "options": [
+      "(%rsp) <= 16",
+      "(%rsp) > 16",
+      "(%rsp) < 16",
+      "(%rsp) >= 16"
+    ],
+    "answer": 1,
+    "explain": "AT&T 语法 cmp A, B 计算 B - A。jle 跳转条件为 B <= A 即 (%rsp) <= 16 时爆炸，所以不爆炸要求 (%rsp) > 16！"
+  },
+  {
+    "id": "L2M4",
+    "badge": "模拟题 4 · 无符号跳转",
+    "badgeClass": "hot",
+    "stem": "指令 cmpl $0x5, %eax 后紧跟 ja explode_bomb。若 %eax = -1（0xFFFFFFFF），执行该分支后会发生什么？",
+    "options": [
+      "不跳转，因为 -1 <= 5",
+      "跳转到 explode_bomb，因为 ja 是无符号比较，0xFFFFFFFF > 5",
+      "触发除零异常",
+      "继续执行但不设置条件码"
+    ],
+    "answer": 1,
+    "explain": "ja (jump if above) 是无符号大于跳转！-1 作为无符号数是 4294967295 > 5，因此立刻跳去爆炸。这是 GCC 编译 switch 边界检查的经典手法。"
+  },
+  {
+    "id": "L2M5",
+    "badge": "模拟题 5 · BombLab 规范",
+    "badgeClass": "",
+    "stem": "关于 BombLab 的实验规范与防坑提示，下列说法错误的是：",
+    "options": [
+      "可以在命令行运行 ./bomb psol.txt，让程序先从文件读取前几关答案再切回标准输入",
+      "每次炸弹爆炸都会向 Autolab 发送通知并扣 0.5 分（上限 20 分）",
+      "可以用 GDB 的 jump 命令直接跳到 phase_6 入口开始调试，不会有任何副作用",
+      "根据 2026 writeup，phase_5 的合法输入应仅由数字和字母构成"
+    ],
+    "answer": 2,
+    "explain": "bomblab.pdf 第 2 页明确警告：Never use your debugger to jump directly to a particular phase. Doing so can cause your bomb to explode silently!"
+  },
+  {
+    "id": "L2M6",
+    "badge": "模拟题 6 · TUI 与 .gdbinit",
+    "badgeClass": "",
+    "stem": "在 GDB 中打开了 layout asm 窗口后想关闭 TUI 界面回到普通命令行，应按什么快捷键？",
+    "options": [
+      "Ctrl + c",
+      "Ctrl + z",
+      "先按 Ctrl + x，再按 a",
+      "Ctrl + d"
+    ],
+    "answer": 2,
+    "explain": "bomblab.pdf 第 5 页明确写出：To close the layout view, press Ctrl + x, then press a。"
+  },
+  {
+    "id": "L2M7",
+    "badge": "模拟题 7 · LEA 算术",
+    "badgeClass": "hot",
+    "stem": "若 %rbx = 10，执行指令 lea 0x4(%rbx, %rbx, 4), %eax 后，%eax 的值是多少？",
+    "options": [
+      "44",
+      "54",
+      "14",
+      "会因为访问非法地址 54 而段错误"
+    ],
+    "answer": 1,
+    "explain": "lea 只计算有效地址、绝不访问内存！计算公式：Rb + Ri*S + D = 10 + 10*4 + 4 = 54。"
+  },
+  {
+    "id": "L2M8",
+    "badge": "模拟题 8 · 符号表工具",
+    "badgeClass": "",
+    "stem": "如果想查看 bomb 程序中包含哪些函数名（例如发现隐藏的 explode_bomb 或 secret_phase）及其地址，最合适的命令是：",
+    "options": [
+      "objdump -t bomb",
+      "gcc -S bomb",
+      "chmod +x bomb",
+      "scp bomb"
+    ],
+    "answer": 0,
+    "explain": "bomblab.pdf 第 4 页明确指出：objdump -t 打印符号表，包括所有函数名、全局变量及地址。"
+  }
+];
+
+    const allQuestions = [...realQuestions, ...mockQuestions];
+    const userAnswers = {};
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderQuizList(list, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const letters = ["A", "B", "C", "D"];
+      container.innerHTML = list.map((q, idx) => `
+        <article class="q-card" id="card-${q.id}">
+          <div class="q-meta">
+            <span class="q-tag ${q.badgeClass || ''}">${escapeHtml(q.badge)}</span>
+            <span style="font-size:0.8rem; color:var(--text-muted);" id="status-${q.id}">未作答</span>
+          </div>
+          <div class="q-stem">${idx + 1}. ${escapeHtml(q.stem)}</div>
+          ${q.code ? `<div class="q-code">${escapeHtml(q.code)}</div>` : ""}
+          <div class="options">
+            ${q.options.map((opt, i) => `
+              <button class="opt-btn" type="button" id="opt-${q.id}-${i}" onclick="selectOption('${q.id}', ${i})">
+                <span class="opt-letter">${letters[i]}</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="q-explain" id="exp-${q.id}">
+            <strong>参考答案：${q.alsoCorrect ? q.alsoCorrect.map(x => letters[x]).join(" 或 ") : letters[q.answer]}</strong><br>
+            ${escapeHtml(q.explain)}
+            ${q.multiNote ? `<div style="margin-top:6px; color:var(--amber);">${escapeHtml(q.multiNote)}</div>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function isCorrectAnswer(q, chosen) {
+      if (q.alsoCorrect) return q.alsoCorrect.includes(chosen);
+      return chosen === q.answer;
+    }
+
+    function selectOption(qid, chosenIdx) {
+      const q = allQuestions.find(item => item.id === qid);
+      if (!q) return;
+      userAnswers[qid] = chosenIdx;
+      const card = document.getElementById(`card-${qid}`);
+      const status = document.getElementById(`status-${qid}`);
+      const exp = document.getElementById(`exp-${qid}`);
+      const correct = isCorrectAnswer(q, chosenIdx);
+
+      card.classList.remove("correct", "wrong");
+      card.classList.add(correct ? "correct" : "wrong");
+
+      q.options.forEach((_, i) => {
+        const btn = document.getElementById(`opt-${qid}-${i}`);
+        btn.classList.remove("selected-correct", "selected-wrong", "reveal-correct");
+        if (i === chosenIdx) {
+          btn.classList.add(correct ? "selected-correct" : "selected-wrong");
+        } else if (!correct && isCorrectAnswer(q, i)) {
+          btn.classList.add("reveal-correct");
+        }
+      });
+
+      status.textContent = correct ? "回答正确 (+2分)" : "回答有误 (0分)";
+      status.style.color = correct ? "var(--green)" : "var(--red)";
+      status.style.fontWeight = "700";
+      exp.classList.add("show");
+      updateScore();
+    }
+
+    function updateScore() {
+      const total = allQuestions.length;
+      let answered = 0;
+      let score = 0;
+      allQuestions.forEach(q => {
+        if (userAnswers[q.id] !== undefined) {
+          answered++;
+          if (isCorrectAnswer(q, userAnswers[q.id])) score += 2;
+        }
+      });
+      document.getElementById("answeredCount").textContent = answered;
+      document.getElementById("totalCount").textContent = total;
+      document.getElementById("scoreNum").textContent = score;
+      document.getElementById("maxScoreNum").textContent = total * 2;
+      document.getElementById("progressFill").style.width = total ? `${Math.round((answered / total) * 100)}%` : "0%";
+    }
+
+    function toggleAllExplain(show) {
+      allQuestions.forEach(q => {
+        const exp = document.getElementById(`exp-${q.id}`);
+        if (exp) exp.classList.toggle("show", show);
+      });
+    }
+
+    function resetQuiz() {
+      allQuestions.forEach(q => {
+        delete userAnswers[q.id];
+        const card = document.getElementById(`card-${q.id}`);
+        const status = document.getElementById(`status-${q.id}`);
+        const exp = document.getElementById(`exp-${q.id}`);
+        card.classList.remove("correct", "wrong");
+        status.textContent = "未作答";
+        status.style.color = "var(--text-muted)";
+        status.style.fontWeight = "400";
+        exp.classList.remove("show");
+        q.options.forEach((_, i) => {
+          const btn = document.getElementById(`opt-${q.id}-${i}`);
+          btn.classList.remove("selected-correct", "selected-wrong", "reveal-correct");
+        });
+      });
+      updateScore();
+    }
+
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "浅色模式" : "深色模式";
+    });
+
+    const sections = document.querySelectorAll("section.card");
+    const navLinks = document.querySelectorAll(".toc a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top <= 120) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
+      });
+    }, { passive: true });
+
+    renderQuizList(realQuestions, "realQuizContainer");
+    renderQuizList(mockQuestions, "mockQuizContainer");
+    updateScore();
+
+  </script>
+</body>
+</html>

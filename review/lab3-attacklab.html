@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PKU-ICS L3 AttackLab 闭卷复习指南</title>
+  <style>
+
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4fa;
+      --border: #dfe5ef;
+      --text: #1b2432;
+      --text-muted: #5a677d;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-dark: #1d4ed8;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --code-bg: #1e2433;
+      --code-text: #e6edf7;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0f1420;
+      --surface: #171e2e;
+      --surface-alt: #1f293d;
+      --border: #2b3750;
+      --text: #e8eef9;
+      --text-muted: #9aa7bd;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-dark: #93c5fd;
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --code-bg: #0b0f19;
+      --code-text: #e2e8f0;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      max-width: 1320px;
+      margin: 0 auto;
+      gap: 28px;
+      padding: 24px 24px 80px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+    .hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+    }
+    .hub-link:hover { filter: brightness(0.95); }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    .toc-group {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 14px 0 6px;
+    }
+    .toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 2px;
+      transition: all 0.15s;
+    }
+    .toc a:hover, .toc a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .score-widget {
+      margin-top: 16px;
+      padding: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+    .score-widget .score-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .progress-bar {
+      height: 7px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s;
+    }
+
+    .lab-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .lab-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .lab-nav a:hover { color: var(--accent); }
+
+    main { min-width: 0; }
+
+    .hero {
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 32px 34px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.94;
+      font-size: 0.98rem;
+      max-width: 820px;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.38rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--surface-alt);
+    }
+    h2 .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    p { margin: 8px 0 12px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--accent-dark);
+    }
+    body.dark code { color: #93c5fd; }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 15px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      margin: 12px 0 16px;
+    }
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .callout {
+      border-radius: 11px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .callout.tip { border-left-color: var(--green); background: var(--green-soft); }
+    .callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+    .callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+    .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); }
+    .callout-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+    .mini-card .k {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .mini-card .v {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 4px 0;
+    }
+    .mini-card .d { font-size: 0.84rem; color: var(--text-muted); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface-alt); font-weight: 700; }
+
+    .diagram-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 16px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .diagram-box svg { max-width: 100%; height: auto; }
+
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 11px;
+      margin-bottom: 18px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn.primary:hover { filter: brightness(1.06); color: #ffffff; }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      transition: border-color 0.2s;
+    }
+    .q-card.correct { border-color: var(--green); }
+    .q-card.wrong { border-color: var(--red); }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .q-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .q-tag.real { background: var(--purple-soft); color: var(--purple); }
+    .q-tag.hot { background: var(--amber-soft); color: var(--amber); }
+
+    .q-stem { font-weight: 650; margin-bottom: 12px; font-size: 0.97rem; }
+    .q-code {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin: 8px 0 12px;
+      white-space: pre;
+    }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1.5px solid transparent;
+      border-radius: 9px;
+      padding: 10px 13px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.91rem;
+      line-height: 1.5;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .opt-btn.selected-correct { background: var(--green-soft); border-color: var(--green); }
+    .opt-btn.selected-correct .opt-letter { background: var(--green); color: #fff; border-color: var(--green); }
+    .opt-btn.selected-wrong { background: var(--red-soft); border-color: var(--red); }
+    .opt-btn.selected-wrong .opt-letter { background: var(--red); color: #fff; border-color: var(--red); }
+    .opt-btn.reveal-correct { border-color: var(--green); background: var(--green-soft); }
+
+    .q-explain {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border-left: 3.5px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .q-explain.show { display: block; }
+    .q-explain strong { color: var(--accent); }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .cheat-box {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px 16px;
+      background: var(--surface-alt);
+    }
+    .cheat-box h4 { margin: 0 0 8px; font-size: 0.95rem; color: var(--accent); }
+    .cheat-box ul { margin: 0; padding-left: 18px; font-size: 0.87rem; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 14px; }
+      .sidebar { position: static; max-height: none; }
+      .grid-2, .grid-3, .grid-4, .cheat-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="hub-link" href="index.html">← 返回 ICS Lab 复习总目录</a>
+      <div class="brand">
+        <span class="brand-title">L3 AttackLab 复习</span>
+        <button class="theme-btn" id="themeToggle" type="button">深色模式</button>
+      </div>
+
+      <nav class="toc">
+        <div class="toc-group">核心知识模块</div>
+        <a href="#overview">1. 一图看懂：6 关与 3 个目标</a>
+        <a href="#stack-defense">2. 栈帧布局、三大防线与绕过</a>
+        <a href="#tools">3. 工具链与命令行规则</a>
+        <div class="toc-group">刷题与冲刺</div>
+        <a href="#real-2025">4. 2025 Lab Test L3 真题（5题）</a>
+        <a href="#mock-exam">5. AttackLab 高仿真模拟题（8题）</a>
+        <a href="#cheatsheet">6. 考前 3 分钟极速记忆卡</a>
+      </nav>
+
+      <div class="score-widget">
+        <div>刷题进度：<strong id="answeredCount">0</strong> / <strong id="totalCount">13</strong></div>
+        <div style="margin-top:4px;">当前得分：<span class="score-num" id="scoreNum">0</span> / <span id="maxScoreNum">26</span> 分</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="lab-nav">
+        <a href="lab2-bomblab.html">← L2 BombLab</a>
+        <a href="lab4-archlab.html">L4 ArchLab →</a>
+      </div>
+    </aside>
+
+    <main>
+      <header class="hero" style="background: linear-gradient(135deg, #78350f 0%, #d97706 55%, #ef4444 100%);">
+        <div class="hero-badges">
+          <span class="badge">PKU-ICS L3（10分）</span>
+          <span class="badge">满分 100/100</span>
+          <span class="badge">CI · ROP · Canary</span>
+          <span class="badge">栈帧与对齐精讲</span>
+        </div>
+        <h1>L3 AttackLab 闭卷全攻略：栈溢出、ROP、金丝雀绕过与字节核算</h1>
+        <p>无需写一条十六进制串，一次彻底理清 <strong>ctarget / rtarget / starget</strong> 的三层防线（ASLR、NX、Canary）、栈帧大小公式、16 字节对齐、<code>hexmatch</code> 9 字节陷阱与 <code>hex2raw</code> 工具链！</p>
+      </header>
+
+      
+      <section class="card" id="overview">
+        <h2><span class="sec-num">1</span>一图看懂：AttackLab 到底做了什么？</h2>
+        <p>
+          <strong>一句话总结</strong>：给你三个故意留了<strong>缓冲区溢出漏洞</strong>的程序（<code>ctarget</code>、<code>rtarget</code>、<code>starget</code>），你需要构造 6 个特殊的十六进制“攻击字符串”，通过 <code>Gets()</code> 越界写爆栈帧、篡改函数返回地址，劫持程序跳去执行 <code>touch1 / touch2 / touch3</code>！这 6 关层层加码现代操作系统的三大防线（ASLR、NX 栈不可执行、Canary 金丝雀）。
+        </p>
+        <table>
+          <thead><tr><th>关卡</th><th>目标程序</th><th>安全防护机制</th><th>攻击手法</th><th>目标函数 &amp; 参数</th><th>分值</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Phase 1</strong></td><td><code>ctarget</code></td><td>无 ASLR，栈可执行</td><td>CI（仅覆盖返回地址）</td><td><code>touch1()</code>（无参）</td><td>10</td></tr>
+            <tr><td><strong>Phase 2</strong></td><td><code>ctarget</code></td><td>无 ASLR，栈可执行</td><td>CI（栈上注入机器码）</td><td><code>touch2(cookie)</code>（<code>%rdi = cookie</code>）</td><td>25</td></tr>
+            <tr><td><strong>Phase 3</strong></td><td><code>ctarget</code></td><td>无 ASLR，栈可执行</td><td>CI（注入代码 + 字符串）</td><td><code>touch3(&amp;cookie_str)</code>（<code>%rdi = 串地址</code>）</td><td>25</td></tr>
+            <tr><td><strong>Phase 4</strong></td><td><code>rtarget</code></td><td><strong>ASLR（栈随机化）+ NX（栈不可执行）</strong></td><td><strong>ROP（Gadget 链）</strong></td><td><code>touch2(cookie)</code>（仅需 2 个 gadget）</td><td>35</td></tr>
+            <tr><td><strong>Phase 5</strong></td><td><code>rtarget</code></td><td><strong>ASLR + NX</strong></td><td><strong>ROP（含 <code>movl</code> / 2B nop）</strong></td><td><code>touch3(&amp;cookie_str)</code>（相对 <code>%rsp</code> 算串地址）</td><td>5</td></tr>
+            <tr><td><strong>Phase 6</strong></td><td><code>starget</code></td><td><strong>ASLR + NX + Canary（金丝雀）</strong></td><td><strong>ROP + 绕过金丝雀</strong></td><td><code>touch3(&amp;cookie_str)</code>（覆盖 <code>len</code> 跳过金丝雀！）</td><td>5</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card" id="stack-defense">
+        <h2><span class="sec-num">2</span>核心原理：栈帧布局、三大防御与 <code>starget</code> 绕过</h2>
+        <h3>2.1 缓冲区溢出与栈帧大小计算（2025 第 24、25 题核心！）</h3>
+        <div class="diagram-box">
+          <svg viewBox="0 0 820 155" width="820" height="155" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+            <text x="410" y="18" text-anchor="middle" font-weight="800" font-size="13" fill="#1b2432">x86-64 栈帧布局（低地址在左，高地址在右；Gets 从左向右溢出！）</text>
+            <rect x="20" y="34" width="120" height="65" rx="8" fill="#f0f4fa" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="80" y="60" text-anchor="middle" font-weight="700" font-size="12" fill="#475569">Gets 返回地址</text>
+            <text x="80" y="80" text-anchor="middle" font-size="11" fill="#64748b">call Gets 压入 8B</text>
+
+            <rect x="148" y="34" width="210" height="65" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="253" y="60" text-anchor="middle" font-weight="800" font-size="13" fill="#b45309">buf[BUFFER_SIZE] (如 0x38 = 56B)</text>
+            <text x="253" y="80" text-anchor="middle" font-size="11" fill="#92400e">sub $0x38, %rsp 分配 · 填 56B 垃圾</text>
+
+            <rect x="366" y="34" width="150" height="65" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+            <text x="441" y="60" text-anchor="middle" font-weight="800" font-size="13" fill="#991b1b">getbuf 原返回地址 (8B)</text>
+            <text x="441" y="80" text-anchor="middle" font-size="11" fill="#991b1b">覆写为 touch1 / 注入码 / gadget</text>
+
+            <rect x="524" y="34" width="276" height="65" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="662" y="60" text-anchor="middle" font-weight="800" font-size="13" fill="#065f46">调用者 test 的栈帧（高地址安全区！）</text>
+            <text x="662" y="80" text-anchor="middle" font-size="11" fill="#065f46">放对齐 ret、touch3 地址、注入码、cookie 串</text>
+
+            <text x="410" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">
+              ① call Gets 执行完后 getbuf 栈帧大小 = 0x38 + 0x08 = 0x40 字节！  ② getbuf 执行 ret 后 %rsp 指向原返回地址 + 8！
+            </text>
+            <text x="410" y="148" text-anchor="middle" font-size="11.5" fill="#dc2626">
+              ③ 为什么 Phase 3 把 cookie 串放高地址而不是 buf 里？因为 touch3 调用 hexmatch/strncmp 会向下压栈，覆盖掉 buf 里的内容！
+            </text>
+          </svg>
+        </div>
+
+        <h3>2.2 三大现代防线 vs 攻击方式（绝不混淆！）</h3>
+        <table>
+          <thead><tr><th>防线</th><th>工作原理</th><th>防住了什么？</th><th>如何绕过？</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ASLR（栈随机化）</strong></td><td>每次运行随机化栈基址</td><td>无法预测注入代码/字符串在栈上的绝对地址</td><td>ROP：代码段地址固定，或利用相对 <code>%rsp</code> 偏移算地址（Phase 5）</td></tr>
+            <tr><td><strong>NX（栈不可执行）</strong></td><td>硬件将栈内存页标为不可执行（No-eXecute）</td><td>即使知道栈地址，跳到栈上执行注入代码会直接 <strong>Segfault</strong></td><td><strong>ROP（面向返回编程）</strong>：不注入代码，只拼装程序代码段中已有的、以 <code>0xc3 (ret)</code> 结尾的指令片段（<strong>Gadget</strong>）</td></tr>
+            <tr><td><strong>Stack Canary（金丝雀）</strong></td><td>函数入口在缓冲区和返回地址之间放随机哨兵值，返回前比对，篡改则调 <code>__stack_chk_fail</code></td><td><strong>防住普通连续溢出覆写返回地址</strong>（包括普通 ROP！）</td><td><code>starget</code> 中 <code>Gets(buf)</code> 溢出修改了<strong>栈上位于 <code>buf</code> 高地址的局部变量 <code>len</code></strong>，随后 <code>memcpy(logMsg + len, buf, sizeof(buf))</code> 直接跳过金丝雀精准覆写返回地址！</td></tr>
+          </tbody>
+        </table>
+
+        <h3>2.3 Phase 2 / 3 / 4 / 5 最易考的 5 个细节</h3>
+        <ul>
+          <li><strong>16 字节栈对齐（<code>movaps</code> 陷阱）</strong>：<code>touch2/touch3</code> 内部调用 <code>validate → gethostbyname → inet_pton</code>，其中 SSE 指令 <code>movaps</code> 要求栈指针 <code>%rsp</code> 必须 <strong>16 字节对齐</strong>，否则崩溃！常见做法是在跳转到 <code>touch3</code> 前多插一个指向单字节 <code>ret (0xc3)</code> 的地址来调整 <code>%rsp</code> 偏移 8 字节（正是 2025 第 25 题里那行 <code>/* Address of a ret in exploit code, used for %rsp alignment */</code>！）。</li>
+          <li><strong><code>hexmatch</code> 比较 9 字节</strong>：<code>strncmp(sval, s, 9) == 0</code>！cookie 字符串是 <strong>8 位小写十六进制 ASCII（不带 <code>0x</code>）+ 1 字节结尾 <code>0x00 ('\0')</code></strong>，共 9 字节！末尾的 <code>00</code> 是 C 字符串结束符，<strong>不是对齐填充，绝对不会被忽略</strong>！</li>
+          <li><strong>禁止字节 <code>0x0a</code></strong>：攻击串中间绝不能出现 <code>0x0a</code>（换行符 <code>\n</code>），否则 <code>Gets()</code> 会提前截断输入！</li>
+          <li><strong>小端序与 <code>movl</code> 零扩展</strong>：x86-64 是小端序（<code>0x401e98</code> 写成 <code>98 1e 40 00 00 00 00 00</code>）；Phase 5 中执行 <code>movl</code> 写 32 位寄存器会<strong>自动将高 32 位清零</strong>！</li>
+          <li><strong>Gadget 边界与编码</strong>：只允许从 <code>start_farm</code> 到 <code>end_farm</code> 找 gadget（Phase 4 在 <code>start_farm..mid_farm</code>）；每个 gadget 必须以 <code>0xc3</code>（<code>ret</code>）结尾；<code>0x90</code> 是 1 字节 <code>nop</code>，<code>andb %al,%al</code> 等是 2 字节功能性 nop；<code>popq %rax..%rdi</code> 编码为 <code>58..5f</code>。</li>
+        </ul>
+      </section>
+
+      <section class="card" id="tools">
+        <h2><span class="sec-num">3</span>AttackLab 工具链与命令行规则</h2>
+        <ul>
+          <li><strong><code>hex2raw</code></strong>：把空格分隔的两位十六进制文本（支持 <code>/* 注释 */</code>，注释符两侧须留空格）实时转换为原始字节流；<strong>修改 <code>hex.txt</code> 后直接重跑即可，无需重新编译 <code>hex2raw</code>！</strong></li>
+          <li><strong>三种喂入方式</strong>：
+            <br>① 管道：<code>cat hex.txt | ./hex2raw | ./ctarget</code>
+            <br>② 重定向：<code>./hex2raw &lt; hex.txt &gt; raw.bin &amp;&amp; ./ctarget &lt; raw.bin</code>（GDB 中用 <code>run &lt; raw.bin</code>，注意是 <code>&lt;</code> 不是 <code>&gt;</code>！）
+            <br>③ 参数：<code>./ctarget -i raw.bin</code>；本地离线测试加 <code>-q</code>（不连 Autolab），正式提交去掉 <code>-q</code>。</li>
+          <li><strong>生成注入代码字节码</strong>：手写 <code>exploit.s</code> → <code>gcc -c exploit.s</code> → <code>objdump -d exploit.o</code> 直接抄机器码！且注入代码中<strong>不要用 <code>jmp/call</code></strong>（相对偏移难算），统一把目标地址放栈上用 <code>ret</code> 跳转！</li>
+          <li><strong>评分与惩罚</strong>：与 BombLab 不同，AttackLab <strong>试错没有扣分惩罚</strong>（即使失败上报也不扣分）。</li>
+        </ul>
+      </section>
+
+      <section class="card" id="real-2025">
+        <h2><span class="sec-num">4</span>2025 年 Lab Test L3 原题精讲（5 题 · 共 10 分）</h2>
+        <div class="quiz-toolbar">
+          <div>完整还原 2025 试卷第 21–25 题（含第 22 题争议辨析、第 24 题栈帧计算、第 25 题字节级地址核算）。</div>
+          <div class="btn-row">
+            <button class="btn" type="button" onclick="toggleAllExplain(true)">展开全部解析</button>
+            <button class="btn" type="button" onclick="toggleAllExplain(false)">收起全部解析</button>
+            <button class="btn primary" type="button" onclick="resetQuiz()">重置全部作答</button>
+          </div>
+        </div>
+        <div id="realQuizContainer"></div>
+      </section>
+
+      <section class="card" id="mock-exam">
+        <h2><span class="sec-num">5</span>AttackLab 高仿真模拟题（8 题 · 共 16 分）</h2>
+        <div id="mockQuizContainer"></div>
+      </section>
+
+      <section class="card" id="cheatsheet">
+        <h2><span class="sec-num">6</span>考前 3 分钟极速记忆卡（L3 AttackLab）</h2>
+        <div class="cheat-grid">
+          <div class="cheat-box">
+            <h4>三程序与防线速记</h4>
+            <ul>
+              <li><code>ctarget</code>（Phase 1-3）：无 ASLR + 栈可执行 → <strong>代码注入（CI）</strong></li>
+              <li><code>rtarget</code>（Phase 4-5）：<strong>ASLR + 栈不可执行（NX）</strong> → <strong>ROP</strong></li>
+              <li><code>starget</code>（Phase 6）：<strong>ASLR + NX + Canary</strong> → 覆写局部变量 <code>len</code> 借 <code>memcpy</code> 跳过金丝雀完成 ROP</li>
+              <li><strong>绝不混淆</strong>：阻止栈上执行注入代码的是 <strong>NX + ASLR</strong>，不是 Canary！</li>
+            </ul>
+          </div>
+          <div class="cheat-box">
+            <h4>高频细节与陷阱速记</h4>
+            <ul>
+              <li>攻击串禁含 <strong><code>0x0a</code></strong>（<code>\n</code> 会截断 <code>Gets</code>）；小端序写地址</li>
+              <li><code>sub $0x38,%rsp</code> + <code>call Gets</code> → 栈帧大小 = <code>0x38 + 8 = 0x40</code></li>
+              <li><code>hexmatch</code> 用 <code>strncmp(sval, s, 9)</code>，末尾 <strong><code>0x00</code> 是字符串结束符不可省</strong></li>
+              <li><code>hex2raw</code> 改输入文本后<strong>不用重编译</strong>；GDB 输入重定向是 <code>run &lt; file</code></li>
+              <li><code>ret</code> 机器码 <code>0xc3</code>；<code>nop</code> 是 <code>0x90</code>；Gadget 限 <code>start_farm..end_farm</code></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const realQuestions = [
+  {
+    "id": "L3R1",
+    "badge": "2025 真题 · 第21题",
+    "badgeClass": "real",
+    "stem": "在 AttackLab 中，hex2raw 工具用于将十六进制字符串转换为字节序列。假设有包含十六进制字符串的文件 hex.txt，下列哪个选项是错误的？",
+    "options": [
+      "可以使用 cat hex.txt | hex2raw > raw.bin 保存到 raw.bin",
+      "可以使用 hex2raw < hex.txt > raw.bin 保存到 raw.bin",
+      "得到 raw.bin 后，可以使用 ./ctarget < raw.bin 传递给 ctarget",
+      "如果修改了 hex.txt 文件的内容，必须重新编译 hex2raw 工具才能正确转换新的内容"
+    ],
+    "answer": 3,
+    "explain": "hex2raw 是运行时从标准输入读取文本的通用工具，修改输入文件 hex.txt 后直接重新运行即可，完全不需要重新编译 hex2raw！"
+  },
+  {
+    "id": "L3R2",
+    "badge": "2025 真题 · 第22题",
+    "badgeClass": "real",
+    "stem": "下列关于 AttackLab 的描述中，哪个选项是正确的？",
+    "options": [
+      "AttackLab 的目标程序（target）往往包含缓冲区溢出漏洞，这个漏洞只存在于 getbuf 函数的栈帧中",
+      "在 AttackLab 中，我们尝试进行了空操作雪橇（nop sled）攻击",
+      "ctarget, starget, rtarget 都没有使用地址空间布局随机化（ASLR）技术，因此可以直接注入可执行的攻击代码",
+      "因为存在金丝雀值保护机制，所以我们不能在栈上直接注入可执行的攻击代码，而必须使用 ROP 技术"
+    ],
+    "answer": 0,
+    "explain": "B 错（未用 nop sled）；C 错（rtarget/starget 启用了 ASLR 和 NX）；D 错（阻止栈上执行注入代码的是 NX 不可执行栈 + ASLR，而非金丝雀，金丝雀会同时拦截普通 ROP）；排除法选 A（将 getbuf_withcanary 归为 getbuf 系列）。",
+    "multiNote": "争议说明：严格来说 starget 的漏洞函数名叫 getbuf_withcanary，但 B/C/D 存在明显硬伤，A 为最合理选项。考场务必牢记：防注入靠 NX+ASLR，防顺序覆盖返回地址靠 Canary！"
+  },
+  {
+    "id": "L3R3",
+    "badge": "2025 真题 · 第23题",
+    "badgeClass": "real",
+    "stem": "假设需要用 gdb 调试名为 ctarget 的目标程序，下列哪个选项是正确的？",
+    "options": [
+      "使用 gdb ctarget 启动后，目标程序自动开始运行",
+      "如果想要以十六进制格式打印寄存器 $rdi 的值，可以使用命令 x/x $rdi",
+      "可以使用命令 break getbuf 或 b getbuf 在 getbuf 函数入口处设置断点",
+      "在 gdb 中，可以使用命令 run > input.txt 将 input.txt 的内容作为输入传递给目标程序"
+    ],
+    "answer": 2,
+    "explain": "A 错（需手动输入 run）；B 错（x/x $rdi 看内存，看寄存器应用 p/x $rdi）；C 正确；D 错（> 是输出重定向，输入应用 run < input.txt）。"
+  },
+  {
+    "id": "L3R4",
+    "badge": "2025 真题 · 第24题",
+    "badgeClass": "real",
+    "stem": "ctarget 的 getbuf 汇编为：sub $0x38,%rsp; mov %rsp,%rdi; call 402019 <Gets>; ... 在 call 指令执行完成后，getbuf 的栈帧大小为：",
+    "code": "401cb6: sub $0x38, %rsp\n401cba: mov %rsp, %rdi\n401cbd: call 402019 <Gets>",
+    "options": [
+      "0x38 字节",
+      "0x3C 字节",
+      "0x40 字节",
+      "0x44 字节"
+    ],
+    "answer": 2,
+    "explain": "sub $0x38, %rsp 分配了 0x38（56）字节缓冲区；随后 call Gets 指令将 8 字节返回地址压栈（归属调用者栈帧末尾），故 call 执行完成后栈帧大小为 0x38 + 0x08 = 0x40 字节。"
+  },
+  {
+    "id": "L3R5",
+    "badge": "2025 真题 · 第25题",
+    "badgeClass": "real",
+    "stem": "在 phase3 的一个题解中：前 56 字节为 00 填充，接着依次写入 0x5566bd98（注入码地址）、0x5566bd9f（对齐 ret 地址）、0x401e98（touch3 地址）、7 字节注入码 movq $0x5566bda0,%rdi、1 字节 c3(ret)、9 字节 cookie 串（末尾 00）。判断下列说法错误的是：",
+    "options": [
+      "缓冲区的大小为 56 字节",
+      "在执行 movq &cookie, %rdi 指令时，寄存器 %rsp 的值是 0x5566bd88",
+      "当执行完 movq &cookie, %rdi 指令后，寄存器 %rdi 的值是 0x5566bda0",
+      "如果 cookie 的字符串表示末尾的 00 字节是为了填充对齐而添加的，hexmatch 函数在比较时会忽略该字节"
+    ],
+    "answer": 3,
+    "explain": "D 错误！末尾 00 字节是 C 字符串的结束符 '\\0' 而非对齐填充，且 hexmatch 中调用 strncmp(sval, s, 9) 明确比对全部 9 字节，绝不会忽略！A/B/C 经字节偏移核算全部正确（buf 起始 0x5566bd48，ret 弹出 0x5566bd80 处返回地址后 %rsp = 0x5566bd88）。"
+  }
+];
+    const mockQuestions = [
+  {
+    "id": "L3M1",
+    "badge": "模拟题 1 · starget 金丝雀绕过",
+    "badgeClass": "hot",
+    "stem": "在 AttackLab Phase 6（starget）的 getbuf_withcanary 中启用了金丝雀保护，我们仍然能够成功发动 ROP 攻击的根本原因是：",
+    "code": "unsigned getbuf_withcanary() {\n  int len; char buf[128]; char logMsg[128];\n  len = 0;\n  Gets(buf);\n  memcpy(logMsg + len, buf, sizeof(buf));\n  return 1;\n}",
+    "options": [
+      "starget 实际上关闭了金丝雀检查",
+      "Gets(buf) 溢出篡改了位于 buf 高地址的局部变量 len，使随后的 memcpy(logMsg + len, ...) 直接跳过金丝雀位置覆盖返回地址",
+      "通过穷举猜出了 64 位随机金丝雀值",
+      "在栈上直接注入机器码改写了 __stack_chk_fail"
+    ],
+    "answer": 1,
+    "explain": "attacklab.pdf §6 精髓：金丝雀位于栈帧顶部保护返回地址，但 buf 溢出先修改了栈上更高地址的局部整数变量 len，再利用 memcpy(logMsg + len, buf, 128) 把 ROP 链精确写入返回地址处，全程不碰金丝雀！"
+  },
+  {
+    "id": "L3M2",
+    "badge": "模拟题 2 · 0x0a 陷阱",
+    "badgeClass": "hot",
+    "stem": "构造 AttackLab 攻击字符串时，为何中间绝对不能出现字节值 0x0a？",
+    "options": [
+      "0x0a 会触发除零异常",
+      "0x0a 是换行符 '\\n' 的 ASCII 码，Gets() 遇到它会提前结束字符串读取",
+      "0x0a 是 ret 指令的编码",
+      "hex2raw 无法解析 0x0a"
+    ],
+    "answer": 1,
+    "explain": "Gets() 读取到 '\\n' (0x0a) 或 EOF 就停止读取并补 '\\0'，导致后续攻击载荷全部丢失。"
+  },
+  {
+    "id": "L3M3",
+    "badge": "模拟题 3 · Phase 3 字符串位置",
+    "badgeClass": "hot",
+    "stem": "在 Phase 3（touch3）中，通常不建议将 cookie 字符串放在 getbuf 的原缓冲区 buf 内部，而建议放在返回地址之后的高地址，原因是：",
+    "options": [
+      "buf 内部地址不可读",
+      "touch3 调用 hexmatch 和 strncmp 时会向低地址压栈，可能覆盖掉原先 buf 所在栈空间的内容",
+      "buf 空间一定装不下 9 字节字符串",
+      "cookie 字符串必须放在代码段"
+    ],
+    "answer": 1,
+    "explain": "attacklab.pdf §4.3 明确提醒：hexmatch 内部定义了 char cbuf[110]，压栈后会直接覆写掉已经释放的 getbuf 栈帧（buf 区域）！"
+  },
+  {
+    "id": "L3M4",
+    "badge": "模拟题 4 · 16 字节对齐",
+    "badgeClass": "hot",
+    "stem": "为什么在 AttackLab 的 Phase 2/3 题解中，有时需要在跳转到 touch2/touch3 之前额外插入一条 ret 指令（消耗 8 字节栈空间）？",
+    "options": [
+      "为了凑够缓冲区长度",
+      "因为 touch2/touch3 内部调用库函数执行 SSE 指令 movaps，要求 %rsp 必须 16 字节对齐",
+      "为了让 %rdi 乘以 2",
+      "因为 ret 指令必须成对出现"
+    ],
+    "answer": 1,
+    "explain": "attacklab.pdf §4.2 明确指出：validate -> gethostbyname -> inet_pton 中的 movaps 指令强制要求 16 字节栈对齐，不对齐会直接 Segfault！"
+  },
+  {
+    "id": "L3M5",
+    "badge": "模拟题 5 · Gadget 挖掘原理",
+    "badgeClass": "",
+    "stem": "rtarget 的函数 setval_210 只有一条指令 movl $0xc78948d4, (%rdi) 紧跟 retq，机器码为 c7 07 d4 48 89 c7 c3。为什么它能被当成 movq %rax, %rdi; ret 的 gadget？",
+    "options": [
+      "因为编译器专门给它写了别名",
+      "因为 x86-64 是变长、按字节寻址的指令集，从偏移 +3 字节处（48 89 c7 c3）开始解码恰好就是 movq %rax, %rdi; ret",
+      "因为 CPU 会自动忽略前 3 个字节",
+      "因为 c7 07 是 nop 指令"
+    ],
+    "answer": 1,
+    "explain": "attacklab.pdf §5 经典示例：x86-64 指令变长且无对齐要求，跳到指令中间的字节（48 89 c7 c3）就会被 CPU 解码为全新的合法指令序列！"
+  },
+  {
+    "id": "L3M6",
+    "badge": "模拟题 6 · movl 零扩展",
+    "badgeClass": "",
+    "stem": "在 Phase 5 构造 ROP 链时，writeup 特别提醒关注 movl 指令对 64 位目标寄存器高 4 字节的影响。执行 movl %eax, %edx 会：",
+    "options": [
+      "保持 %rdx 的高 32 位不变",
+      "将 %rdx 的高 32 位全部清零（零扩展）",
+      "将 %eax 的符号位扩展到 %rdx 高 32 位",
+      "只修改 %dl 一个字节"
+    ],
+    "answer": 1,
+    "explain": "x86-64 重要特性：以 32 位寄存器为目的操作数的指令（如 movl %eax, %edx）会自动将对应 64 位寄存器的高 32 位清零！"
+  },
+  {
+    "id": "L3M7",
+    "badge": "模拟题 7 · 命令行与提交",
+    "badgeClass": "",
+    "stem": "本地离线测试 ctarget（不向 Autolab 服务器发送通知）时，应添加哪个命令行参数？",
+    "options": [
+      "-i",
+      "-q",
+      "-h",
+      "-v"
+    ],
+    "answer": 1,
+    "explain": "-q 表示本地测试不连服务器（attack at a local host）；正式提交时去掉 -q。-i FILE 用于从文件读输入。"
+  },
+  {
+    "id": "L3M8",
+    "badge": "模拟题 8 · 合法目标与农场边界",
+    "badgeClass": "",
+    "stem": "关于 AttackLab 的合法解题规则，下列说法正确的是：",
+    "options": [
+      "rtarget 中可以在任意代码地址（包括 libc）寻找 gadget",
+      "rtarget 和 starget 中只能使用位于 start_farm 和 end_farm 之间的字节构造 gadget",
+      "每次攻击失败都会像 BombLab 一样倒扣 0.5 分",
+      "Phase 2 注入代码中推荐使用 call touch2 而不是 ret"
+    ],
+    "answer": 1,
+    "explain": "attacklab.pdf §2.2 & §3：gadget 必须限制在 start_farm..end_farm 之间；AttackLab 失败不扣分；注入代码推荐用 ret 而非 call/jmp。"
+  }
+];
+
+    const allQuestions = [...realQuestions, ...mockQuestions];
+    const userAnswers = {};
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderQuizList(list, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const letters = ["A", "B", "C", "D"];
+      container.innerHTML = list.map((q, idx) => `
+        <article class="q-card" id="card-${q.id}">
+          <div class="q-meta">
+            <span class="q-tag ${q.badgeClass || ''}">${escapeHtml(q.badge)}</span>
+            <span style="font-size:0.8rem; color:var(--text-muted);" id="status-${q.id}">未作答</span>
+          </div>
+          <div class="q-stem">${idx + 1}. ${escapeHtml(q.stem)}</div>
+          ${q.code ? `<div class="q-code">${escapeHtml(q.code)}</div>` : ""}
+          <div class="options">
+            ${q.options.map((opt, i) => `
+              <button class="opt-btn" type="button" id="opt-${q.id}-${i}" onclick="selectOption('${q.id}', ${i})">
+                <span class="opt-letter">${letters[i]}</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="q-explain" id="exp-${q.id}">
+            <strong>参考答案：${q.alsoCorrect ? q.alsoCorrect.map(x => letters[x]).join(" 或 ") : letters[q.answer]}</strong><br>
+            ${escapeHtml(q.explain)}
+            ${q.multiNote ? `<div style="margin-top:6px; color:var(--amber);">${escapeHtml(q.multiNote)}</div>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function isCorrectAnswer(q, chosen) {
+      if (q.alsoCorrect) return q.alsoCorrect.includes(chosen);
+      return chosen === q.answer;
+    }
+
+    function selectOption(qid, chosenIdx) {
+      const q = allQuestions.find(item => item.id === qid);
+      if (!q) return;
+      userAnswers[qid] = chosenIdx;
+      const card = document.getElementById(`card-${qid}`);
+      const status = document.getElementById(`status-${qid}`);
+      const exp = document.getElementById(`exp-${qid}`);
+      const correct = isCorrectAnswer(q, chosenIdx);
+
+      card.classList.remove("correct", "wrong");
+      card.classList.add(correct ? "correct" : "wrong");
+
+      q.options.forEach((_, i) => {
+        const btn = document.getElementById(`opt-${qid}-${i}`);
+        btn.classList.remove("selected-correct", "selected-wrong", "reveal-correct");
+        if (i === chosenIdx) {
+          btn.classList.add(correct ? "selected-correct" : "selected-wrong");
+        } else if (!correct && isCorrectAnswer(q, i)) {
+          btn.classList.add("reveal-correct");
+        }
+      });
+
+      status.textContent = correct ? "回答正确 (+2分)" : "回答有误 (0分)";
+      status.style.color = correct ? "var(--green)" : "var(--red)";
+      status.style.fontWeight = "700";
+      exp.classList.add("show");
+      updateScore();
+    }
+
+    function updateScore() {
+      const total = allQuestions.length;
+      let answered = 0;
+      let score = 0;
+      allQuestions.forEach(q => {
+        if (userAnswers[q.id] !== undefined) {
+          answered++;
+          if (isCorrectAnswer(q, userAnswers[q.id])) score += 2;
+        }
+      });
+      document.getElementById("answeredCount").textContent = answered;
+      document.getElementById("totalCount").textContent = total;
+      document.getElementById("scoreNum").textContent = score;
+      document.getElementById("maxScoreNum").textContent = total * 2;
+      document.getElementById("progressFill").style.width = total ? `${Math.round((answered / total) * 100)}%` : "0%";
+    }
+
+    function toggleAllExplain(show) {
+      allQuestions.forEach(q => {
+        const exp = document.getElementById(`exp-${q.id}`);
+        if (exp) exp.classList.toggle("show", show);
+      });
+    }
+
+    function resetQuiz() {
+      allQuestions.forEach(q => {
+        delete userAnswers[q.id];
+        const card = document.getElementById(`card-${q.id}`);
+        const status = document.getElementById(`status-${q.id}`);
+        const exp = document.getElementById(`exp-${q.id}`);
+        card.classList.remove("correct", "wrong");
+        status.textContent = "未作答";
+        status.style.color = "var(--text-muted)";
+        status.style.fontWeight = "400";
+        exp.classList.remove("show");
+        q.options.forEach((_, i) => {
+          const btn = document.getElementById(`opt-${q.id}-${i}`);
+          btn.classList.remove("selected-correct", "selected-wrong", "reveal-correct");
+        });
+      });
+      updateScore();
+    }
+
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "浅色模式" : "深色模式";
+    });
+
+    const sections = document.querySelectorAll("section.card");
+    const navLinks = document.querySelectorAll(".toc a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top <= 120) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
+      });
+    }, { passive: true });
+
+    renderQuizList(realQuestions, "realQuizContainer");
+    renderQuizList(mockQuestions, "mockQuizContainer");
+    updateScore();
+
+  </script>
+</body>
+</html>

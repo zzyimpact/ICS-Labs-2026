@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PKU-ICS L6 ShellLab 闭卷复习指南</title>
+  <style>
+
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4fa;
+      --border: #dfe5ef;
+      --text: #1b2432;
+      --text-muted: #5a677d;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-dark: #1d4ed8;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --code-bg: #1e2433;
+      --code-text: #e6edf7;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0f1420;
+      --surface: #171e2e;
+      --surface-alt: #1f293d;
+      --border: #2b3750;
+      --text: #e8eef9;
+      --text-muted: #9aa7bd;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-dark: #93c5fd;
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --code-bg: #0b0f19;
+      --code-text: #e2e8f0;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      max-width: 1320px;
+      margin: 0 auto;
+      gap: 28px;
+      padding: 24px 24px 80px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+    .hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+    }
+    .hub-link:hover { filter: brightness(0.95); }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    .toc-group {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 14px 0 6px;
+    }
+    .toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 2px;
+      transition: all 0.15s;
+    }
+    .toc a:hover, .toc a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .score-widget {
+      margin-top: 16px;
+      padding: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+    .score-widget .score-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .progress-bar {
+      height: 7px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s;
+    }
+
+    .lab-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .lab-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .lab-nav a:hover { color: var(--accent); }
+
+    main { min-width: 0; }
+
+    .hero {
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 32px 34px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.94;
+      font-size: 0.98rem;
+      max-width: 820px;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.38rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--surface-alt);
+    }
+    h2 .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    p { margin: 8px 0 12px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--accent-dark);
+    }
+    body.dark code { color: #93c5fd; }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 15px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      margin: 12px 0 16px;
+    }
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .callout {
+      border-radius: 11px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .callout.tip { border-left-color: var(--green); background: var(--green-soft); }
+    .callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+    .callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+    .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); }
+    .callout-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+    .mini-card .k {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .mini-card .v {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 4px 0;
+    }
+    .mini-card .d { font-size: 0.84rem; color: var(--text-muted); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface-alt); font-weight: 700; }
+
+    .diagram-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 16px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .diagram-box svg { max-width: 100%; height: auto; }
+
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 11px;
+      margin-bottom: 18px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn.primary:hover { filter: brightness(1.06); color: #ffffff; }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      transition: border-color 0.2s;
+    }
+    .q-card.correct { border-color: var(--green); }
+    .q-card.wrong { border-color: var(--red); }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .q-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .q-tag.real { background: var(--purple-soft); color: var(--purple); }
+    .q-tag.hot { background: var(--amber-soft); color: var(--amber); }
+
+    .q-stem { font-weight: 650; margin-bottom: 12px; font-size: 0.97rem; }
+    .q-code {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin: 8px 0 12px;
+      white-space: pre;
+    }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1.5px solid transparent;
+      border-radius: 9px;
+      padding: 10px 13px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.91rem;
+      line-height: 1.5;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .opt-btn.selected-correct { background: var(--green-soft); border-color: var(--green); }
+    .opt-btn.selected-correct .opt-letter { background: var(--green); color: #fff; border-color: var(--green); }
+    .opt-btn.selected-wrong { background: var(--red-soft); border-color: var(--red); }
+    .opt-btn.selected-wrong .opt-letter { background: var(--red); color: #fff; border-color: var(--red); }
+    .opt-btn.reveal-correct { border-color: var(--green); background: var(--green-soft); }
+
+    .q-explain {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border-left: 3.5px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .q-explain.show { display: block; }
+    .q-explain strong { color: var(--accent); }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .cheat-box {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px 16px;
+      background: var(--surface-alt);
+    }
+    .cheat-box h4 { margin: 0 0 8px; font-size: 0.95rem; color: var(--accent); }
+    .cheat-box ul { margin: 0; padding-left: 18px; font-size: 0.87rem; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 14px; }
+      .sidebar { position: static; max-height: none; }
+      .grid-2, .grid-3, .grid-4, .cheat-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="hub-link" href="index.html">← 返回 ICS Lab 复习总目录</a>
+      <div class="brand">
+        <span class="brand-title">L6 ShellLab 复习</span>
+        <button class="theme-btn" id="themeToggle" type="button">深色模式</button>
+      </div>
+
+      <nav class="toc">
+        <div class="toc-group">核心知识模块</div>
+        <a href="#overview">1. 一图看懂：ShellLab 做什么？</a>
+        <a href="#tsh-vs-real">2. tsh vs 真实 Shell 与 6 个内建命令</a>
+        <a href="#signals-races">3. 信号防竞态、waitpid 与 sigsuspend</a>
+        <div class="toc-group">刷题与冲刺</div>
+        <a href="#real-2025">4. 2025 Lab Test L6 真题（5题）</a>
+        <a href="#mock-exam">5. ShellLab 高仿真模拟题（8题）</a>
+        <a href="#cheatsheet">6. 考前 3 分钟极速记忆卡</a>
+      </nav>
+
+      <div class="score-widget">
+        <div>刷题进度：<strong id="answeredCount">0</strong> / <strong id="totalCount">13</strong></div>
+        <div style="margin-top:4px;">当前得分：<span class="score-num" id="scoreNum">0</span> / <span id="maxScoreNum">26</span> 分</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="lab-nav">
+        <a href="lab5-cachelab.html">← L5 CacheLab</a>
+        <a href="lab7-malloclab.html">L7 MallocLab →</a>
+      </div>
+    </aside>
+
+    <main>
+      <header class="hero" style="background: linear-gradient(135deg, #14532d 0%, #15803d 55%, #22c55e 100%);">
+        <div class="hero-badges">
+          <span class="badge">PKU-ICS L6（10分）</span>
+          <span class="badge">满分 100/100</span>
+          <span class="badge">进程组与信号竞态</span>
+          <span class="badge">waitpid · sigsuspend</span>
+        </div>
+        <h1>L6 ShellLab 闭卷全攻略：进程组、信号防竞态与内建命令</h1>
+        <p>ShellLab 闭卷几乎 100% 考原理而非代码细节！彻底搞懂 <strong><code>tsh</code> vs 真实 Shell</strong>、<strong><code>setpgid(0,0)</code> 与 <code>kill(-pid)</code></strong>、<strong>读写 <code>job_list</code> 必屏蔽信号</strong>、<strong><code>waitpid</code> 四大宏</strong>与 <strong><code>sigsuspend</code> 原子等待</strong>！</p>
+      </header>
+
+      
+      <section class="card" id="overview">
+        <h2><span class="sec-num">1</span>一图看懂：ShellLab (tshlab) 到底做了什么？</h2>
+        <p>
+          <strong>一句话总结</strong>：让你在 <code>tsh.c</code> 里写一个自己的迷你 Linux Shell（<code>tsh</code>），重点补全 4 个核心函数：<code>eval</code>（解析并执行命令）、<code>sigchld_handler</code>（回收子进程并维护任务表）、<code>sigint_handler</code>（转发 Ctrl-C）、<code>sigtstp_handler</code>（转发 Ctrl-Z）。它核心训练的是 <strong>Linux 进程控制（fork/execve/waitpid/setpgid）、信号机制与竞态条件防护、I/O 重定向</strong>。
+        </p>
+        <div class="grid-4">
+          <div class="mini-card"><div class="k">唯一提交文件</div><div class="v">tsh.c</div><div class="d">31 个 trace 文件（<code>trace00~30</code>），<code>sdriver</code> 每条跑 4 遍抓竞态</div></div>
+          <div class="mini-card"><div class="k">支持功能</div><div class="v">作业控制 + &lt; &gt;</div><div class="d">前后台 <code>&amp;</code>、6 个内建命令、同时输入输出重定向 <code>&lt;</code> 与 <code>&gt;</code></div></div>
+          <div class="mini-card"><div class="k">不支持功能</div><div class="v">无管道 | 无 PATH</div><div class="d">不支持变量、管道、<code>PATH</code> 搜索（必须输全路径 <code>/bin/cat</code>）</div></div>
+          <div class="mini-card"><div class="k">核心数据结构</div><div class="v">job_list[]</div><div class="d">全局共享作业表（状态 <code>FG / BG / ST</code>），访问前必屏蔽信号！</div></div>
+        </div>
+      </section>
+
+      <section class="card" id="tsh-vs-real">
+        <h2><span class="sec-num">2</span><code>tsh</code> 与真实 Linux Shell 的核心区别 + 6 大内建命令</h2>
+        <div class="callout danger">
+          <div class="callout-title">🔥 2025 第 36 题必考区别：Ctrl-C / Ctrl-Z 是谁发给前台进程组的？</div>
+          <ul>
+            <li><strong>在真实 Linux Shell 中</strong>：Shell 用 <code>tcsetpgrp</code> 把终端前台进程组交给子作业；当你按 Ctrl-C/Ctrl-Z 时，是<strong>操作系统内核直接把 <code>SIGINT / SIGTSTP</code> 发给终端前台进程组</strong>，Shell 自己并不拦截转发！</li>
+            <li><strong>在 <code>tsh</code> 实验中（教学简化版）</strong>：严禁调用 <code>tcsetpgrp</code>（会弄坏评测器）；子进程 <code>fork</code> 后立刻调用 <code>setpgid(0, 0)</code> 脱离 <code>tsh</code> 进程组，让终端前台进程组里<strong>只有 <code>tsh</code> 自己</strong>；按 Ctrl-C/Z 时内核把信号发给 <code>tsh</code>，再由 <code>tsh</code> 的 <code>sigint_handler / sigtstp_handler</code> 捕获并用 <strong><code>kill(-pid, sig)</code></strong>（注意负号！）转发给前台作业的整个进程组！</li>
+          </ul>
+        </div>
+
+        <h3>2.1 必须掌握的 6 个内建命令（2025 第 38 题！）</h3>
+        <table>
+          <thead><tr><th>内建命令</th><th>规范行为（直接对应 <code>tshlab.pdf</code> §5）</th><th>常见闭卷考坑</th></tr></thead>
+          <tbody>
+            <tr><td><code>quit</code></td><td>立即终止 shell 自身</td><td>内建命令在 shell 当前进程直接执行，不 fork（<code>nohup</code> 例外）</td></tr>
+            <tr><td><code>jobs</code></td><td>列出所有后台任务（Running / Stopped），支持输出重定向 <code>jobs &gt; foo</code></td><td><strong>读取全局 <code>job_list</code> 前必须屏蔽相关信号</strong>避免与 <code>SIGCHLD</code> 竞争！</td></tr>
+            <tr><td><code>bg job</code></td><td>向指定的<strong>已停止（Stopped）后台任务</strong>发 <code>SIGCONT</code>，使其在后台恢复运行</td><td><strong>坑</strong>：绝不是把“当前前台任务”转后台！前台运行时你根本输不了 <code>bg</code></td></tr>
+            <tr><td><code>fg job</code></td><td>向已停止或后台运行的任务发 <code>SIGCONT</code>，并改为前台运行 + <code>waitfg</code> 等待</td><td>参数支持 <code>PID</code>（如 <code>5</code>）或 <code>%JID</code>（如 <code>%5</code>）</td></tr>
+            <tr><td><code>kill job</code></td><td>向作业或进程组发送 <strong><code>SIGTERM</code></strong>（⚠️ 不是 <code>SIGKILL</code>！）终止它</td><td>正参数（<code>%1</code> 或 <code>15213</code>）杀对应作业；<strong>负参数（<code>%-1</code> 或 <code>-15213</code>）杀整个进程组</strong>！</td></tr>
+            <tr><td><code>nohup cmd</code></td><td>使后面的外部命令<strong>阻塞或忽略 <code>SIGHUP</code> 信号</strong>（<code>execve</code> 会保留阻塞掩码与 <code>SIG_IGN</code>）</td><td>只需支持外部可执行程序，无需支持内建命令</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card" id="signals-races">
+        <h2><span class="sec-num">3</span>信号竞态防护、<code>waitpid</code> 回收与 <code>sigsuspend</code> 等待（2025 第 37、39、40 题！）</h2>
+        <div class="diagram-box">
+          <svg viewBox="0 0 840 160" width="840" height="160" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+            <text x="420" y="18" text-anchor="middle" font-weight="800" font-size="13" fill="#1b2432">eval() 创建外部作业的标准无竞争时序（必考！）</text>
+            <rect x="10" y="34" width="160" height="58" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+            <text x="90" y="58" text-anchor="middle" font-weight="800" font-size="12" fill="#991b1b">1. fork 前屏蔽信号</text>
+            <text x="90" y="76" text-anchor="middle" font-size="11" fill="#1b2432">阻塞 CHLD/INT/TSTP</text>
+            <text x="184" y="68" text-anchor="middle" font-size="18" fill="#64748b">→</text>
+
+            <rect x="198" y="34" width="100" height="58" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="248" y="58" text-anchor="middle" font-weight="800" font-size="12" fill="#1d4ed8">2. fork()</text>
+            <text x="248" y="76" text-anchor="middle" font-size="11" fill="#1b2432">分裂父子进程</text>
+
+            <!-- Child branch -->
+            <text x="315" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">子进程 →</text>
+            <rect x="348" y="28" width="480" height="40" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="588" y="53" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">setpgid(0, 0) → 解除继承的信号屏蔽 + 恢复默认处理 → dup2 重定向 → execve()</text>
+
+            <!-- Parent branch -->
+            <text x="315" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706">父进程 →</text>
+            <rect x="348" y="82" width="480" height="40" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="588" y="107" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">addjob() 加入 job_list → 前台则循环 sigsuspend(&amp;prev) → 最后解除屏蔽！</text>
+
+            <text x="420" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">
+              为什么 fork 前必须先屏蔽 SIGCHLD？防止子进程光速结束触发 sigchld_handler，在父进程还没 addjob() 时就先 deletejob()！
+            </text>
+          </svg>
+        </div>
+
+        <h3>3.1 必须刻在 DNA 里的 5 条信号铁律</h3>
+        <ol>
+          <li><strong>任何访问 <code>job_list</code> 的地方都要屏蔽信号（读写都要！）</strong>：不仅是 <code>eval</code> 和 <code>sigchld_handler</code>，连“只读”<code>job_list</code> 的 <code>jobs</code> 命令和 <code>sigint_handler / sigtstp_handler</code> 也必须阻塞信号，否则读一半会被 <code>sigchld_handler</code> 打断篡改！</li>
+          <li><strong>所有子进程回收必须集中在一处——<code>sigchld_handler</code> 的 <code>while</code> 循环中</strong>：
+            <pre><code>while ((pid = waitpid(-1, &amp;status, WNOHANG | WUNTRACED | WCONTINUED)) &gt; 0) {
+    if (WIFEXITED(status))    { /* 正常退出 -> deletejob */ }
+    if (WIFSIGNALED(status))  { /* 被未捕获信号杀死 -> 打印消息 + deletejob */ }
+    if (WIFSTOPPED(status))   { /* 被信号暂停(如 Ctrl-Z) -> j->state = ST */ }
+    if (WIFCONTINUED(status)) { /* 收到 SIGCONT 恢复 -> 若非 FG 则 j->state = BG */ }
+}</code></pre>
+            <ul>
+              <li>为什么用 <code>while</code> 而不是 <code>if</code>？因为 Linux <strong>信号不排队</strong>，多个子进程同时结束可能只合并递达一个 <code>SIGCHLD</code>，必须循环收割干所有僵死/状态变化的子进程！</li>
+              <li>为什么绝对不能在 <code>waitfg</code> 里再调 <code>waitpid</code>？两处抢着 <code>waitpid</code> 会引发严重竞态！</li>
+            </ul>
+          </li>
+          <li><strong>等待前台作业 <code>waitfg</code> 只能用 <code>sigsuspend</code></strong>：严禁忙等空转 <code>while(fg) {}</code>（烧 CPU），严禁 <code>while(fg) sleep(1);</code>（慢且违禁），严禁拆开写 <code>unblock; pause();</code>（存在检查条件后、休眠前信号先到的经典死锁竞态！）。唯有 <strong><code>sigsuspend(&amp;prev)</code></strong> 原子地临时解屏蔽并休眠！</li>
+          <li><strong>发信号给整个进程组必须用负号 <code>kill(-pid, sig)</code></strong>：只发给 <code>pid</code> 会漏掉子进程派生出的孙子进程！</li>
+          <li><strong>信号处理函数内只能调用异步信号安全函数 + 保存恢复 <code>errno</code></strong>：绝不在 handler 里调 <code>printf / malloc / exit</code>，要用 <code>write</code> 或 handout 提供的安全输出函数 <strong><code>sio_put</code></strong>，且入口存 <code>int olderrno = errno;</code> 出口恢复！</li>
+        </ol>
+      </section>
+
+      <section class="card" id="real-2025">
+        <h2><span class="sec-num">4</span>2025 年 Lab Test L6 原题精讲（5 题 · 共 10 分）</h2>
+        <div class="quiz-toolbar">
+          <div>完整还原 2025 试卷第 36–40 题（含第 37/38 题的细节辨析）。</div>
+          <div class="btn-row">
+            <button class="btn" type="button" onclick="toggleAllExplain(true)">展开全部解析</button>
+            <button class="btn" type="button" onclick="toggleAllExplain(false)">收起全部解析</button>
+            <button class="btn primary" type="button" onclick="resetQuiz()">重置全部作答</button>
+          </div>
+        </div>
+        <div id="realQuizContainer"></div>
+      </section>
+
+      <section class="card" id="mock-exam">
+        <h2><span class="sec-num">5</span>ShellLab 高仿真模拟题（8 题 · 共 16 分）</h2>
+        <div id="mockQuizContainer"></div>
+      </section>
+
+      <section class="card" id="cheatsheet">
+        <h2><span class="sec-num">6</span>考前 3 分钟极速记忆卡（L6 ShellLab）</h2>
+        <div class="cheat-grid">
+          <div class="cheat-box">
+            <h4>功能规范与内建命令必背</h4>
+            <ul>
+              <li><code>tsh</code> 无变量、无 PATH、无管道 <code>|</code>；支持同时 <code>&lt;</code> 与 <code>&gt;</code>、支持 <code>jobs &gt; foo</code></li>
+              <li><strong>真实 shell</strong> 由内核直发 SIGINT/SIGTSTP 给前台进程组（<code>tcsetpgrp</code>）；<strong><code>tsh</code></strong> 自己捕获再 <code>kill(-pid, sig)</code></li>
+              <li><code>bg</code> 唤醒<strong>已停止</strong>后台任务；<code>kill</code> 发 <strong><code>SIGTERM</code></strong>（非 SIGKILL），负号杀进程组</li>
+              <li><code>nohup</code> 让子进程忽略或阻塞 <code>SIGHUP</code>（均跨 <code>execve</code> 保留）</li>
+            </ul>
+          </div>
+          <div class="cheat-box">
+            <h4>信号与并发安全必背</h4>
+            <ul>
+              <li>访问 <code>job_list</code> <strong>无论读写都必须屏蔽信号</strong>（含 <code>sigint_handler</code>、<code>jobs</code>）</li>
+              <li><code>fork</code> 前阻塞信号 → 子进程 <code>setpgid(0,0)</code> 并解屏蔽 → 父进程 <code>addjob</code> 后解屏蔽</li>
+              <li><code>waitpid(-1, &amp;s, WNOHANG|WUNTRACED|WCONTINUED)</code> 用 <strong><code>while</code></strong> 循环只在 <code>sigchld_handler</code> 调一次</li>
+              <li>四宏：<code>WIFEXITED</code> 正常退、<code>WIFSIGNALED</code> 信号杀、<code>WIFSTOPPED</code> 暂停、<code>WIFCONTINUED</code> 恢复</li>
+              <li><code>waitfg</code> 必用 <strong><code>sigsuspend</code></strong>（禁忙等、禁 <code>sleep</code>、禁 <code>waitpid</code>）；handler 内用 <code>sio_put</code> 并护 <code>errno</code></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const realQuestions = [
+  {
+    "id": "L6R1",
+    "badge": "2025 真题 · 第36题",
+    "badgeClass": "real",
+    "stem": "在 ShellLab 中，我们实现了一个简单的 shell 程序 tsh。和真实的 Linux shell 相比，下列哪一项说法是错误的？",
+    "options": [
+      "tsh 中不支持变量，也不支持搜索路径，无法直接运行 cat，需要输入完整路径 /bin/cat",
+      "tsh 中不支持管道（|），但支持 I/O 重定向（<, >），且可以在一条命令里同时进行输入、输出重定向",
+      "tsh 和真实的 shell 一样，需要捕获 SIGINT 和 SIGTSTP 信号，然后再将这些信号发送给前台进程组",
+      "tsh 和真实的 shell 一样，支持通过 & 设置程序在后台执行，也支持通过 fg 命令将后台任务转移到前台"
+    ],
+    "answer": 2,
+    "explain": "C 错误！tshlab.pdf 第 10 页脚注 1 明确指出：真实 Linux shell 用 tcsetpgrp 管理终端前台进程组，由内核直接向终端前台进程组发送 SIGINT/SIGTSTP，并不需要 shell 捕获再转发；捕获并转发只是 tsh 的简化实现！"
+  },
+  {
+    "id": "L6R2",
+    "badge": "2025 真题 · 第37题",
+    "badgeClass": "real",
+    "stem": "在 ShellLab 中为了避免出现竞争（race），需要在特定操作前屏蔽一些信号。下列关于屏蔽信号与解除屏蔽的时机，说法错误的一项是？",
+    "options": [
+      "sigint_handler 中不需要屏蔽信号，因为只需要读取全局数据结构 job_list，而无需对其进行修改",
+      "sigchld_handler 中需要屏蔽信号，因为需要修改全局数据结构 job_list，更新 job 的状态等相关信息",
+      "eval 中需要屏蔽信号，因为需要修改全局数据结构 job_list，在创建新任务时添加新创建的 job 信息",
+      "fork 之后需要解除屏蔽信号，解除的时机可以在执行 setpgid 之前，也可以在执行 setpgid 之后"
+    ],
+    "answer": 0,
+    "explain": "A 错误！CS:APP 信号安全规则 G3 要求：对共享全局数据结构 job_list 的任何访问（即使只是读取！）都必须先屏蔽相关信号，否则在 sigint_handler 读取 job_list 时可能被 sigchld_handler 打断修改，引发竞态！",
+    "multiNote": "细节提示：工程实践中子进程通常先 setpgid(0,0) 再解除屏蔽更安全，但 A 违反了教材“只读全局数据仍需屏蔽信号”的经典考点，且与第 38 题 A 项直接呼应。"
+  },
+  {
+    "id": "L6R3",
+    "badge": "2025 真题 · 第38题",
+    "badgeClass": "real",
+    "stem": "在 ShellLab 中，我们需要实现一系列内建命令。下列关于内建命令的说法正确的是？",
+    "options": [
+      "jobs 命令中我们需要列出所有任务，且需要先屏蔽所有相关信号，避免竞争",
+      "bg 命令中我们需要将当前运行在前台的任务变为后台运行，且不使任务停止",
+      "kill 命令中我们需要向指定的进程或进程组发送 SIGKILL 信号以将其终止",
+      "nohup 命令中我们需要在创建子进程后阻塞 SIGHUP 信号或设置忽略该信号"
+    ],
+    "answer": 0,
+    "explain": "B 必错（bg 是唤醒已停止的后台任务）；C 必错（kill 发送的是 SIGTERM 而非 SIGKILL！）；A 正确（jobs 遍历 job_list 前必须屏蔽信号防止与 SIGCHLD 竞争）。",
+    "multiNote": "置信度提示：本题 A、D 存在轻微歧义——tshlab.pdf 对 nohup 在第 3 页写 block SIGHUP、第 5 页写 ignore SIGHUP（均跨 execve 有效），D 仅未写明“在子进程中”；综合第 37 题考点首选 A，同时牢记 nohup 在子进程中阻塞/忽略 SIGHUP。"
+  },
+  {
+    "id": "L6R4",
+    "badge": "2025 真题 · 第39题",
+    "badgeClass": "real",
+    "stem": "在 sigchld_handler 的 waitpid(-1, &status, WNOHANG | WUNTRACED | WCONTINUED) 循环中，分支 (1) 将 j->state 设为 ST，分支 (2) 在非 FG 时将 j->state 设为 BG。则 (1) 和 (2) 分别为：",
+    "options": [
+      "(1) WIFSTOPPED  (2) WIFCONTINUED",
+      "(1) WIFSTOPPED  (2) WIFSIGNALED",
+      "(1) WIFEXITED   (2) WIFCONTINUED",
+      "(1) WIFEXITED   (2) WIFSIGNALED"
+    ],
+    "answer": 0,
+    "explain": "设置状态为 ST（Stopped）对应 WIFSTOPPED(status)；收到 SIGCONT 恢复运行设回 BG 对应 WIFCONTINUED(status)。"
+  },
+  {
+    "id": "L6R5",
+    "badge": "2025 真题 · 第40题",
+    "badgeClass": "real",
+    "stem": "在 sigchld_handler 中已使用 waitpid 回收子进程，下列 waitfg(pid_t pid) 等待前台任务结束的实现中，正确的一项是？",
+    "options": [
+      "while (j->pid == pid && j->state == FG) { if (++timeout > MAX_TIME) break; }",
+      "while (j->pid == pid && j->state == FG) { sleep(1); }",
+      "while (j->pid == pid && j->state == FG) { sigsuspend(&oldmask); }",
+      "while (j->pid == pid && j->state == FG) { waitpid(pid, &status, 0); }"
+    ],
+    "answer": 2,
+    "explain": "tshlab.pdf §7 严禁忙等空转（A）、严禁循环 sleep（B）、严禁在多处调用 waitpid（D）；唯一正确且无竞争、不烧 CPU 的方式是在屏蔽 SIGCHLD 时循环调用 sigsuspend(&oldmask)（C）！"
+  }
+];
+    const mockQuestions = [
+  {
+    "id": "L6M1",
+    "badge": "模拟题 1 · setpgid(0, 0) 的作用",
+    "badgeClass": "hot",
+    "stem": "在 ShellLab 中，子进程在 fork 之后、execve 之前必须调用 setpgid(0, 0)，其核心目的是：",
+    "options": [
+      "提升子进程的 CPU 调度优先级",
+      "将子进程放入以自己 PID 为组 ID 的新进程组，使终端前台进程组中只有 tsh 自己，避免 Ctrl-C 直接杀死后台子进程",
+      "允许子进程调用 tcsetpgrp 接管终端",
+      "清除子进程继承的打开文件描述符"
+    ],
+    "answer": 1,
+    "explain": "如果不调用 setpgid(0,0)，所有子进程（包括后台任务）都会留在 tsh 的前台进程组里，按一下 Ctrl-C 会把所有后台作业连同前台作业全炸死！"
+  },
+  {
+    "id": "L6M2",
+    "badge": "模拟题 2 · 为什么用 while waitpid",
+    "badgeClass": "hot",
+    "stem": "在 sigchld_handler 中，为什么必须用 while ((pid = waitpid(-1, &status, WNOHANG|...)) > 0) 循环，而不能只用一次 if？",
+    "options": [
+      "因为 waitpid 一次最多只能返回一个字节的状态",
+      "因为 Linux 标准信号不排队，多个子进程几乎同时终止时可能合并为一次 SIGCHLD，用 if 会遗留僵死进程（Zombie）",
+      "因为 WNOHANG 选项在 if 里会报错",
+      "因为要等待所有后台进程全部结束才能返回"
+    ],
+    "answer": 1,
+    "explain": "经典考点：未决信号位向量每位只有 1 bit，同类型信号不排队；一次 SIGCHLD 可能对应多个已终止子进程，必须用 while 循环配合 WNOHANG 全部收割干净！"
+  },
+  {
+    "id": "L6M3",
+    "badge": "模拟题 3 · 为什么不拆写 unblock + pause",
+    "badgeClass": "hot",
+    "stem": "在 waitfg 中，为什么不能把 sigsuspend(&prev) 拆成 sigprocmask(SIG_SETMASK, &prev, NULL); pause(); 两行代码？",
+    "options": [
+      "因为 pause() 不会响应 SIGCHLD",
+      "如果在解除屏蔽之后、调用 pause() 之前恰好收到了 SIGCHLD 并回收了前台任务，随后的 pause() 可能永久挂起（死锁）",
+      "因为 pause() 不是系统调用",
+      "因为 sigprocmask 不能解除 SIGCHLD"
+    ],
+    "answer": 1,
+    "explain": "sigsuspend 的精髓在于“恢复掩码并挂起等待”是一个不可分割的原子操作，彻底消除了 unblock 和 pause 之间的信号丢失窗口！"
+  },
+  {
+    "id": "L6M4",
+    "badge": "模拟题 4 · 异步信号安全与 sio_put",
+    "badgeClass": "hot",
+    "stem": "在 sigchld_handler 中打印“Job [1] (1234) terminated by signal 2”时，为什么 writeup 推荐使用 sio_put 而不是标准库的 printf？",
+    "options": [
+      "printf 不能打印整数",
+      "printf 内部使用全局缓冲区和锁，不是异步信号安全的（async-signal-safe），在信号处理函数中调用可能导致死锁或数据损坏",
+      "printf 在子进程中不可用",
+      "sio_put 会自动屏蔽 SIGINT"
+    ],
+    "answer": 1,
+    "explain": "CS:APP §8.5.5 核心概念：如果主程序正在 printf（拿着 stdout 锁）时被信号打断，handler 里再调 printf 就会直接死锁！必须用基于 write 的异步信号安全函数 sio_put。"
+  },
+  {
+    "id": "L6M5",
+    "badge": "模拟题 5 · 负号 PID 与 kill 内建命令",
+    "badgeClass": "hot",
+    "stem": "在 tsh 中执行内建命令 kill %-2 时，按照 tshlab.pdf 规范，shell 应当如何处理？",
+    "options": [
+      "报错，因为 JID 不能为负数",
+      "向 JID 为 2 的作业所在的整个进程组发送 SIGTERM 信号",
+      "向 PID 为 2 的单个进程发送 SIGKILL 信号",
+      "将 JID 为 2 的作业切到后台运行"
+    ],
+    "answer": 1,
+    "explain": "tshlab.pdf §5 明确规定：kill 发送 SIGTERM；负参数（如 %-2 或 -15213）表示向该作业的整个进程组发送 SIGTERM，找不到则打印 \"%JID: No such process group\"！"
+  },
+  {
+    "id": "L6M6",
+    "badge": "模拟题 6 · 子进程继承与 execve",
+    "badgeClass": "hot",
+    "stem": "父进程在 fork 前阻塞了 SIGCHLD/SIGINT/SIGTSTP，随后 fork 出子进程。下列关于子进程信号状态的说法正确的是：",
+    "options": [
+      "fork 会自动清空子进程的信号阻塞掩码，子进程无需解除屏蔽",
+      "子进程会继承父进程的信号阻塞掩码，且该掩码在 execve 后依然保持，因此子进程必须在 execve 前手动解除屏蔽",
+      "execve 会把所有 SIG_IGN 的信号重置为默认动作 SIG_DFL",
+      "子进程调用 execve 后依然保留 tsh 自定义的 sigint_handler 函数"
+    ],
+    "answer": 1,
+    "explain": "POSIX/CS:APP 关键规律：① fork 继承阻塞掩码；② execve 保留阻塞掩码和 SIG_IGN（这就是 nohup 的原理！），但会把用户自定义 handler 重置为 SIG_DFL（因为原代码段已替换）！"
+  },
+  {
+    "id": "L6M7",
+    "badge": "模拟题 7 · I/O 重定向实现",
+    "badgeClass": "",
+    "stem": "在 tsh 中执行 /bin/cat < in.txt > out.txt 时，子进程打开文件后使用哪个系统调用将文件描述符重定向到标准输入（0）和标准输出（1）？",
+    "options": [
+      "lseek",
+      "dup2",
+      "mmap",
+      "pipe"
+    ],
+    "answer": 1,
+    "explain": "用 open 打开 in.txt/out.txt 后，调用 dup2(infd, STDIN_FILENO) 和 dup2(outfd, STDOUT_FILENO) 将 fd 0/1 指向对应打开文件表项，再关闭多余的 infd/outfd。"
+  },
+  {
+    "id": "L6M8",
+    "badge": "模拟题 8 · 禁止使用的系统调用",
+    "badgeClass": "",
+    "stem": "tshlab.pdf 第 7 节特别警告，实现 tsh 时绝对禁止调用以下哪类系统调用，否则会破坏自动评测器？",
+    "options": [
+      "setpgid",
+      "sigprocmask",
+      "tcsetpgrp 等操纵终端进程组的系统调用",
+      "open 和 close"
+    ],
+    "answer": 2,
+    "explain": "tshlab.pdf §7 原话：Don't use any system calls (e.g., tcsetpgrp) that manipulate terminal groups, which will break the autograder."
+  }
+];
+
+    const allQuestions = [...realQuestions, ...mockQuestions];
+    const userAnswers = {};
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderQuizList(list, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const letters = ["A", "B", "C", "D"];
+      container.innerHTML = list.map((q, idx) => `
+        <article class="q-card" id="card-${q.id}">
+          <div class="q-meta">
+            <span class="q-tag ${q.badgeClass || ''}">${escapeHtml(q.badge)}</span>
+            <span style="font-size:0.8rem; color:var(--text-muted);" id="status-${q.id}">未作答</span>
+          </div>
+          <div class="q-stem">${idx + 1}. ${escapeHtml(q.stem)}</div>
+          ${q.code ? `<div class="q-code">${escapeHtml(q.code)}</div>` : ""}
+          <div class="options">
+            ${q.options.map((opt, i) => `
+              <button class="opt-btn" type="button" id="opt-${q.id}-${i}" onclick="selectOption('${q.id}', ${i})">
+                <span class="opt-letter">${letters[i]}</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="q-explain" id="exp-${q.id}">
+            <strong>参考答案：${q.alsoCorrect ? q.alsoCorrect.map(x => letters[x]).join(" 或 ") : letters[q.answer]}</strong><br>
+            ${escapeHtml(q.explain)}
+            ${q.multiNote ? `<div style="margin-top:6px; color:var(--amber);">${escapeHtml(q.multiNote)}</div>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function isCorrectAnswer(q, chosen) {
+      if (q.alsoCorrect) return q.alsoCorrect.includes(chosen);
+      return chosen === q.answer;
+    }
+
+    function selectOption(qid, chosenIdx) {
+      const q = allQuestions.find(item => item.id === qid);
+      if (!q) return;
+      userAnswers[qid] = chosenIdx;
+      const card = document.getElementById(`card-${qid}`);
+      const status = document.getElementById(`status-${qid}`);
+      const exp = document.getElementById(`exp-${qid}`);
+      const correct = isCorrectAnswer(q, chosenIdx);
+
+      card.classList.remove("correct", "wrong");
+      card.classList.add(correct ? "correct" : "wrong");
+
+      q.options.forEach((_, i) => {
+        const btn = document.getElementById(`opt-${qid}-${i}`);
+        btn.classList.remove("selected-correct", "selected-wrong", "reveal-correct");
+        if (i === chosenIdx) {
+          btn.classList.add(correct ? "selected-correct" : "selected-wrong");
+        } else if (!correct && isCorrectAnswer(q, i)) {
+          btn.classList.add("reveal-correct");
+        }
+      });
+
+      status.textContent = correct ? "回答正确 (+2分)" : "回答有误 (0分)";
+      status.style.color = correct ? "var(--green)" : "var(--red)";
+      status.style.fontWeight = "700";
+      exp.classList.add("show");
+      updateScore();
+    }
+
+    function updateScore() {
+      const total = allQuestions.length;
+      let answered = 0;
+      let score = 0;
+      allQuestions.forEach(q => {
+        if (userAnswers[q.id] !== undefined) {
+          answered++;
+          if (isCorrectAnswer(q, userAnswers[q.id])) score += 2;
+        }
+      });
+      document.getElementById("answeredCount").textContent = answered;
+      document.getElementById("totalCount").textContent = total;
+      document.getElementById("scoreNum").textContent = score;
+      document.getElementById("maxScoreNum").textContent = total * 2;
+      document.getElementById("progressFill").style.width = total ? `${Math.round((answered / total) * 100)}%` : "0%";
+    }
+
+    function toggleAllExplain(show) {
+      allQuestions.forEach(q => {
+        const exp = document.getElementById(`exp-${q.id}`);
+        if (exp) exp.classList.toggle("show", show);
+      });
+    }
+
+    function resetQuiz() {
+      allQuestions.forEach(q => {
+        delete userAnswers[q.id];
+        const card = document.getElementById(`card-${q.id}`);
+        const status = document.getElementById(`status-${q.id}`);
+        const exp = document.getElementById(`exp-${q.id}`);
+        card.classList.remove("correct", "wrong");
+        status.textContent = "未作答";
+        status.style.color = "var(--text-muted)";
+        status.style.fontWeight = "400";
+        exp.classList.remove("show");
+        q.options.forEach((_, i) => {
+          const btn = document.getElementById(`opt-${q.id}-${i}`);
+          btn.classList.remove("selected-correct", "selected-wrong", "reveal-correct");
+        });
+      });
+      updateScore();
+    }
+
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "浅色模式" : "深色模式";
+    });
+
+    const sections = document.querySelectorAll("section.card");
+    const navLinks = document.querySelectorAll(".toc a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top <= 120) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
+      });
+    }, { passive: true });
+
+    renderQuizList(realQuestions, "realQuizContainer");
+    renderQuizList(mockQuestions, "mockQuizContainer");
+    updateScore();
+
+  </script>
+</body>
+</html>

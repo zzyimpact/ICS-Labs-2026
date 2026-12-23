@@ -1,0 +1,53 @@
+###############################################################################
+# Name: <REDACTED>    ID: <REDACTED>
+#
+# sum.ys - iteratively sum the elements of a linked list.
+#
+# Implements  long sum_list(list_ptr ls)  from examples.c:
+#     long val = 0;
+#     while (ls) { val += ls->val; ls = ls->next; }
+#     return val;
+#
+# Calling convention: the list head is passed in %rdi, the sum is returned in
+# %rax.  Only caller-save registers (%rax, %rcx, %rdi) are touched, so no
+# callee-save register has to be spilled and the stack stays balanced.
+###############################################################################
+
+	.pos 0
+	irmovq stack, %rsp		# Set up the stack pointer
+	irmovq ele1, %rdi		# Argument: head of the sample list
+	call sum_list			# sum_list(ele1) -> %rax
+	halt				# %rax should be 0xfed
+
+# Sample three-element linked list
+	.align 8
+ele1:
+	.quad 0x00d
+	.quad ele2
+ele2:
+	.quad 0x0e0
+	.quad ele3
+ele3:
+	.quad 0xf00
+	.quad 0
+
+###############################################################################
+# long sum_list(list_ptr ls)
+#   ls in %rdi, result in %rax
+###############################################################################
+sum_list:
+	xorq %rax, %rax			# val = 0
+	andq %rdi, %rdi			# ls == NULL ?
+	je sum_done			# empty list -> return 0
+sum_loop:
+	mrmovq (%rdi), %rcx		# ls->val
+	addq %rcx, %rax			# val += ls->val
+	mrmovq 8(%rdi), %rdi		# ls = ls->next
+	andq %rdi, %rdi			# ls == NULL ?
+	jne sum_loop			# no -> keep iterating
+sum_done:
+	ret
+
+# The stack starts here and grows towards lower addresses
+	.pos 0x200
+stack:

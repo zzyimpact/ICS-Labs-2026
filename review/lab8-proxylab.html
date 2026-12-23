@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PKU-ICS ProxyLab 闭卷 Lab Test 复习指南与模拟题库</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4fa;
+      --border: #dfe5ef;
+      --text: #1b2432;
+      --text-muted: #5a677d;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-dark: #1d4ed8;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --code-bg: #1e2433;
+      --code-text: #e6edf7;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0f1420;
+      --surface: #171e2e;
+      --surface-alt: #1f293d;
+      --border: #2b3750;
+      --text: #e8eef9;
+      --text-muted: #9aa7bd;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-dark: #93c5fd;
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --code-bg: #0b0f19;
+      --code-text: #e2e8f0;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      max-width: 1320px;
+      margin: 0 auto;
+      gap: 28px;
+      padding: 24px 24px 80px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+    .hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+    }
+    .hub-link:hover { filter: brightness(0.95); }
+    .lab-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .lab-nav a { text-decoration: none; color: var(--text-muted); font-weight: 600; }
+    .lab-nav a:hover { color: var(--accent); }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    .toc-group {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 14px 0 6px;
+    }
+    .toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 2px;
+      transition: all 0.15s;
+    }
+    .toc a:hover, .toc a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .score-widget {
+      margin-top: 16px;
+      padding: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+    .score-widget .score-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .progress-bar {
+      height: 7px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s;
+    }
+
+    /* Main content */
+    main { min-width: 0; }
+
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0ea5e9 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 32px 34px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.94;
+      font-size: 0.98rem;
+      max-width: 780px;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.38rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--surface-alt);
+    }
+    h2 .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    p { margin: 8px 0 12px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--accent-dark);
+    }
+    body.dark code { color: #93c5fd; }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 15px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      margin: 12px 0 16px;
+    }
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 11px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .callout.tip { border-left-color: var(--green); background: var(--green-soft); }
+    .callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+    .callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+    .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); }
+    .callout-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Grids & Tables */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+    .mini-card .k {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .mini-card .v {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 4px 0;
+    }
+    .mini-card .d {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+
+    /* Diagrams */
+    .diagram-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 16px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Quiz styles */
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 11px;
+      margin-bottom: 18px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .btn.primary:hover { filter: brightness(1.06); color: #ffffff; }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      transition: border-color 0.2s;
+    }
+    .q-card.correct { border-color: var(--green); }
+    .q-card.wrong { border-color: var(--red); }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .q-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .q-tag.real { background: var(--purple-soft); color: var(--purple); }
+    .q-tag.hot { background: var(--amber-soft); color: var(--amber); }
+
+    .q-stem {
+      font-weight: 650;
+      margin-bottom: 12px;
+      font-size: 0.97rem;
+    }
+    .q-code {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin: 8px 0 12px;
+      white-space: pre;
+    }
+    .options {
+      display: grid;
+      gap: 8px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1.5px solid transparent;
+      border-radius: 9px;
+      padding: 10px 13px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.91rem;
+      line-height: 1.5;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .opt-btn.selected-correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+    }
+    .opt-btn.selected-correct .opt-letter {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+    .opt-btn.selected-wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+    }
+    .opt-btn.selected-wrong .opt-letter {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+    .opt-btn.reveal-correct {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .q-explain {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border-left: 3.5px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .q-explain.show { display: block; }
+    .q-explain strong { color: var(--accent); }
+
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .cheat-box {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px 16px;
+      background: var(--surface-alt);
+    }
+    .cheat-box h4 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+    .cheat-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.87rem;
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 14px; }
+      .sidebar { position: static; max-height: none; }
+      .grid-2, .grid-3, .grid-4, .cheat-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <a class="hub-link" href="index.html">← 返回 ICS Lab 复习总目录</a>
+      <div class="brand">
+        <span class="brand-title">ProxyLab 复习宝典</span>
+        <button class="theme-btn" id="themeToggle" type="button">深色模式</button>
+      </div>
+
+      <nav class="toc">
+        <div class="toc-group">实验核心回顾</div>
+        <a href="#overview">1. 一图看懂：做了什么？</a>
+        <a href="#part1">2. Part I：顺序代理与 HTTP/1.0</a>
+        <a href="#part2">3. Part II：并发模型与线程安全</a>
+        <a href="#part3">4. Part III：内存缓存与读写锁</a>
+        <a href="#robustness">5. 健壮性、工具链与防坑指南</a>
+        <a href="#network">6. 网络编程基础（对标 2025 真题）</a>
+
+        <div class="toc-group">刷题与冲刺</div>
+        <a href="#real-2025">7. 2025 Lab Test L8 真题精讲（5题）</a>
+        <a href="#mock-exam">8. ProxyLab 高仿真模拟题（15题）</a>
+        <a href="#cheatsheet">9. 考前 5 分钟极速记忆卡</a>
+      </nav>
+
+      <div class="score-widget">
+        <div>刷题进度：<strong id="answeredCount">0</strong> / <strong id="totalCount">20</strong></div>
+        <div style="margin-top:4px;">当前得分：<span class="score-num" id="scoreNum">0</span> / <span id="maxScoreNum">40</span> 分</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="lab-nav">
+        <a href="lab7-malloclab.html">← L7 MallocLab</a>
+        <a href="index.html">总目录 ↗</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Hero -->
+      <header class="hero">
+        <div class="hero-badges">
+          <span class="badge">PKU-ICS L8 ProxyLab</span>
+          <span class="badge">Autolab 实测 100/100</span>
+          <span class="badge">闭卷 Lab Test 专用</span>
+          <span class="badge">零代码阅读门槛</span>
+        </div>
+        <h1>ProxyLab 闭卷考试全攻略：核心方法论 + 2025 真题 + 模拟题库</h1>
+        <p>
+          完全面向<strong>没读过一行实现代码、闭卷考试</strong>的复习场景：用最直观的架构图与“为什么这样做”的方法论，把 ProxyLab 的三大模块（HTTP 转发、并发、缓存）、关键数字/规则、健壮性陷阱、测试工具链与 CS:APP 网络基础一次讲透，并配有 <strong>5 道 2025 真题 + 15 道高仿真模拟题</strong> 交互刷题。
+        </p>
+      </header>
+
+      <!-- Section 1: Overview -->
+      <section class="card" id="overview">
+        <h2><span class="sec-num">1</span>一图看懂：ProxyLab 到底做了什么？</h2>
+        <p>
+          <strong>Web Proxy（Web 代理服务器）</strong>是一个夹在<strong>客户端（浏览器 / curl）</strong>与<strong>源服务器（Origin Server，本实验是 Tiny Web Server）</strong>之间的中间人程序。
+          它的核心身份非常特殊：<strong>对客户端而言它是服务器（accept 接收请求），对源服务器而言它是客户端（connect 发起请求）</strong>。
+        </p>
+
+        <div class="callout purple">
+          <div class="callout-title">教材与 Writeup 中的代理四大用途（概念题常考）</div>
+          <ul>
+            <li><strong>防火墙穿透</strong>：内网浏览器无法直连外网，只能通过代理转发访问外部服务器。</li>
+            <li><strong>内容转换（Translation）</strong>：代理可将页面转换格式（例如压缩或适配移动设备）。</li>
+            <li><strong>匿名化（Anonymizer）</strong>：剥离客户端请求中的身份标识信息（例如统一替换 <code>User-Agent</code>），隐藏真实浏览器特征。</li>
+            <li><strong>Web 缓存（Caching）</strong>：在内存中保存近期访问过的网页对象，下次再请求同一资源时直接由代理返回，无需再次连接源站。</li>
+          </ul>
+        </div>
+
+        <div class="grid-4">
+          <div class="mini-card">
+            <div class="k">Part I · 基础转发</div>
+            <div class="v">40 分</div>
+            <div class="d">HTTP/1.0 GET 解析、改写请求头、支持文本与二进制文件</div>
+          </div>
+          <div class="mini-card">
+            <div class="k">Part II · 并发处理</div>
+            <div class="v">15 分</div>
+            <div class="d">多线程并发处理，不被阻塞源站 <code>nop-server.py</code> 卡死</div>
+          </div>
+          <div class="mini-card">
+            <div class="k">Part III · 内存缓存</div>
+            <div class="v">15 分</div>
+            <div class="d">1 MiB 总容量、100 KiB 单对象上限、近似 LRU、多读者并发</div>
+          </div>
+          <div class="mini-card">
+            <div class="k">RealPages · 浏览器</div>
+            <div class="v">30 分</div>
+            <div class="d">无头 Chrome 跑 10 项真实网页测试（每项 3 分），综合考察健壮性</div>
+          </div>
+        </div>
+
+        <h3>完整工作流程一览图（我们是怎么做的）</h3>
+        <div class="diagram-box">
+          <svg viewBox="0 0 920 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ProxyLab 架构流程图">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+              </marker>
+              <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+              </marker>
+            </defs>
+
+            <!-- Client -->
+            <rect x="14" y="92" width="135" height="96" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="81" y="122" text-anchor="middle" font-weight="700" font-size="14" fill="#1e3a8a">客户端 Client</text>
+            <text x="81" y="144" text-anchor="middle" font-size="12" fill="#334155">浏览器 / curl</text>
+            <text x="81" y="164" text-anchor="middle" font-size="11" fill="#475569">发 HTTP/1.1 完整 URI</text>
+
+            <!-- Proxy Outer Box -->
+            <rect x="195" y="16" width="520" height="266" rx="16" fill="#ffffff" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6 4"/>
+            <text x="455" y="40" text-anchor="middle" font-weight="800" font-size="14" fill="#1d4ed8">我们的 Proxy（单进程 + 有界分离多线程，上限 32）</text>
+
+            <!-- Main thread accept -->
+            <rect x="215" y="64" width="142" height="72" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+            <text x="286" y="88" text-anchor="middle" font-weight="700" font-size="12.5" fill="#0f172a">1. 主线程 accept()</text>
+            <text x="286" y="106" text-anchor="middle" font-size="11" fill="#475569">信号量控并发数</text>
+            <text x="286" y="122" text-anchor="middle" font-size="11" fill="#475569">创建 detached 线程</text>
+
+            <!-- Parse & Rewrite -->
+            <rect x="384" y="64" width="148" height="72" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+            <text x="458" y="88" text-anchor="middle" font-weight="700" font-size="12.5" fill="#0f172a">2. 解析与降级改写</text>
+            <text x="458" y="106" text-anchor="middle" font-size="11" fill="#475569">提取 host / port / path</text>
+            <text x="458" y="122" text-anchor="middle" font-size="11" fill="#475569">改写为 HTTP/1.0 + 4头</text>
+
+            <!-- Forward & Stream -->
+            <rect x="556" y="64" width="140" height="72" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+            <text x="626" y="88" text-anchor="middle" font-weight="700" font-size="12.5" fill="#0f172a">4. 未命中: 连源站</text>
+            <text x="626" y="106" text-anchor="middle" font-size="11" fill="#475569">边 read 边转发客户端</text>
+            <text x="626" y="122" text-anchor="middle" font-size="11" fill="#475569">≤100KiB 且完整则入缓存</text>
+
+            <!-- Cache Box -->
+            <rect x="260" y="180" width="390" height="82" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="455" y="204" text-anchor="middle" font-weight="800" font-size="13" fill="#065f46">3. 内存 LRU 缓存（≤ 1 MiB，Hash表 + 双向链表）</text>
+            <text x="455" y="225" text-anchor="middle" font-size="11.5" fill="#047857">读命中：pthread_rwlock_rdlock（允许多个线程同时读）+ 原子更新时间戳</text>
+            <text x="455" y="245" text-anchor="middle" font-size="11.5" fill="#047857">写更新：pthread_rwlock_wrlock（独占写锁）+ LRU 淘汰旧对象</text>
+
+            <!-- Origin Server -->
+            <rect x="762" y="92" width="142" height="96" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="833" y="122" text-anchor="middle" font-weight="700" font-size="14" fill="#92400e">源服务器 Origin</text>
+            <text x="833" y="144" text-anchor="middle" font-size="12" fill="#78350f">Tiny Web Server</text>
+            <text x="833" y="164" text-anchor="middle" font-size="11" fill="#78350f">静态文件 / CGI 动态响应</text>
+
+            <!-- Arrows -->
+            <line x1="149" y1="120" x2="212" y2="100" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="357" y1="100" x2="381" y2="100" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="458" y1="136" x2="458" y2="177" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+            <text x="466" y="162" font-size="11" font-weight="700" fill="#059669">先查缓存</text>
+            <line x1="532" y1="100" x2="553" y2="100" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="696" y1="108" x2="759" y2="122" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="759" y1="150" x2="696" y2="126" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+            <line x1="626" y1="136" x2="590" y2="177" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+            <text x="618" y="162" font-size="11" font-weight="700" fill="#059669">写缓存</text>
+            <path d="M 260 220 Q 175 220 149 162" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+            <text x="160" y="218" font-size="11" font-weight="700" fill="#059669">命中直接回传</text>
+          </svg>
+        </div>
+
+        <p>
+          <strong>代码模块化结构</strong>（写给没看代码的你）：整个项目只需要修改/新增 4 个文件——<code>proxy.c</code>（网络接入、HTTP 解析改写、多线程调度）、<code>cache.h</code> &amp; <code>cache.c</code>（完全解耦的线程安全 LRU 缓存模块）、<code>Makefile</code>（加入 <code>cache.o</code> 并开启 <code>-Wall -Wextra -Werror</code>，保持 <code>handin</code> 规则不变）。官方提供的 <code>csapp.c/h</code>、<code>driver.sh</code>、<code>tiny/</code> 等一律不改。
+        </p>
+      </section>
+
+      <!-- Section 2: Part I -->
+      <section class="card" id="part1">
+        <h2><span class="sec-num">2</span>Part I：顺序代理与 HTTP/1.0 协议核心</h2>
+
+        <h3>2.1 请求行改写（HTTP/1.1 → HTTP/1.0 降级）</h3>
+        <p>现代浏览器发给代理的请求行使用<strong>完整绝对 URL</strong> 和 <code>HTTP/1.1</code>，但代理必须解析出主机名、端口与路径，并统一以 <code>HTTP/1.0</code> 和<strong>相对路径</strong>转发给源服务器：</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <div class="k">浏览器发给代理（输入）</div>
+            <pre style="margin:8px 0 0;"><code>GET http://www.cmu.edu:8080/hub/index.html HTTP/1.1\r\n
+Host: www.cmu.edu:8080\r\n
+User-Agent: Chrome/159.0 ...\r\n
+Connection: keep-alive\r\n
+Proxy-Connection: keep-alive\r\n
+Accept: text/html\r\n
+\r\n</code></pre>
+          </div>
+          <div class="mini-card">
+            <div class="k">代理发给源服务器（输出）</div>
+            <pre style="margin:8px 0 0;"><code>GET /hub/index.html HTTP/1.0\r\n
+Host: www.cmu.edu:8080\r\n
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:10.0.3) Gecko/20120305 Firefox/10.0.3\r\n
+Connection: close\r\n
+Proxy-Connection: close\r\n
+Accept: text/html\r\n
+\r\n</code></pre>
+          </div>
+        </div>
+
+        <h3>2.2 请求头处理的“四改一保留”黄金法则（高频考点！）</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%;">请求头字段</th>
+              <th style="width:24%;">遇到浏览器自带值时</th>
+              <th>代理必须怎么做 &amp; 原因</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Host</code></td>
+              <td><strong>优先保留浏览器原值</strong></td>
+              <td>虽然 HTTP/1.0 规范不强制，但很多使用<strong>虚拟主机（Virtual Hosting）</strong>的服务器依赖 <code>Host</code> 区分网站。若浏览器没发，代理再按 URL 自动生成。</td>
+            </tr>
+            <tr>
+              <td><code>User-Agent</code></td>
+              <td><strong>忽略并覆盖</strong></td>
+              <td>始终强制发送 <code>proxy.c</code> 中给定的单行 Firefox <code>User-Agent</code>（注意是一整行，不能折成两行）。</td>
+            </tr>
+            <tr>
+              <td><code>Connection</code></td>
+              <td><strong>忽略并覆盖</strong></td>
+              <td>始终发送 <code>Connection: close\r\n</code>，告知源站本次请求响应完即关闭 TCP 连接（短连接，简化状态管理）。</td>
+            </tr>
+            <tr>
+              <td><code>Proxy-Connection</code></td>
+              <td><strong>忽略并覆盖</strong></td>
+              <td>始终发送 <code>Proxy-Connection: close\r\n</code>，含义同上。</td>
+            </tr>
+            <tr>
+              <td>其他任意请求头<br>（如 <code>Accept</code>, <code>X-Louder</code>）</td>
+              <td><strong>原样转发</strong></td>
+              <td>不得删除或篡改浏览器附带的其他请求头（RealPages 中的 <code>cgi-bin/pingpong</code> 会专门回显检查自定义头！）。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>2.3 端口、行结束符与二进制安全</h3>
+        <ul>
+          <li><strong>两类端口要分清</strong>：
+            <ol>
+              <li><strong>代理监听端口</strong>：命令行传入 <code>./proxy &lt;port&gt;</code>，须为未被占用的非特权端口（<code>1024 &lt; port &lt; 65536</code>）。</li>
+              <li><strong>HTTP 请求目标端口</strong>：URL 中可省略，省略时默认连 <strong>80 端口</strong>（例如 <code>http://www.cmu.edu/index.html</code> → 80；<code>http://www.cmu.edu:8080/index.html</code> → 8080）。</li>
+            </ol>
+          </li>
+          <li><strong>HTTP 报文格式</strong>：每一行以 <code>\r\n</code>（CRLF）结束；请求头整体以一个空行 <code>\r\n</code> 结束。</li>
+          <li><strong>只强制支持 GET</strong>：遇到 <code>POST</code>、<code>HEAD</code>、<code>CONNECT</code>（浏览器访问 HTTPS 时发给代理的方法）等非 GET 方法，返回 <code>501 Not Implemented</code>；畸形请求返回 <code>400 Bad Request</code>；源站连接失败返回 <code>502 Bad Gateway</code>，绝不崩溃。</li>
+          <li><strong>二进制数据安全（必考点！）</strong>：图片（<code>godzilla.jpg</code>、<code>cornell-box.png</code>）、音频（<code>.mp3</code>）、可执行文件（<code>tiny</code>）中可能包含 <code>0x00</code>（即 C 字符串结束符 <code>'\0'</code>）。因此读写响应与缓存拷贝必须用 <strong><code>memcpy</code> + 明确字节数</strong>，严禁使用 <code>strcpy</code> / <code>strcat</code> / <code>strlen</code> 处理响应体！</li>
+          <li><strong>为什么转发响应时用循环 <code>read()</code> 而不是一次 <code>rio_readnb(..., 8192)</code>？</strong> <code>rio_readnb</code> 会一直阻塞直到凑满 8192 字节或到达 EOF，若源站是慢速流式输出（如 <code>cgi-bin/repeater</code> 每隔几百毫秒发一小段），<code>rio_readnb</code> 会造成严重延迟；直接用处理了 <code>EINTR</code> 的 <code>read()</code> 读到多少字节就立刻 <code>rio_writen()</code> 给客户端，能实现毫秒级实时流式转发。</li>
+        </ul>
+      </section>
+
+      <!-- Section 3: Part II -->
+      <section class="card" id="part2">
+        <h2><span class="sec-num">3</span>Part II：并发处理（Concurrency）与线程安全</h2>
+
+        <h3>3.1 为什么一定要并发？—— 队头阻塞（Head-of-Line Blocking）</h3>
+        <p>
+          如果代理是单线程顺序处理的，一旦某个客户端请求了一个极慢或永远不回复的源站（官方评测中的 <code>nop-server.py</code> 就是在 <code>accept()</code> 后进入死循环永不发数据），整个代理就会死等在该连接上，导致其他所有访问正常服务器的客户端全部超时失败。
+        </p>
+
+        <h3>3.2 三种常见并发模型对比与我们的设计</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>并发模型</th>
+              <th>核心思路</th>
+              <th>优点</th>
+              <th>缺点 / 注意点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>每连接一线程（Thread-per-connection）</strong></td>
+              <td>主线程 <code>accept</code> 后 <code>pthread_create</code> 开新线程，子线程首行 <code>pthread_detach(pthread_self())</code></td>
+              <td>最直观、天然无队头阻塞，空闲时仅 1 线程</td>
+              <td>若不限制并发数，突发大量连接可能触及 Autolab <strong>100 进程/线程上限</strong></td>
+            </tr>
+            <tr>
+              <td><strong>预创建线程池（Thread Pool）</strong></td>
+              <td>启动时创建固定 $N$ 个工作线程，通过生产者-消费者有界缓冲区（<code>sbuf</code>）领任务</td>
+              <td>免去频繁创建/销毁线程开销，线程数有固定上限</td>
+              <td>若并发阻塞连接数超过 $N$，新请求仍会排队等待；空闲时也占 $N$ 个线程配额</td>
+            </tr>
+            <tr>
+              <td><strong>I/O 多路复用（select / epoll）</strong></td>
+              <td>单线程事件循环管理所有 socket 状态机</td>
+              <td>零线程开销，无锁同步</td>
+              <td>状态机复杂，HTTP 解析与转发需手写非阻塞状态管理</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout tip">
+          <div class="callout-title">我们的高分架构：分离线程 + 信号量限流（Bounded Thread-per-connection）</div>
+          主线程 <code>accept()</code> 前先 <code>sem_wait()</code> 获取并发配额（上限设为 32），再创建 <code>detached</code> 工作线程；线程结束关闭连接后 <code>sem_post()</code> 归还配额。这样<strong>空闲时只占 1 个线程</strong>，并发时无队头阻塞，且即使遭遇并发洪峰也绝不会突破 Autolab 的 100 进程限制！
+        </div>
+
+        <h3>3.3 并发编程三大高频考题陷阱</h3>
+        <div class="callout danger">
+          <div class="callout-title">陷阱 1：忘记 <code>pthread_detach(pthread_self())</code> → 线程资源泄漏！</div>
+          POSIX 线程默认是 <strong>joinable（可结合的）</strong>，就像退出后未被 <code>waitpid</code> 回收的僵尸进程一样，如果既不 <code>pthread_join</code> 又不 <code>pthread_detach</code>，线程退出后其栈和内核描述符不会自动释放，长时间运行会耗尽内存/进程槽位。Writeup 明确建议工作线程第一行就调用 <code>pthread_detach(pthread_self())</code>。
+        </div>
+        <div class="callout danger">
+          <div class="callout-title">陷阱 2：向子线程直接传递 <code>&amp;connfd</code> → 经典数据竞争（Data Race）！</div>
+          如果主线程写 <code>connfd = accept(...); pthread_create(&amp;tid, NULL, worker, &amp;connfd);</code>，在新线程还没来得及解引用 <code>*arg</code> 之前，主线程可能已经进入下一轮循环并把局部变量 <code>connfd</code> 覆盖为新连接的 fd！结果两个线程同时处理新连接，旧连接永久泄漏。<br>
+          <strong>正确做法</strong>：每次 <code>accept</code> 后单独 <code>int *connfdp = malloc(sizeof(int)); *connfdp = connfd;</code>，并在子线程取出后立即 <code>free(connfdp)</code>。
+        </div>
+        <div class="callout warn">
+          <div class="callout-title">陷阱 3：线程安全函数 —— <code>getaddrinfo</code> vs <code>gethostbyname</code></div>
+          <code>csapp.c</code> 中的 <code>open_clientfd</code> 和 <code>open_listenfd</code> 底层调用现代、协议无关（同时支持 IPv4/IPv6）的 <code>getaddrinfo()</code>，因此是<strong>线程安全（thread-safe）</strong>的；而过时的 <code>gethostbyname()</code> 会返回指向静态全局缓冲区的指针，多线程并发调用会发生覆盖竞争，<strong>不是线程安全的</strong>。
+        </div>
+      </section>
+
+      <!-- Section 4: Part III -->
+      <section class="card" id="part3">
+        <h2><span class="sec-num">4</span>Part III：内存缓存（Caching）与读者-写者同步</h2>
+
+        <h3>4.1 闭卷必背的缓存硬指标</h3>
+        <div class="grid-3">
+          <div class="mini-card">
+            <div class="k">最大缓存总容量</div>
+            <div class="v">1 MiB</div>
+            <div class="d"><code>MAX_CACHE_SIZE = 1049000</code><br><strong>仅计算实际 Web 对象字节数，忽略一切元数据！</strong></div>
+          </div>
+          <div class="mini-card">
+            <div class="k">最大单对象大小</div>
+            <div class="v">100 KiB</div>
+            <div class="d"><code>MAX_OBJECT_SIZE = 102400</code><br>超过则不缓存（丢弃临时缓冲），但仍须正常转发给客户端</div>
+          </div>
+          <div class="mini-card">
+            <div class="k">最坏对象内存上界</div>
+            <div class="v">1MiB + T×100KiB</div>
+            <div class="d">每个活跃连接分配 100 KiB 暂存区，最多 $T$ 个并发连接（Writeup Section 6.2 原公式）</div>
+          </div>
+        </div>
+
+        <h3>4.2 缓存策略核心要点</h3>
+        <ul>
+          <li><strong>缓存什么？怎么攒？</strong> 代理在从源站读取响应并转发给客户端的同时，同步往一个 <code>MAX_OBJECT_SIZE</code> 大小的堆缓冲区里拷贝数据；一旦累计字节数超过 100 KiB 就放弃缓存（继续流式转发）；只有<strong>完整读到源站 EOF、无网络错误且 <code>0 &lt; size &lt;= MAX_OBJECT_SIZE</code></strong> 时，才写入缓存。</li>
+          <li><strong>缓存键（Cache Key）设计</strong>：不能只用路径！必须用规范化的 <code>&lt;小写host&gt;:&lt;port&gt;&lt;path+query&gt;</code>（省略端口统一归一化为 <code>80</code>，且必须包含 <code>?</code> 后的 query string，因为像 <code>cgi-bin/forwarder?-1,file1</code> 和 <code>cgi-bin/forwarder?-1,file2</code> 路径相同但查询参数不同）。</li>
+          <li><strong>淘汰策略：近似 LRU（Least Recently Used）</strong>：
+            <ul>
+              <li>当新对象写入导致 <code>total_size + new_size &gt; MAX_CACHE_SIZE</code> 时，循环淘汰最久未使用的对象，直到腾出足够空间。</li>
+              <li><strong>特别注意</strong>：<strong>读命中（Read）和写入（Write）都算作“使用（Use）”</strong>，都会刷新该对象的最近使用时间！</li>
+              <li>Writeup 明确允许<strong>近似 LRU</strong>（不要求严格精确），这是为了方便在支持“多读者并发”时不必每次读都去争抢全局链表写锁。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3>4.3 最核心并发考点：多读者并发同步（严禁全局互斥锁！）</h3>
+        <div class="callout danger">
+          <div class="callout-title">Writeup Section 6.4 明确禁令</div>
+          <strong>“Multiple threads must be able to simultaneously read from the cache. Protecting accesses to the cache with one large exclusive lock is not an acceptable solution.”</strong><br>
+          绝对不能用一把全局 <code>pthread_mutex_t</code> 把缓存的读和写全部串行锁死！读与读之间必须可以并行，仅写操作需要独占。
+        </div>
+
+        <p><strong>三种合规的并发同步方案</strong>（Writeup 推荐）：</p>
+        <ol>
+          <li><strong>POSIX 读写锁（<code>pthread_rwlock_t</code>）</strong>（我们的实现）：读缓存时调用 <code>pthread_rwlock_rdlock</code>（允许任意多读线程同时进入）；写/淘汰缓存时调用 <code>pthread_rwlock_wrlock</code>（写者独占，互斥所有读者和其他写者）。</li>
+          <li><strong>信号量手写读者-写者锁</strong>（CS:APP 12.5.4）：维护 <code>readcnt</code>、保护 <code>readcnt</code> 的互斥信号量 <code>mutex</code>，以及保护写权限的信号量 <code>w</code>；第一个读者 <code>P(w)</code>，最后一个读者 <code>V(w)</code>（注意第一类读者优先可能导致写者饥饿）。</li>
+          <li><strong>缓存分区/分桶（Partitioning）</strong>：把缓存分成若干独立分区，每个分区有各自的锁（读不同分区可完全并发）。</li>
+        </ol>
+
+        <div class="callout tip">
+          <div class="callout-title">思考题：读缓存时既要“只拿读锁”，又要“更新 LRU 时间戳”，不会有数据竞争吗？</div>
+          这就是我们的巧妙之处：
+          <ol>
+            <li>用<strong>原子操作</strong>（<code>__atomic_add_fetch(&amp;clock, 1)</code> + <code>__atomic_store_n(&amp;entry-&gt;last_used, ts)</code>）更新时间戳——无需写锁，且经 ThreadSanitizer 验证<strong>零数据竞争</strong>！</li>
+            <li>在读锁内把 ≤100 KiB 的缓存数据 <code>memcpy</code> 到当前线程的私有缓冲区后<strong>立刻解锁</strong>，再去向慢速客户端 socket 发送数据——避免慢客户端长时间占着读锁饿死写者，也杜绝了释放锁后条目被淘汰导致的悬空指针（Use-After-Free）！</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Section 5: Robustness & Tooling -->
+      <section class="card" id="robustness">
+        <h2><span class="sec-num">5</span>健壮性（Robustness）、实验工具链与防坑指南</h2>
+
+        <h3>5.1 为什么代理绝不能轻易 <code>exit()</code>？—— 三大网络异常</h3>
+        <p>代理是长期运行的服务进程，单个客户端刷新页面、断网或发送恶意报文，绝不能把整个代理进程打挂！Writeup Section 11 专门列出了 3 个必考异常：</p>
+        <table>
+          <thead>
+            <tr>
+              <th>异常 / 信号</th>
+              <th>触发场景</th>
+              <th>默认后果（如果不处理）</th>
+              <th>正确处理方式</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>SIGPIPE</code> 信号</td>
+              <td>向对端已关闭的 TCP socket 执行 <code>write</code>（例如浏览器快速连按两次 F5 刷新）</td>
+              <td><strong>进程直接被内核杀死终止！</strong></td>
+              <td>启动时调用 <code>signal(SIGPIPE, SIG_IGN)</code> 忽略该信号</td>
+            </tr>
+            <tr>
+              <td><code>EPIPE</code> 错误</td>
+              <td>忽略 <code>SIGPIPE</code> 后，继续向已关闭的 socket <code>write</code></td>
+              <td><code>write</code> 返回 <code>-1</code> 且 <code>errno = EPIPE</code>；若用了 <code>Rio_writen</code> 包装函数会调用 <code>exit()</code>！</td>
+              <td>使用小写 <code>rio_writen</code>，检测到返回 <code>&lt; 0</code> 时仅关闭本次连接并退出当前线程</td>
+            </tr>
+            <tr>
+              <td><code>ECONNRESET</code> 错误</td>
+              <td>从被对端提前强行重置（RST）的 socket <code>read</code></td>
+              <td><code>read</code> 返回 <code>-1</code> 且 <code>errno = ECONNRESET</code>；大写包装函数会导致退出</td>
+              <td>捕获错误，放弃缓存该残缺响应，清理资源并保持代理主循环继续运行</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout warn">
+          <div class="callout-title">CS:APP 包装函数的大坑（Writeup Section 3.2 重点提示！）</div>
+          <code>csapp.c</code> 中<strong>首字母大写</strong>的包装函数（如 <code>Rio_writen</code>、<code>Rio_readlineb</code>、<code>Open_clientfd</code>、<code>Accept</code>）一旦遇到错误就会调用 <code>unix_error()</code> / <code>gai_error()</code> 直接 <code>exit(0)</code>！在代理请求处理流程中，<strong>必须使用小写原生函数</strong>（<code>rio_writen</code>、<code>rio_readlineb</code>、<code>accept</code> 等）并自行检查返回值，避免一错全崩。
+        </div>
+
+        <h3>5.2 实验自带工具链与隐藏考点（类比 CacheLab 考 valgrind、MallocLab 考 mem_sbrk）</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:24%;">工具 / 文件</th>
+              <th>用途与闭卷常考细节</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>tiny/tiny</code></td>
+              <td>CS:APP 简易迭代式 HTTP/1.0 服务器，作为评测时的源站。<strong>启动前必须先 <code>cd tiny</code></strong>，因为它默认从当前工作目录提供文件与 <code>cgi-bin</code>。</td>
+            </tr>
+            <tr>
+              <td><code>nop-server.py</code></td>
+              <td>并发评测专用的“黑洞服务器”：<code>accept()</code> 后进入死循环永不回传数据，用来制造<strong>队头阻塞</strong>，验证代理是否支持真并发。</td>
+            </tr>
+            <tr>
+              <td><code>curl --proxy ...</code></td>
+              <td>命令行 HTTP 客户端。<code>driver.sh</code> 分别用直连 Tiny 和经由 Proxy 下载文件，再 <code>diff</code> 逐字节比对验证正确性。</td>
+            </tr>
+            <tr>
+              <td><code>nc</code> (netcat)</td>
+              <td>调试利器：既可当客户端手动发 HTTP 报文，也可运行 <code>nc -l &lt;port&gt;</code> 扮演假服务器，直接肉眼观察代理发出的原始请求头是否符合规范。</td>
+            </tr>
+            <tr>
+              <td><code>webdriver_test.py</code> 与 <code>127.0.0.1.nip.io</code></td>
+              <td>用 Selenium 驱动无头 Chromium/Chrome 跑 RealPages（10 项测试）。<strong>为什么访问 <code>127.0.0.1.nip.io</code> 而不是 <code>localhost</code>？</strong>因为 Chrome 对字面量 <code>localhost</code> / <code>127.0.0.1</code> 会<strong>自动绕过代理直连</strong>！而 <code>127.0.0.1.nip.io</code> 会解析为 <code>127.0.0.1</code> 但又不是字面量 localhost，从而迫使浏览器走代理！</td>
+            </tr>
+            <tr>
+              <td><code>Autolab 100 进程上限</code></td>
+              <td>评测期间总进程（含线程、Tiny、CGI、Chrome）限制为 <strong>100</strong>。若代理泄露线程/子进程，可能导致 Proxy、Tiny 或 Chrome 崩溃。</td>
+            </tr>
+            <tr>
+              <td><code>make handin</code></td>
+              <td>打包生成 <code>../proxylab-handin.tar.gz</code>。Autolab 会<strong>丢弃压缩包里的旧 <code>.o</code> 和可执行文件</strong>，用你的 <code>Makefile</code> 从源码重新编译。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Section 6: Networking Basics -->
+      <section class="card" id="network">
+        <h2><span class="sec-num">6</span>网络编程与计算机网络基础（对标 2025 Lab Test L8）</h2>
+        <p>
+          2025 年期末 Lab Test 的 L8（第 46–50 题）全部考察了 CS:APP 第 11 章的网络基础。无论今年是偏考 ProxyLab 本身、还是偏考网络基础，下面这张知识网都能 100% 兜底：
+        </p>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <div class="k">IP 地址、子网与字节序</div>
+            <ul style="margin:8px 0 0; font-size:0.88rem;">
+              <li><strong>地址长度</strong>：IPv4 为 <strong>32 位</strong>（4 字节），IPv6 为 <strong>128 位</strong>（16 字节）。</li>
+              <li><strong>网络字节序</strong>：统一为<strong>大端法（Big-Endian）</strong>！x86-64 主机是小端法，所以需要 <code>htonl / htons / ntohl / ntohs</code> 转换。</li>
+              <li><strong>CIDR 可用主机数</strong>：子网前缀 <code>/n</code> 的主机位为 <code>32 - n</code> 位，可用主机地址数 = <strong>2<sup>(32-n)</sup> - 2</strong>（减去全 0 网络地址和全 1 广播地址）。例：<code>/24</code> → <code>256 - 2 = 254</code>。</li>
+              <li><strong>三大 RFC 1918 私有地址（不可公网路由）</strong>：
+                <br>• <code>10.0.0.0/8</code>（<code>10.0.0.0 ~ 10.255.255.255</code>，如北大校内网 <code>10.7.74.125</code>）
+                <br>• <code>172.16.0.0/12</code>（<code>172.16.0.0 ~ 172.31.255.255</code>）
+                <br>• <code>192.168.0.0/16</code>（<code>192.168.0.0 ~ 192.168.255.255</code>）</li>
+              <li><strong>回环地址</strong>：<code>127.0.0.1</code>（<code>localhost</code>，本机自发自收）。</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <div class="k">IP / TCP / UDP 与 DNS</div>
+            <ul style="margin:8px 0 0; font-size:0.88rem;">
+              <li><strong>IP 协议</strong>：提供主机到主机的<strong>不可靠、尽力而为（best-effort）</strong>数据包传输，不保证有序或不丢包。</li>
+              <li><strong>TCP 协议</strong>：<strong>面向连接</strong>、<strong>可靠</strong>、全双工、<strong>字节流</strong>传输、点对点（<strong>不支持广播</strong>）。HTTP/1.0 与 ProxyLab 全程基于 TCP。</li>
+              <li><strong>UDP 协议</strong>：<strong>无连接</strong>、<strong>不可靠</strong>、面向数据报、开销小速度快、<strong>支持广播/多播</strong>。</li>
+              <li><strong>DNS 映射关系</strong>（CS:APP 11.3.2 原话）：
+                <br>• 多个域名可以映射到同一个 IP；
+                <br>• <strong>一个域名可以映射到多个 IP</strong>；
+                <br>• <strong>某些合法域名可以不映射到任何 IP</strong>！</li>
+              <li><strong>套接字对（Socket Pair）</strong>：由 <code>(cliaddr:cliport, servaddr:servport)</code> 唯一标识一条连接。<strong>客户端和服务端 IP 完全可以相同</strong>（例如都在 <code>127.0.0.1</code>，靠端口号区分）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Socket 编程关键 API（CS:APP 第 11 章）</h3>
+        <div class="diagram-box">
+          <svg viewBox="0 0 860 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TCP Socket 客户端与服务端流程图">
+            <text x="16" y="42" font-weight="800" font-size="13" fill="#1d4ed8">服务端 (Server)</text>
+            <rect x="130" y="18" width="96" height="36" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="178" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">socket()</text>
+            <line x1="226" y1="36" x2="254" y2="36" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
+            <rect x="256" y="18" width="88" height="36" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="300" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">bind()</text>
+            <line x1="344" y1="36" x2="372" y2="36" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
+            <rect x="374" y="18" width="92" height="36" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="420" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">listen()</text>
+            <line x1="466" y1="36" x2="494" y2="36" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
+            <rect x="496" y="18" width="100" height="36" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="546" y="41" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">accept()</text>
+            <line x1="596" y1="36" x2="624" y2="36" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
+            <rect x="626" y="18" width="110" height="36" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+            <text x="681" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">read / write</text>
+            <line x1="736" y1="36" x2="762" y2="36" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
+            <rect x="764" y="18" width="80" height="36" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+            <text x="804" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">close()</text>
+
+            <text x="16" y="122" font-weight="800" font-size="13" fill="#d97706">客户端 (Client)</text>
+            <rect x="130" y="98" width="96" height="36" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+            <text x="178" y="121" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">socket()</text>
+            <line x1="226" y1="116" x2="494" y2="116" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow)"/>
+            <rect x="496" y="98" width="100" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="546" y="121" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">connect()</text>
+            <line x1="596" y1="116" x2="624" y2="116" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow)"/>
+            <rect x="626" y="98" width="110" height="36" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+            <text x="681" y="121" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">write / read</text>
+            <line x1="736" y1="116" x2="762" y2="116" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow)"/>
+            <rect x="764" y="98" width="80" height="36" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+            <text x="804" y="121" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">close()</text>
+
+            <!-- Handshake -->
+            <line x1="546" y1="98" x2="546" y2="56" stroke="#059669" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-green)"/>
+            <text x="554" y="81" font-size="11" font-weight="700" fill="#059669">TCP 三次握手</text>
+          </svg>
+        </div>
+        <ul>
+          <li><strong><code>listenfd</code> vs <code>connfd</code></strong>：<code>listen()</code> 将主动套接字转为监听套接字 <code>listenfd</code>（伴随整个服务器生命周期）；每次 <code>accept()</code> 返回一个新的已连接描述符 <code>connfd</code>（专门服务当前这一个客户端连接，用完即 <code>close(connfd)</code>）。</li>
+          <li><strong><code>SO_REUSEADDR</code></strong>：在 <code>open_listenfd</code> 中设置该选项，允许重启服务器时立刻复用处于 <code>TIME_WAIT</code> 状态的端口，避免出现 <code>Address already in use</code> 错误。</li>
+          <li><strong><code>getaddrinfo()</code> &amp; <code>freeaddrinfo()</code></strong>：<code>getaddrinfo</code> 动态分配一条 <code>struct addrinfo</code> 链表用于解析域名和服务端口，<strong>必须调用 <code>freeaddrinfo()</code> 释放整条链表</strong>（不能只 <code>free(listp)</code>）以防内存泄漏！</li>
+          <li><strong>无状态协议（Stateless）</strong>：HTTP 协议本身是无状态的，每次请求-响应事务相互独立。</li>
+        </ul>
+      </section>
+
+      <!-- Section 7: 2025 Real Exam Questions -->
+      <section class="card" id="real-2025">
+        <h2><span class="sec-num">7</span>2025 年 Lab Test L8 原题精讲（5 题 · 每题 2 分）</h2>
+        <p>以下 5 题完全还原自 2025 年 12 月 15 日北大 ICS 考试试卷 L8 部分（题号 46–50），可直接点击选项作答并查看解析：</p>
+
+        <div class="quiz-toolbar">
+          <div>点击选项即可判分；也可以展开全部解析当笔记直接阅读。</div>
+          <div class="btn-row">
+            <button class="btn" type="button" onclick="toggleAllExplain(true)">展开全部解析</button>
+            <button class="btn" type="button" onclick="toggleAllExplain(false)">收起全部解析</button>
+            <button class="btn primary" type="button" onclick="resetQuiz()">重置全部作答</button>
+          </div>
+        </div>
+
+        <div id="realQuizContainer"></div>
+      </section>
+
+      <!-- Section 8: Mock Exam Questions -->
+      <section class="card" id="mock-exam">
+        <h2><span class="sec-num">8</span>ProxyLab 核心原理高仿真模拟考题（15 题 · 每题 2 分）</h2>
+        <p>
+          严格参照 2025 年 Lab Test 中 L5/L6/L7/L8 的风格出题：<strong>无需背诵任何具体代码</strong>，专攻闭卷最容易考的<strong>实验规范、架构方法论、并发/缓存同步原理、健壮性陷阱与调试工具链</strong>。
+        </p>
+        <div id="mockQuizContainer"></div>
+      </section>
+
+      <!-- Section 9: Cheat Sheet -->
+      <section class="card" id="cheatsheet">
+        <h2><span class="sec-num">9</span>考前 5 分钟极速记忆卡（Cheat Sheet）</h2>
+        <div class="cheat-grid">
+          <div class="cheat-box">
+            <h4>一、闭卷必背关键数字</h4>
+            <ul>
+              <li><code>MAX_CACHE_SIZE</code> = <strong>1 MiB</strong>（<code>1049000</code> 字节，只计对象数据，不计元数据）</li>
+              <li><code>MAX_OBJECT_SIZE</code> = <strong>100 KiB</strong>（<code>102400</code> 字节）</li>
+              <li>HTTP 默认端口 = <strong>80</strong>；代理监听端口：非特权端口 <strong>1025 ~ 65535</strong></li>
+              <li>Autolab 评测总进程数上限 = <strong>100</strong></li>
+              <li>评分构成：Basic <strong>40</strong> + Concurrency <strong>15</strong> + Cache <strong>15</strong> + RealPages <strong>30</strong>（10 题 × 3 分）= <strong>100</strong></li>
+              <li>IPv4 = <strong>32 位</strong>；IPv6 = <strong>128 位</strong>；<code>/24</code> 可用主机数 = <strong>254</strong></li>
+            </ul>
+          </div>
+          <div class="cheat-box">
+            <h4>二、HTTP 改写与请求头口诀</h4>
+            <ul>
+              <li>请求行：<strong>HTTP/1.1 → HTTP/1.0</strong>，绝对 URL → 相对路径</li>
+              <li><code>Host</code>：<strong>必须发</strong>；浏览器带了就<strong>保留原值</strong>，没带再补</li>
+              <li><code>User-Agent</code>：<strong>强制覆盖</strong>为 handout 给定的单行 Firefox 值</li>
+              <li><code>Connection: close</code> &amp; <code>Proxy-Connection: close</code>：<strong>强制覆盖</strong></li>
+              <li>其余扩展头：<strong>原样透传</strong></li>
+              <li>行尾 <code>\r\n</code>，头尾空行 <code>\r\n</code>；二进制数据用 <code>memcpy</code> 别用 <code>strcpy</code></li>
+            </ul>
+          </div>
+          <div class="cheat-box">
+            <h4>三、并发 &amp; 缓存核心方法论</h4>
+            <ul>
+              <li>并发目的：消除<strong>队头阻塞</strong>（由 <code>nop-server.py</code> 检测）</li>
+              <li>防线程泄漏：工作线程首行 <code>pthread_detach(pthread_self())</code></li>
+              <li>防 fd 竞争：传 <code>malloc</code> 出来的 <code>connfdp</code>，绝不直接传 <code>&amp;connfd</code></li>
+              <li>线程安全 DNS：<code>open_clientfd</code> 用 <code>getaddrinfo</code>（安全），忌 <code>gethostbyname</code></li>
+              <li>缓存同步：<strong>禁止全局大互斥锁</strong>！必须支持<strong>多读者并发读</strong>（读写锁 / 信号量读者写者 / 分区锁）</li>
+              <li>LRU 淘汰：<strong>读和写都算使用</strong>；允许近似 LRU</li>
+            </ul>
+          </div>
+          <div class="cheat-box">
+            <h4>四、健壮性、工具与网络速记</h4>
+            <ul>
+              <li><code>SIGPIPE</code>：必须 <code>signal(SIGPIPE, SIG_IGN)</code>，否则写断链直接死</li>
+              <li><code>EPIPE</code> / <code>ECONNRESET</code>：捕获处理但不退出；忌用大写 <code>Rio_*</code> 包装函数</li>
+              <li><code>127.0.0.1.nip.io</code>：绕开 Chrome 对 <code>localhost</code> 跳过代理的限制</li>
+              <li>启动 <code>tiny</code> 前先 <code>cd tiny</code>；<code>nc -l</code> 可抓包看代理发出的请求</li>
+              <li>私有 IP：<code>10.0.0.0/8</code>、<code>172.16.0.0/12</code>、<code>192.168.0.0/16</code></li>
+              <li><code>getaddrinfo</code> 得到的链表必须用 <strong><code>freeaddrinfo</code></strong> 释放</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const realQuestions = [
+      {
+        id: "R1",
+        badge: "2025 真题 · 第46题",
+        badgeClass: "real",
+        stem: "IPv4 和 IPv6 的地址长度是多少位？",
+        options: ["32 位，64 位", "32 位，128 位", "64 位，128 位", "64 位，256 位"],
+        answer: 1,
+        explain: "IPv4 地址长度为 32 位（4 字节，常用点分十进制表示，如 127.0.0.1）；IPv6 地址长度为 128 位（16 字节，常用冒号十六进制表示，如 ::1）。"
+      },
+      {
+        id: "R2",
+        badge: "2025 真题 · 第47题",
+        badgeClass: "real",
+        stem: "关于 TCP 和 UDP 协议的区别，以下说法正确的是：",
+        options: [
+          "TCP 是面向连接的，UDP 是无连接的",
+          "TCP 不保证可靠性，UDP 保证可靠性",
+          "TCP 传输速度比 UDP 快",
+          "TCP 支持广播，UDP 不支持广播"
+        ],
+        answer: 0,
+        explain: "TCP 面向连接、提供可靠有序的字节流传输、点对点通信（不支持广播），但有握手/重传/拥控开销；UDP 无连接、不可靠、面向数据报、开销小速度更快，且支持广播与多播。因此只有 A 正确。"
+      },
+      {
+        id: "R3",
+        badge: "2025 真题 · 第48题",
+        badgeClass: "real",
+        stem: "IP 地址 192.168.1.100/24 所在的子网中，可用的主机地址数量是：",
+        options: ["24", "254", "256", "2^24"],
+        answer: 1,
+        explain: "前缀长度 /24 表示高 24 位是网络号，低 32 - 24 = 8 位是主机号，共有 2^8 = 256 个地址。扣除全 0 的网络地址（192.168.1.0）和全 1 的广播地址（192.168.1.255），可用主机数为 256 - 2 = 254。"
+      },
+      {
+        id: "R4",
+        badge: "2025 真题 · 第49题",
+        badgeClass: "real",
+        stem: "用个人笔记本连接北大无线网，可能获得的 IP 地址是 10.7.74.125，这个 IP 地址属于：",
+        options: [
+          "A 类地址（0 开头，加 7 位 Net ID）",
+          "B 类地址（10 开头，加 14 位 Net ID）",
+          "C 类地址（110 开头，加 21 位 Net ID）",
+          "私有地址（Unrouted IP addresses）"
+        ],
+        answer: 3,
+        explain: "RFC 1918 规定了三段私有地址（不可在公网直接路由，校内网通过 NAT 上公网）：10.0.0.0/8、172.16.0.0/12 和 192.168.0.0/16。北大无线网分配的 10.7.74.125 落入 10.0.0.0/8，核心考点是“私有地址（Unrouted IP addresses）”（对应课程 PPT 明确强调的概念）。"
+      },
+      {
+        id: "R5",
+        badge: "2025 真题 · 第50题",
+        badgeClass: "real",
+        stem: "以下说法正确的是：",
+        options: [
+          "建立套接字连接的客户端和服务器端的 IP 地址不能相同",
+          "IP 协议提供了可靠的主机与主机之间的数据包传输能力",
+          "一个域名可以映射到多个 IP，也可以不映射到任何 IP",
+          "为了防止内存泄漏，使用 getaddrinfo 函数获得的 addrinfo 链表只能调用 freeaddrinfo 函数释放"
+        ],
+        answer: 2,
+        multiNote: "（注：本题在 CS:APP 原文口径下 C、D 均为正确表述！其中 C 是 CS:APP 11.3.2 原话：“一个域名可以映射到多个 IP，某些合法域名也可以不映射到任何 IP”；D 是 CS:APP 11.4.7 原话：“为了防止内存泄漏，必须调用 freeaddrinfo 释放 getaddrinfo 分配的链表”。A 错在同机回环连接 IP 相同、靠端口区分；B 错在 IP 是不可靠的尽力而为服务。考试中遇到这类题牢记 A/B 必错，C/D 两个知识点都要掌握！）",
+        alsoCorrect: [2, 3],
+        explain: "A 错：同一台机器上客户端和服务端可以用相同 IP（如 127.0.0.1），靠不同端口组成唯一的 socket pair 区分；B 错：IP 是不可靠（unreliable / best-effort）协议，可靠性由 TCP 提供；C 正确（CS:APP 11.3.2 原话）；D 同样正确（CS:APP 11.4.7 强调必须用 freeaddrinfo 释放整条链表，不能直接 free）。"
+      }
+    ];
+
+    const mockQuestions = [
+      {
+        id: "M1",
+        badge: "模拟题 1 · HTTP 改写",
+        badgeClass: "hot",
+        stem: "当浏览器通过代理访问 http://www.cmu.edu:8080/hub/index.html 时，发给代理的请求行是 GET http://www.cmu.edu:8080/hub/index.html HTTP/1.1。按照 ProxyLab 规范，代理转发给源服务器的请求行应当是：",
+        options: [
+          "GET http://www.cmu.edu:8080/hub/index.html HTTP/1.1",
+          "GET http://www.cmu.edu:8080/hub/index.html HTTP/1.0",
+          "GET /hub/index.html HTTP/1.1",
+          "GET /hub/index.html HTTP/1.0"
+        ],
+        answer: 3,
+        explain: "ProxyLab Part I 明确要求：代理需从绝对 URL 中解析出 host、port 和 path，然后向源服务器发送相对路径形式（/hub/index.html），且无论客户端发来的是 HTTP/1.1 还是 HTTP/1.0，代理都必须统一降级为 HTTP/1.0 转发。"
+      },
+      {
+        id: "M2",
+        badge: "模拟题 2 · 请求头规则",
+        badgeClass: "hot",
+        stem: "关于 ProxyLab 对 HTTP 请求头（Request Headers）的处理规范，下列说法错误的是：",
+        options: [
+          "如果浏览器在请求中已经附带了 Host 头，代理应当使用与浏览器相同的 Host 头",
+          "代理应始终发送规范中指定的 User-Agent 头，并忽略浏览器原本的 User-Agent 头",
+          "代理应始终发送 Connection: close 和 Proxy-Connection: close",
+          "为了精简报文并保证匿名性，代理应当丢弃除上述四个头部以外的所有其他浏览器请求头"
+        ],
+        answer: 3,
+        explain: "Writeup Section 4.2 明确规定：“Finally, if a browser sends any additional request headers as part of an HTTP request, your proxy should forward them unchanged.” 除被替换的 User-Agent / Connection / Proxy-Connection 外，浏览器发来的其他附加请求头必须原样转发！"
+      },
+      {
+        id: "M3",
+        badge: "模拟题 3 · 端口与 URI",
+        badgeClass: "",
+        stem: "在 ProxyLab 中，若客户端发送请求 GET http://example.com/a/b.html HTTP/1.1（未显式写出端口号），且代理启动命令为 ./proxy 15213，则代理应当连接 example.com 的哪个端口？",
+        options: [
+          "15213（与代理自身监听端口相同）",
+          "80（HTTP 协议默认端口）",
+          "443（HTTPS 协议默认端口）",
+          "随机选择一个大于 1024 的端口"
+        ],
+        answer: 1,
+        explain: "要区分“代理监听端口（15213）”与“HTTP 请求目标端口”。URL 中省略端口时，HTTP 协议默认连接源服务器的 80 端口。"
+      },
+      {
+        id: "M4",
+        badge: "模拟题 4 · 二进制安全",
+        badgeClass: "hot",
+        stem: "在转发和缓存诸如 godzilla.jpg、cornell-box.png 或可执行文件 tiny 等 Web 对象时，下列做法最可能导致文件内容损坏或被截断的是：",
+        options: [
+          "使用 memcpy 配合显式字节长度将响应数据拷入缓存缓冲区",
+          "使用 rio_writen 配合 read 返回的实际字节数将响应转发给客户端",
+          "使用 strcpy 或 strlen 来拷贝和计算已读取的服务器响应数据长度",
+          "将整个原始 HTTP 响应（状态行、响应头和响应体字节流）原样存入字节数组"
+        ],
+        answer: 2,
+        explain: "图片、音频、可执行文件等二进制数据内部经常包含值为 0x00（'\\0'）的字节。strcpy 和 strlen 遇到第一个 0x00 就会误以为到达字符串末尾从而截断数据，必须使用 memcpy 搭配显式长度。"
+      },
+      {
+        id: "M5",
+        badge: "模拟题 5 · 并发与测试",
+        badgeClass: "",
+        stem: "在官方评分脚本 driver.sh 的 Concurrency（并发）测试中，脚本启动了 nop-server.py。该程序的作用是：",
+        options: [
+          "模拟一个高并发客户端，同时向代理发起 100 个请求测试吞吐量",
+          "接受连接后进入死循环永不回复数据，用于检测代理是否会因队头阻塞而无法响应其他客户端",
+          "向代理发送格式错误的 HTTP 请求，用于测试代理的语法解析健壮性",
+          "快速关闭连接以触发 SIGPIPE 信号，测试代理是否会异常退出"
+        ],
+        answer: 1,
+        explain: "nop-server.py 的注释明确说明：用于制造 head-of-line blocking（队头阻塞）。它 accept 连接后无限循环不回数据；随后 driver.sh 发起另一个向 Tiny 的正常请求，只有并发代理才能不被 nop-server 卡住并顺利完成第二个请求。"
+      },
+      {
+        id: "M6",
+        badge: "模拟题 6 · 线程资源管理",
+        badgeClass: "hot",
+        stem: "在采用“每连接创建一个工作线程（thread-per-connection）”架构实现并发代理时，Writeup 建议在工作线程入口函数的第一行调用 pthread_detach(pthread_self())，其主要目的是：",
+        options: [
+          "让工作线程脱离主进程的地址空间，避免不同线程共享全局缓存",
+          "让线程在退出时由系统自动回收其资源，避免主线程不调用 pthread_join 导致的内存/线程资源泄漏",
+          "提高该线程在操作系统调度器中的优先级，减少网络延迟",
+          "屏蔽该线程上的 SIGPIPE 信号，防止单个连接断开杀死整个进程"
+        ],
+        answer: 1,
+        explain: "Pthreads 创建的线程默认是 joinable（可结合的）。如果不调用 pthread_join 等待它，又没有 detach，线程结束后的资源不会被回收，长期运行会耗尽资源。调用 pthread_detach(pthread_self()) 可让线程退出后自动释放资源。"
+      },
+      {
+        id: "M7",
+        badge: "模拟题 7 · 经典并发 Bug",
+        badgeClass: "hot",
+        stem: "下面是一段多线程服务器主循环的代码片段，它存在一个经典的并发错误，该错误是：",
+        code: `while (1) {
+    connfd = accept(listenfd, (SA *)&clientaddr, &clientlen);
+    pthread_create(&tid, NULL, worker_thread, &connfd);
+}`,
+        options: [
+          "accept 必须放在子线程中调用，不能在主线程中调用",
+          "将局部变量 connfd 的地址直接传给子线程会导致数据竞争：新线程读取前，主线程下一次 accept 可能已改写 connfd",
+          "pthread_create 不是线程安全函数，必须在循环外加互斥锁",
+          "没有在每次 accept 后立刻在主线程调用 close(connfd)"
+        ],
+        answer: 1,
+        explain: "CS:APP 第 12 章最经典的并发陷阱！主线程与子线程共享栈变量 connfd 的地址，若主线程先执行下一次 accept 覆盖了 connfd，旧连接会泄漏而两个线程会同时操作同一个新 connfd。正确做法是每次 malloc 一个独立的 int 存放 connfd 传给子线程，由子线程取出后 free。"
+      },
+      {
+        id: "M8",
+        badge: "模拟题 8 · 线程安全函数",
+        badgeClass: "",
+        stem: "关于代理服务器中域名解析与建连函数的线程安全性，下列说法正确的是：",
+        options: [
+          "csapp.c 中的 open_clientfd 基于 getaddrinfo 实现，是线程安全的",
+          "gethostbyname 返回指向静态结构的指针，是现代多线程网络编程推荐的线程安全函数",
+          "open_clientfd 不是线程安全的，必须在每次调用前后加全局互斥锁",
+          "getaddrinfo 仅支持 IPv4，不支持 IPv6"
+        ],
+        answer: 0,
+        explain: "Writeup Section 5.3 明确指出：CS:APP3e 的 open_clientfd 和 open_listenfd 基于现代、协议无关（支持 IPv4/IPv6）的 getaddrinfo 实现，因而是线程安全的；而老式 gethostbyname 使用静态全局缓冲区，不是线程安全的。"
+      },
+      {
+        id: "M9",
+        badge: "模拟题 9 · 缓存容量规则",
+        badgeClass: "hot",
+        stem: "关于 ProxyLab Part III 内存缓存的容量限制，下列说法符合实验规范的是：",
+        options: [
+          "缓存总大小上限为 1 MiB，计算时必须把哈希表节点指针、URL 键字符串和时间戳等所有元数据字节一并计入",
+          "单个缓存对象大小上限为 100 KiB；当服务器响应超过 100 KiB 时，代理应直接向客户端返回 413 错误并中止转发",
+          "计算缓存总大小时只统计实际 Web 对象的字节数，忽略元数据；超过 100 KiB 的对象只需放弃缓存，但仍应完整转发给客户端",
+          "若单对象超过 100 KiB，代理应将其截断为前 100 KiB 存入缓存并只将前 100 KiB 返回给客户端"
+        ],
+        answer: 2,
+        explain: "Writeup Section 6.1 & 6.2 明确说明：（1）MAX_CACHE_SIZE = 1 MiB，计算总大小时只计实际 Web 对象字节，忽略元数据；（2）MAX_OBJECT_SIZE = 100 KiB，超过时丢弃该连接的缓存暂存区、不写入缓存，但必须把完整响应继续转发给客户端！"
+      },
+      {
+        id: "M10",
+        badge: "模拟题 10 · 缓存同步要求",
+        badgeClass: "hot",
+        stem: "关于 ProxyLab 缓存的并发同步设计，下列哪种实现违背了实验指导书的明确要求？",
+        options: [
+          "使用 pthread_rwlock_t，读缓存时加读锁，写缓存时加写锁",
+          "使用一把全局 pthread_mutex_t 互斥锁，任何线程在读缓存或写缓存时都必须先获取该锁",
+          "使用信号量实现读者-写者模型，允许多个读线程同时访问缓存，仅写线程独占",
+          "将缓存划分为多个分区，并结合读者-写者同步机制以支持多线程同时读缓存"
+        ],
+        answer: 1,
+        explain: "Writeup Section 6.4 明确禁止用一把覆盖整个缓存的全局大互斥锁（“protecting accesses to the cache with one large exclusive lock is not an acceptable solution”），因为实验硬性要求支持多个线程同时读取缓存。"
+      },
+      {
+        id: "M11",
+        badge: "模拟题 11 · LRU 淘汰策略",
+        badgeClass: "",
+        stem: "关于 ProxyLab 缓存的淘汰策略（Eviction Policy），下列说法正确的是：",
+        options: [
+          "必须实现严格精确的 FIFO（先进先出）淘汰策略，不允许近似",
+          "只有写入缓存算作“使用”该对象，读取缓存命中不算作“使用”",
+          "应采用近似 LRU 策略，且读取缓存命中和写入缓存都算作“使用”该对象",
+          "当缓存满时直接拒绝所有后续新对象的缓存写入，永不淘汰旧对象"
+        ],
+        answer: 2,
+        explain: "Writeup Section 6.3 明确要求采用近似 LRU（least-recently-used）策略，并特意强调：“Note that both reading an object and writing it count as using the object.”（读命中和写入都算使用）。"
+      },
+      {
+        id: "M12",
+        badge: "模拟题 12 · SIGPIPE 与网络异常",
+        badgeClass: "hot",
+        stem: "当客户端（如浏览器）在代理尚未发完响应时突然断开连接，代理继续向该 socket 写入数据时，Linux 内核默认会向代理进程发送什么信号？若不处理会导致什么后果？",
+        options: [
+          "发送 SIGCHLD 信号，默认忽略",
+          "发送 SIGPIPE 信号，默认动作是直接终止整个代理进程",
+          "发送 SIGINT 信号，默认暂停进程等待调试器接管",
+          "不发送任何信号，write 会阻塞直到客户端重新连上"
+        ],
+        answer: 1,
+        explain: "向对端已关闭的管道或套接字写入数据时，内核会发送 SIGPIPE，默认动作是终止进程！因此代理必须在 main 开头调用 signal(SIGPIPE, SIG_IGN) 忽略 SIGPIPE，并正确处理随后 write 返回 -1 且 errno == EPIPE 的情况。"
+      },
+      {
+        id: "M13",
+        badge: "模拟题 13 · CS:APP 包装函数陷阱",
+        badgeClass: "",
+        stem: "为什么 ProxyLab 指导书提醒“不要盲目使用 csapp.c 中的大写错误处理包装函数（如 Rio_writen、Open_clientfd）”？",
+        options: [
+          "因为大写包装函数只能处理文本数据，无法处理二进制数据",
+          "因为大写包装函数在遇到网络错误（如 EPIPE、ECONNRESET、DNS 失败）时会直接调用 exit() 终止整个代理服务器",
+          "因为大写包装函数底层没有处理 EINTR 中断重试",
+          "因为 Autolab 编译时会删除 csapp.c 文件"
+        ],
+        answer: 1,
+        explain: "csapp.c 中大写包装函数的错误策略是调用 unix_error()/gai_error() 打印报错并直接 exit(0)。对一次性命令行工具没问题，但对长期运行的代理服务器而言，单个客户端断开或拼错域名就让整个代理退出是严重的健壮性缺陷。"
+      },
+      {
+        id: "M14",
+        badge: "模拟题 14 · 浏览器测试原理",
+        badgeClass: "hot",
+        stem: "在官方 RealPages 浏览器测试脚本 webdriver_test.py 中，测试页面 URL 使用的是 http://127.0.0.1.nip.io:<port>/... 而不是 http://localhost:<port>/...，最主要的原因是：",
+        options: [
+          "Tiny Web Server 不支持解析 localhost 域名",
+          "Chrome/Chromium 浏览器默认会对字面量 localhost 和 127.0.0.1 绕过代理直连，使用 127.0.0.1.nip.io 才能迫使流量真正经过代理",
+          "HTTP/1.0 协议规定 Host 头中不允许出现 localhost",
+          "127.0.0.1.nip.io 是加密的 HTTPS 通道，可以防止数据泄露"
+        ],
+        answer: 1,
+        explain: "webdriver_test.py 源码注释写得清清楚楚：“we use nip.io trick because chrome will bypass proxy for localhost :(”。使用解析到 127.0.0.1 的非 localhost 域名（127.0.0.1.nip.io），浏览器才会把请求发给代理服务器。"
+      },
+      {
+        id: "M15",
+        badge: "模拟题 15 · Autolab 评测与工程规范",
+        badgeClass: "",
+        stem: "关于 ProxyLab 的调试、编译与 Autolab 提交机制，下列说法错误的是：",
+        options: [
+          "Autolab 评测期间对总进程数有限制（不超过 100），若代理未合理控制或回收进程/线程，可能导致代理、Tiny 或浏览器崩溃",
+          "运行实验自带的 Tiny Web Server 时，需要先进入 tiny/ 目录再启动 ./tiny，因为它基于当前工作目录提供文件",
+          "执行 make handin 生成提交包后，Autolab 会直接运行压缩包里你本地编译好的 proxy 可执行文件，不再重新编译",
+          "缓存区最坏对象内存占用公式（假设每个活跃连接分配 MAX_OBJECT_SIZE 临时缓冲、最多 T 个活跃连接）为 MAX_CACHE_SIZE + T * MAX_OBJECT_SIZE"
+        ],
+        answer: 2,
+        explain: "Writeup Section 9 明确指出：“Autolab will use your Makefile to rebuild your proxy from scratch, discarding any binaries or object files in your handin directory.” 因此 C 错误！A、B、D 均是 Writeup 中的原话重点。"
+      }
+    ];
+
+    const allQuestions = [...realQuestions, ...mockQuestions];
+    const userAnswers = {};
+
+    function renderQuizList(list, containerId) {
+      const container = document.getElementById(containerId);
+      const letters = ["A", "B", "C", "D"];
+      container.innerHTML = list.map((q, idx) => `
+        <article class="q-card" id="card-${q.id}">
+          <div class="q-meta">
+            <span class="q-tag ${q.badgeClass}">${q.badge}</span>
+            <span style="font-size:0.8rem; color:var(--text-muted);" id="status-${q.id}">未作答</span>
+          </div>
+          <div class="q-stem">${idx + 1}. ${escapeHtml(q.stem)}</div>
+          ${q.code ? `<div class="q-code">${escapeHtml(q.code)}</div>` : ""}
+          <div class="options">
+            ${q.options.map((opt, i) => `
+              <button class="opt-btn" type="button" id="opt-${q.id}-${i}" onclick="selectOption('${q.id}', ${i})">
+                <span class="opt-letter">${letters[i]}</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="q-explain" id="exp-${q.id}">
+            <strong>参考答案：${q.alsoCorrect ? q.alsoCorrect.map(x => letters[x]).join(" 或 ") : letters[q.answer]}</strong><br>
+            ${escapeHtml(q.explain)}
+            ${q.multiNote ? `<div style="margin-top:6px; color:var(--amber);">${escapeHtml(q.multiNote)}</div>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function isCorrectAnswer(q, chosen) {
+      if (q.alsoCorrect) return q.alsoCorrect.includes(chosen);
+      return chosen === q.answer;
+    }
+
+    function selectOption(qid, chosenIdx) {
+      const q = allQuestions.find(item => item.id === qid);
+      if (!q) return;
+      userAnswers[qid] = chosenIdx;
+
+      const card = document.getElementById(`card-${qid}`);
+      const status = document.getElementById(`status-${qid}`);
+      const exp = document.getElementById(`exp-${qid}`);
+      const correct = isCorrectAnswer(q, chosenIdx);
+
+      card.classList.remove("correct", "wrong");
+      card.classList.add(correct ? "correct" : "wrong");
+
+      q.options.forEach((_, i) => {
+        const btn = document.getElementById(`opt-${qid}-${i}`);
+        btn.classList.remove("selected-correct", "selected-wrong", "reveal-correct");
+        if (i === chosenIdx) {
+          btn.classList.add(correct ? "selected-correct" : "selected-wrong");
+        } else if (!correct && isCorrectAnswer(q, i)) {
+          btn.classList.add("reveal-correct");
+        }
+      });
+
+      status.textContent = correct ? "回答正确 (+2分)" : "回答有误 (0分)";
+      status.style.color = correct ? "var(--green)" : "var(--red)";
+      status.style.fontWeight = "700";
+      exp.classList.add("show");
+      updateScore();
+    }
+
+    function updateScore() {
+      const total = allQuestions.length;
+      let answered = 0;
+      let score = 0;
+      allQuestions.forEach(q => {
+        if (userAnswers[q.id] !== undefined) {
+          answered++;
+          if (isCorrectAnswer(q, userAnswers[q.id])) score += 2;
+        }
+      });
+      document.getElementById("answeredCount").textContent = answered;
+      document.getElementById("totalCount").textContent = total;
+      document.getElementById("scoreNum").textContent = score;
+      document.getElementById("maxScoreNum").textContent = total * 2;
+      document.getElementById("progressFill").style.width = `${Math.round((answered / total) * 100)}%`;
+    }
+
+    function toggleAllExplain(show) {
+      allQuestions.forEach(q => {
+        const exp = document.getElementById(`exp-${q.id}`);
+        if (exp) exp.classList.toggle("show", show);
+      });
+    }
+
+    function resetQuiz() {
+      allQuestions.forEach(q => {
+        delete userAnswers[q.id];
+        const card = document.getElementById(`card-${q.id}`);
+        const status = document.getElementById(`status-${q.id}`);
+        const exp = document.getElementById(`exp-${q.id}`);
+        card.classList.remove("correct", "wrong");
+        status.textContent = "未作答";
+        status.style.color = "var(--text-muted)";
+        status.style.fontWeight = "400";
+        exp.classList.remove("show");
+        q.options.forEach((_, i) => {
+          const btn = document.getElementById(`opt-${q.id}-${i}`);
+          btn.classList.remove("selected-correct", "selected-wrong", "reveal-correct");
+        });
+      });
+      updateScore();
+    }
+
+    // Theme toggle
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "浅色模式" : "深色模式";
+    });
+
+    // Active TOC highlight on scroll
+    const sections = document.querySelectorAll("section.card");
+    const navLinks = document.querySelectorAll(".toc a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top <= 120) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
+      });
+    }, { passive: true });
+
+    // Initialize
+    renderQuizList(realQuestions, "realQuizContainer");
+    renderQuizList(mockQuestions, "mockQuizContainer");
+    updateScore();
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# OS / Editor artifacts
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Build artifacts
+*.o
+*.d
+gmon.out
+
+# Archives
+*.tar
+*.tar.gz
+*.zip
+
+# Personalized Autolab binaries containing embedded student identifier
+bomblab/bomb675/bomb
+attacklab/target706/ctarget
+attacklab/target706/rtarget
+attacklab/target706/starget

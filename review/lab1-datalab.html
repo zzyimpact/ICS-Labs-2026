@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PKU-ICS L1 DataLab 闭卷复习指南</title>
+  <style>
+
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4fa;
+      --border: #dfe5ef;
+      --text: #1b2432;
+      --text-muted: #5a677d;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-dark: #1d4ed8;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --code-bg: #1e2433;
+      --code-text: #e6edf7;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0f1420;
+      --surface: #171e2e;
+      --surface-alt: #1f293d;
+      --border: #2b3750;
+      --text: #e8eef9;
+      --text-muted: #9aa7bd;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-dark: #93c5fd;
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --code-bg: #0b0f19;
+      --code-text: #e2e8f0;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      max-width: 1320px;
+      margin: 0 auto;
+      gap: 28px;
+      padding: 24px 24px 80px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+    .hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+    }
+    .hub-link:hover { filter: brightness(0.95); }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    .toc-group {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 14px 0 6px;
+    }
+    .toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 2px;
+      transition: all 0.15s;
+    }
+    .toc a:hover, .toc a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .score-widget {
+      margin-top: 16px;
+      padding: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+    .score-widget .score-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .progress-bar {
+      height: 7px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s;
+    }
+
+    .lab-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .lab-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .lab-nav a:hover { color: var(--accent); }
+
+    main { min-width: 0; }
+
+    .hero {
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 32px 34px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.94;
+      font-size: 0.98rem;
+      max-width: 820px;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.38rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--surface-alt);
+    }
+    h2 .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    p { margin: 8px 0 12px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--accent-dark);
+    }
+    body.dark code { color: #93c5fd; }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 15px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      margin: 12px 0 16px;
+    }
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .callout {
+      border-radius: 11px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .callout.tip { border-left-color: var(--green); background: var(--green-soft); }
+    .callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+    .callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+    .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); }
+    .callout-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+    .mini-card .k {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .mini-card .v {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 4px 0;
+    }
+    .mini-card .d { font-size: 0.84rem; color: var(--text-muted); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface-alt); font-weight: 700; }
+
+    .diagram-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 16px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .diagram-box svg { max-width: 100%; height: auto; }
+
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 11px;
+      margin-bottom: 18px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn.primary:hover { filter: brightness(1.06); color: #ffffff; }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      transition: border-color 0.2s;
+    }
+    .q-card.correct { border-color: var(--green); }
+    .q-card.wrong { border-color: var(--red); }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .q-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .q-tag.real { background: var(--purple-soft); color: var(--purple); }
+    .q-tag.hot { background: var(--amber-soft); color: var(--amber); }
+
+    .q-stem { font-weight: 650; margin-bottom: 12px; font-size: 0.97rem; }
+    .q-code {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin: 8px 0 12px;
+      white-space: pre;
+    }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1.5px solid transparent;
+      border-radius: 9px;
+      padding: 10px 13px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.91rem;
+      line-height: 1.5;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .opt-btn.selected-correct { background: var(--green-soft); border-color: var(--green); }
+    .opt-btn.selected-correct .opt-letter { background: var(--green); color: #fff; border-color: var(--green); }
+    .opt-btn.selected-wrong { background: var(--red-soft); border-color: var(--red); }
+    .opt-btn.selected-wrong .opt-letter { background: var(--red); color: #fff; border-color: var(--red); }
+    .opt-btn.reveal-correct { border-color: var(--green); background: var(--green-soft); }
+
+    .q-explain {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border-left: 3.5px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .q-explain.show { display: block; }
+    .q-explain strong { color: var(--accent); }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .cheat-box {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px 16px;
+      background: var(--surface-alt);
+    }
+    .cheat-box h4 { margin: 0 0 8px; font-size: 0.95rem; color: var(--accent); }
+    .cheat-box ul { margin: 0; padding-left: 18px; font-size: 0.87rem; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 14px; }
+      .sidebar { position: static; max-height: none; }
+      .grid-2, .grid-3, .grid-4, .cheat-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="hub-link" href="index.html">← 返回 ICS Lab 复习总目录</a>
+      <div class="brand">
+        <span class="brand-title">L1 DataLab 复习</span>
+        <button class="theme-btn" id="themeToggle" type="button">深色模式</button>
+      </div>
+
+      <nav class="toc">
+        <div class="toc-group">核心知识模块</div>
+        <a href="#overview">1. 一图看懂：DataLab 做什么？</a>
+        <a href="#rules-tools">2. 2026 规则与四大评测工具</a>
+        <a href="#tricks">3. 补码套路与 IEEE 754 解剖</a>
+        <a href="#puzzles-2026">4. 2026 全部 16 题思想速览</a>
+        <div class="toc-group">刷题与冲刺</div>
+        <a href="#real-2025">5. 2025 Lab Test L1 真题（5题）</a>
+        <a href="#mock-exam">6. 2026 DataLab 模拟题（8题）</a>
+        <a href="#cheatsheet">7. 考前 3 分钟极速记忆卡</a>
+      </nav>
+
+      <div class="score-widget">
+        <div>刷题进度：<strong id="answeredCount">0</strong> / <strong id="totalCount">13</strong></div>
+        <div style="margin-top:4px;">当前得分：<span class="score-num" id="scoreNum">0</span> / <span id="maxScoreNum">26</span> 分</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="lab-nav">
+        <a href="lab0-linux-toolchain.html">← L0 工具链</a>
+        <a href="lab2-bomblab.html">L2 BombLab →</a>
+      </div>
+    </aside>
+
+    <main>
+      <header class="hero" style="background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 55%, #a855f7 100%);">
+        <div class="hero-badges">
+          <span class="badge">PKU-ICS L1（10分）</span>
+          <span class="badge">满分 100/100</span>
+          <span class="badge">2026 16题全解</span>
+          <span class="badge">补码与 IEEE 754</span>
+        </div>
+        <h1>L1 DataLab 闭卷全攻略：位运算套路、补码溢出与 IEEE 754</h1>
+        <p>闭卷考试会直接给出函数代码让你填空或推算！无需死背任何一行代码，掌握 <strong>6 大位掩码恒等式 + IEEE 754 单精度位域公式 + 2026 年 16 题思想速览</strong>，无论考哪道题都能现场秒推！</p>
+      </header>
+
+      
+      <section class="card" id="overview">
+        <h2><span class="sec-num">1</span>一图看懂：DataLab 到底做了什么？</h2>
+        <p>
+          <strong>一句话总结</strong>：DataLab 让你只修改一个文件 <code>bits.c</code>，用最底层的<strong>位运算</strong>（不准写 <code>if / for / while</code>、不准用大于 <code>0xFF</code> 的大常量）实现 16 个“拼图函数”，逼迫你真正理解<strong>位操作、32 位二进制补码整数、以及 IEEE 754 单精度浮点数</strong>的底层比特表示。
+        </p>
+        <div class="grid-4">
+          <div class="mini-card"><div class="k">唯一提交文件</div><div class="v">bits.c</div><div class="d">16 道题，满分 80 原始分线性映射到 100</div></div>
+          <div class="mini-card"><div class="k">整数题禁用</div><div class="v">分支与循环</div><div class="d">只能直筒代码，只允许 <code>! ~ &amp; ^ | + &lt;&lt; &gt;&gt;</code></div></div>
+          <div class="mini-card"><div class="k">整数常数上限</div><div class="v">0 ~ 255</div><div class="d">只能用 8 位常数 <code>0x00 ~ 0xFF</code>，大掩码靠移位拼</div></div>
+          <div class="mini-card"><div class="k">浮点题规则</div><div class="v">允许 if/loop</div><div class="d">参数/返回均为 <code>unsigned</code>，禁用 <code>float/double</code></div></div>
+        </div>
+        <div class="callout warn">
+          <div class="callout-title">⚠️ 2025 vs 2026 考情关键提醒</div>
+          <p>2025 年 Lab Test 考的 5 道题全部是 2025 年 <code>bits.c</code> 里的函数代码填空/读代码（如 <code>satMul2</code>、<code>bitParity</code>、<code>float_half</code>、<code>byteSwap</code>、<code>oddBits</code>）。<strong>2026 年的 16 道题换了新组合</strong>（如 <code>satSub</code>、<code>grayToBinary</code>、<code>float_twice</code>、<code>float_f2i</code> 等）！闭卷考试会直接把函数代码印在卷子上让你填空或推算，所以<strong>不用背代码，但必须秒懂套路和 IEEE 754 位域！</strong></p>
+        </div>
+      </section>
+
+      <section class="card" id="rules-tools">
+        <h2><span class="sec-num">2</span>2026 实验规则与四大评测工具</h2>
+        <table>
+          <thead><tr><th>工具</th><th>作用与核心命令</th><th>闭卷必考细节</th></tr></thead>
+          <tbody>
+            <tr><td><code>btest</code></td><td>用大量测试样例抽查函数正确性：<code>make &amp;&amp; ./btest -f fun -1 x -2 y</code></td><td>改完 <code>bits.c</code> 后必须重新 <code>make</code>；浮点题靠它评分</td></tr>
+            <tr><td><code>dlc</code></td><td>魔改版 C 编译器，检查<strong>编码规范与运算符数量上限</strong>：<code>./dlc -e bits.c</code></td><td>严禁 <code>#include &lt;stdio.h&gt;</code>；变量声明必须放在块的最开头（C89 风格）</td></tr>
+            <tr><td><code>bddcheck</code> (<code>cbit</code>)</td><td>基于<strong>二叉决策图（BDD）</strong>的形式化穷举验证器：<code>./bddcheck/check.pl</code></td><td><strong>对所有整数题做全输入空间穷举验证</strong>！不能包含 <code>printf</code> 等函数调用</td></tr>
+            <tr><td><code>fshow</code> / <code>ishow</code></td><td>可视化解析单精度浮点数 / 整数的符号位、阶码、尾数与十进制值</td><td>如 <code>./fshow 0x41736873</code> 解析 sign/exp/frac</td></tr>
+            <tr><td><code>driver.pl</code></td><td>综合调用 <code>dlc</code> + <code>bddcheck</code>（整数题）+ <code>btest</code>（浮点题）给出最终成绩</td><td>Autolab 评分直接运行它；每 Lab 免费提交上限 16 次，超过每次扣 5%</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card" id="tricks">
+        <h2><span class="sec-num">3</span>闭卷做题万能套路（不用背代码，看懂就能做所有填空！）</h2>
+        <h3>套路 A：补码与位掩码 6 大黄金恒等式</h3>
+        <table>
+          <thead><tr><th>你想表达什么？</th><th>位运算写法</th><th>原理（一眼看穿）</th></tr></thead>
+          <tbody>
+            <tr><td>取相反数 <code>-x</code></td><td><code>~x + 1</code></td><td>补码定义：<code>x + ~x = -1</code>（全 1）</td></tr>
+            <tr><td>全 1 常数 <code>-1</code>（<code>0xFFFFFFFF</code>）</td><td><code>~0</code></td><td>因为不准直接写 <code>0xFFFFFFFF</code></td></tr>
+            <tr><td><code>Tmin</code>（<code>0x80000000</code>）与 <code>Tmax</code></td><td><code>tmin = 1 &lt;&lt; 31; tmax = ~tmin</code> 或 <code>tmin + ~0</code></td><td><code>Tmin = -2^31</code>，<code>Tmax = 2^31 - 1</code></td></tr>
+            <tr><td>提取符号位掩码（负→全1，非负→全0）</td><td><code>x &gt;&gt; 31</code></td><td>C 语言对有符号 <code>int</code> 执行<strong>算术右移</strong>（高位补符号位）</td></tr>
+            <tr><td>判断是否相等 <code>x == y</code></td><td><code>!(x ^ y)</code></td><td>异或相等得 0，逻辑非 <code>!0 = 1</code></td></tr>
+            <tr><td>二选一条件表达式 <code>cond ? a : b</code></td><td><code>(mask &amp; a) | (~mask &amp; b)</code></td><td>其中 <code>mask</code> 为全 1 或全 0（如 <code>overflow</code>）</td></tr>
+            <tr><td>字节序号转比特偏移（×8）</td><td><code>n &lt;&lt; 3</code></td><td>1 字节 = 8 比特 = <code>2^3</code></td></tr>
+            <tr><td>乘法/加法溢出判定</td><td>同号相加异号溢：<code>((x^sum)&amp;(y^sum)) &gt;&gt; 31</code>；乘 2 溢：<code>(x^(x&lt;&lt;1)) &gt;&gt; 31</code></td><td>正+正得负 或 负+负得正 即溢出</td></tr>
+          </tbody>
+        </table>
+
+        <h3>套路 B：IEEE 754 单精度浮点数（32 位）解剖图</h3>
+        <div class="diagram-box">
+          <svg viewBox="0 0 820 120" width="820" height="120" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+            <rect x="20" y="20" width="80" height="55" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+            <text x="60" y="45" text-anchor="middle" font-weight="800" font-size="14" fill="#991b1b">s (1位)</text>
+            <text x="60" y="65" text-anchor="middle" font-size="11" fill="#5a677d">bit 31</text>
+
+            <rect x="108" y="20" width="220" height="55" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="218" y="45" text-anchor="middle" font-weight="800" font-size="14" fill="#b45309">exp (8位 · Bias = 127)</text>
+            <text x="218" y="65" text-anchor="middle" font-size="11" fill="#5a677d">bits 30..23 · 掩码 0x7F800000</text>
+
+            <rect x="336" y="20" width="464" height="55" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="568" y="45" text-anchor="middle" font-weight="800" font-size="14" fill="#1d4ed8">frac (23位 · 隐含 1.frac 或 0.frac)</text>
+            <text x="568" y="65" text-anchor="middle" font-size="11" fill="#5a677d">bits 22..0 · 掩码 0x007FFFFF · 最高位 bit 22 = 0x400000</text>
+
+            <text x="410" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b2432">
+              提取：sign = uf &gt;&gt; 31  |  exp = (uf &gt;&gt; 23) &amp; 0xFF  |  frac = uf &amp; 0x7FFFFF  |  组装：(sign &lt;&lt; 31) | (exp &lt;&lt; 23) | frac
+            </text>
+          </svg>
+        </div>
+        <ul>
+          <li><strong>规格化数（<code>0 &lt; exp &lt; 255</code>）</strong>：值 = (-1)<sup>s</sup> × (1.frac)<sub>2</sub> × 2<sup>exp−127</sup>。乘 2 就是 <code>exp++</code>（若 <code>exp</code> 变成 <code>255</code> 则溢出为无穷大）；除 2 就是 <code>exp--</code>（若 <code>exp</code> 变成 <code>0</code> 则退化为非规格化，且隐含的 1 右移进入 bit 22，即加 <code>0x400000</code>！）。</li>
+          <li><strong>非规格化数（<code>exp == 0</code>）</strong>：值 = (-1)<sup>s</sup> × (0.frac)<sub>2</sub> × 2<sup>−126</sup>（注意指数是 <strong>-126</strong> 不是 -127，平滑过渡！）。乘 2 直接 <code>frac &lt;&lt; 1</code>（若最高位进位到 bit 23 自动平滑变成 <code>exp=1</code> 的规格化数！）；除 2 直接 <code>frac &gt;&gt; 1</code> 并按<strong>向偶数舍入（round to even）</strong>处理：仅当最低两位 <code>(frac &amp; 3) == 3</code> 时才 +1 进位！</li>
+          <li><strong>特殊值（<code>exp == 0xFF</code>）</strong>：<code>frac == 0</code> 为 ±∞；<code>frac != 0</code> 为 <code>NaN</code>（乘 2/除 2 直接原样返回；任何与 <code>NaN</code> 的大小比较均返回 0）。</li>
+        </ul>
+      </section>
+
+      <section class="card" id="puzzles-2026">
+        <h2><span class="sec-num">4</span>2026 年 16 道实际题目思想速览（防止今年考到原题！）</h2>
+        <table>
+          <thead><tr><th>分类</th><th>函数名</th><th>核心思想（一句话秒懂）</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="6"><strong>位操作<br>(6题)</strong></td><td><code>bitXor(x, y)</code></td><td>德摩根律：<code>~(x &amp; y) &amp; ~(~x &amp; ~y)</code></td></tr>
+            <tr><td><code>leastBitPos(x)</code></td><td>保留最低位的 1：<code>x &amp; (~x + 1)</code>（即经典的 <code>lowbit(x) = x &amp; -x</code>）</td></tr>
+            <tr><td><code>getByte(x, n)</code></td><td>右移 <code>n &lt;&lt; 3</code> 位再 <code>&amp; 0xFF</code></td></tr>
+            <tr><td><code>logicalShift(x, n)</code></td><td>先算术右移 <code>x &gt;&gt; n</code>，再用掩码 <code>~(((1 &lt;&lt; 31) &gt;&gt; n) &lt;&lt; 1)</code> 清掉高位符号扩展的 1</td></tr>
+            <tr><td><code>grayToBinary(x)</code></td><td>格雷码转二进制：前缀异或折叠 <code>x^=x&gt;&gt;16; x^=x&gt;&gt;8; x^=x&gt;&gt;4; x^=x&gt;&gt;2; x^=x&gt;&gt;1</code></td></tr>
+            <tr><td><code>bitCount(x)</code></td><td>分治并行求和（Hamming weight）：每 2 位→4 位→8 位→16 位→32 位累加 1 的个数（掩码 <code>0x55/0x33/0x0F</code>）</td></tr>
+            <tr><td rowspan="6"><strong>补码算术<br>(6题)</strong></td><td><code>isEqual(x, y)</code></td><td><code>!(x ^ y)</code></td></tr>
+            <tr><td><code>divpwr2(x, n)</code></td><td>向零舍入除以 2<sup>n</sup>：负数加偏置 2<sup>n</sup> − 1，即 <code>(x + ((x&gt;&gt;31) &amp; ((1&lt;&lt;n)+~0))) &gt;&gt; n</code></td></tr>
+            <tr><td><code>sign(x)</code></td><td>正返 1、零返 0、负返 -1：<code>(x &gt;&gt; 31) | (!!x)</code></td></tr>
+            <tr><td><code>addOK(x, y)</code></td><td><code>sum = x+y</code>，不溢出当且仅当不同时与 <code>x, y</code> 异号：<code>!(((x^sum)&amp;(y^sum)) &gt;&gt; 31)</code></td></tr>
+            <tr><td><code>absVal(x)</code></td><td><code>m = x &gt;&gt; 31</code>；负取反加一、正不变：<code>(x + m) ^ m</code>（或 <code>(x ^ m) - m</code>）</td></tr>
+            <tr><td><code>satSub(x, y)</code></td><td>饱和减法 <code>x - y</code>：<code>x</code> 与 <code>y</code> 异号且结果 <code>d</code> 与 <code>x</code> 异号即溢出，饱和到 <code>Tmax/Tmin</code></td></tr>
+            <tr><td rowspan="4"><strong>浮点数<br>(4题)</strong></td><td><code>float_twice(uf)</code></td><td><code>exp==0xFF</code> 直接返；<code>exp==0</code> 左移尾数（保留符号位）；<code>exp==0xFE</code> 返无穷；否则 <code>exp++</code></td></tr>
+            <tr><td><code>float_f2i(uf)</code></td><td><code>E = exp - 127</code>；<code>E &lt; 0</code> 返 0；<code>E &gt;= 31</code>（含 NaN/Inf）返 <code>0x80000000</code>；否则移位尾数并附符号</td></tr>
+            <tr><td><code>float_negpwr2(x)</code></td><td>算 2<sup>−x</sup>：<code>x &lt; -127</code> 溢出返 +∞；<code>-127 &lt;= x &lt;= 126</code> 规格化 <code>(127-x)&lt;&lt;23</code>；<code>127 &lt;= x &lt;= 149</code> 非规格化 <code>1&lt;&lt;(149-x)</code>；<code>x &gt; 149</code> 下溢返 0</td></tr>
+            <tr><td><code>float_greater(x, y)</code></td><td>先判 NaN 返 0；注意 <strong><code>+0.0</code> 与 <code>-0.0</code> 相等</strong>（不算大于！）；同正比无符号大，同负比无符号小</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card" id="real-2025">
+        <h2><span class="sec-num">5</span>2025 年 Lab Test L1 原题精讲（5 题 · 共 10 分）</h2>
+        <div class="quiz-toolbar">
+          <div>点击选项即可判分，体验真实闭卷代码填空题型。</div>
+          <div class="btn-row">
+            <button class="btn" type="button" onclick="toggleAllExplain(true)">展开全部解析</button>
+            <button class="btn" type="button" onclick="toggleAllExplain(false)">收起全部解析</button>
+            <button class="btn primary" type="button" onclick="resetQuiz()">重置全部作答</button>
+          </div>
+        </div>
+        <div id="realQuizContainer"></div>
+      </section>
+
+      <section class="card" id="mock-exam">
+        <h2><span class="sec-num">6</span>2026 DataLab 针对性高仿真模拟题（8 题 · 共 16 分）</h2>
+        <p>专门针对 <strong>2026 年 DataLab 实际 16 题与评测工具</strong>命制，完全模拟 2025 年 L1 的出题风格！</p>
+        <div id="mockQuizContainer"></div>
+      </section>
+
+      <section class="card" id="cheatsheet">
+        <h2><span class="sec-num">7</span>考前 3 分钟极速记忆卡（L1 DataLab）</h2>
+        <div class="cheat-grid">
+          <div class="cheat-box">
+            <h4>规则与工具必背</h4>
+            <ul>
+              <li>整数题仅许 <code>! ~ &amp; ^ | + &lt;&lt; &gt;&gt;</code>，禁用 <code>if/for/while/-</code>，常量限 <code>0~255</code></li>
+              <li><code>dlc -e bits.c</code> 查规范与运算符数；禁 <code>#include &lt;stdio.h&gt;</code></li>
+              <li>整数题用 <strong>BDD 形式化验证（<code>bddcheck</code>）穷举</strong>；浮点题用 <code>btest</code></li>
+              <li><code>0xAA</code> = 奇数位全 1（<code>10101010</code>）；<code>0x55</code> = 偶数位全 1（<code>01010101</code>）</li>
+            </ul>
+          </div>
+          <div class="cheat-box">
+            <h4>补码与 IEEE 754 必背</h4>
+            <ul>
+              <li><code>divpwr2</code> 向零舍入：负数加偏置 <code>(1 &lt;&lt; n) - 1</code> 再右移</li>
+              <li><code>leastBitPos(x) = x &amp; (~x + 1)</code>；<code>absVal(x) = (x + m) ^ m</code></li>
+              <li>IEEE 754 float：1 符号 + 8 阶码（Bias=127）+ 23 尾数；<code>exp</code> 移位 <strong>23</strong></li>
+              <li><code>float_half</code> 退化进位加 <strong><code>0x400000</code></strong>（bit 22）；偶舍入仅 <code>(frac&amp;3)==3</code> 进 1</li>
+              <li><code>float_negpwr2</code> 最小非规格化正数是 2<sup>−149</sup>（<code>x=149</code>），再大则下溢为 0</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const realQuestions = [
+  {
+    "id": "L1R1",
+    "badge": "2025 真题 · 第11题",
+    "badgeClass": "real",
+    "stem": "satMul2 函数中，变量 overflow 在结果溢出时被置为 0xFFFFFFFF，否则为 0。哪个选项正确给出了 overflow 的表达式？（提示：根据 x 和 2*x 的符号位判断）",
+    "code": "int satMul2(int x) {\n  int overflow, negative_x, raw_result, tmin, tmax;\n  overflow = ___________________\n  negative_x = x >> 31;\n  raw_result = x << 1;\n  tmin = 1 << 31; tmax = tmin + ~0;\n  return (overflow & negative_x & tmin) | (overflow & ~negative_x & tmax) | (~overflow & raw_result);\n}",
+    "options": [
+      "(x ^ (x + 1)) >> 31;",
+      "(x ^ (x + ~0)) >> 31;",
+      "(x ^ (x << 1)) >> 31;",
+      "(x ^ (x >> 1)) >> 31;"
+    ],
+    "answer": 2,
+    "explain": "2*x 即 x << 1。当且仅当 x 与 x << 1 的最高位（符号位）不同时发生溢出；两者异或后算术右移 31 位即得 0xFFFFFFFF（溢出）或 0（未溢出）。"
+  },
+  {
+    "id": "L1R2",
+    "badge": "2025 真题 · 第12题",
+    "badgeClass": "real",
+    "stem": "在 bitParity 函数中，设整数 x 的二进制表示为 x[31]x[30]...x[1]x[0]，则 x1[15] 的值可表示为：",
+    "code": "int bitParity(int x) {\n  int x1 = x ^ (x >> 16);\n  int x2 = x1 ^ (x1 >> 8);\n  ...\n}",
+    "options": [
+      "x[31] ^ x[15]",
+      "x[31] ^ x[16]",
+      "x[30] ^ x[15]",
+      "x[30] ^ x[16]"
+    ],
+    "answer": 0,
+    "explain": "x >> 16 将原来第 15+16 = 31 位的比特移到了第 15 位，再与 x 的第 15 位异或，故 x1[15] = x[31] ^ x[15]。"
+  },
+  {
+    "id": "L1R3",
+    "badge": "2025 真题 · 第13题",
+    "badgeClass": "real",
+    "stem": "在 float_half 函数（计算 0.5*f）中，(1) 和 (2) 处应当填写的值是：",
+    "code": "  } else if (exp < 0xFF) {\n    exp--;\n    if (exp == 0) {\n      frac = (frac >> 1) + roundup + _____(1)_____;\n    }\n  }\n  return (sign << 31) | (exp << _____(2)_____) | frac;",
+    "options": [
+      "(1) 0x800000  (2) 8",
+      "(1) 0x800000  (2) 23",
+      "(1) 0x400000  (2) 8",
+      "(1) 0x400000  (2) 23"
+    ],
+    "answer": 3,
+    "explain": "exp 从 1 减到 0 时从规格化退化为非规格化，隐含的 1 右移 1 位落到 23 位尾数的最高位 bit 22，即 1 << 22 = 0x400000；拼装时 exp 左移 23 位。"
+  },
+  {
+    "id": "L1R4",
+    "badge": "2025 真题 · 第14题",
+    "badgeClass": "real",
+    "stem": "在 byteSwap(x, n, m)（交换第 n 字节与第 m 字节）中，(1) 和 (2) 处应当填写的内容是：",
+    "code": "int byteSwap(int x, int n, int m) {\n  int n8 = n << ___(1)___;\n  int m8 = m << ___(1)___;\n  int swap_byte = ((x >> m8) __(2)__ (x >> n8)) & 0xff;\n  return x ^ (swap_byte << n8) __(2)__ (swap_byte << m8);\n}",
+    "options": [
+      "(1) 3  (2) ^",
+      "(1) 8  (2) ^",
+      "(1) 3  (2) |",
+      "(1) 8  (2) |"
+    ],
+    "answer": 0,
+    "explain": "1 字节 = 8 比特，所以 n * 8 = n << 3；利用异或交换性质，(2) 两处均填 ^。"
+  },
+  {
+    "id": "L1R5",
+    "badge": "2025 真题 · 第15题",
+    "badgeClass": "real",
+    "stem": "oddBits 函数将所有奇数位（j 为奇数的 x[j]）设为 1，则 byte 应设置为：",
+    "code": "int oddBits(void) {\n  int byte = ________;\n  int word = byte | byte << 8;\n  return word | word << 16;\n}",
+    "options": [
+      "0x55",
+      "0xAA",
+      "0x11",
+      "0xff"
+    ],
+    "answer": 1,
+    "explain": "8 位二进制 x[7]x[6]x[5]x[4] x[3]x[2]x[1]x[0] 中奇数位为 1、偶数位为 0 是 1010 1010，即 0xAA（0x55 是偶数位全 1）。"
+  }
+];
+    const mockQuestions = [
+  {
+    "id": "L1M1",
+    "badge": "2026 模拟 · leastBitPos",
+    "badgeClass": "hot",
+    "stem": "2026 年 DataLab 中的 leastBitPos(int x) 返回只保留 x 最低位 1 的掩码（如 96 -> 32）。下面哪个表达式正确实现了它？",
+    "options": [
+      "x & (~x + 1)",
+      "x | (~x + 1)",
+      "x ^ (~x + 1)",
+      "x & (x - 1)"
+    ],
+    "answer": 0,
+    "explain": "补码性质：-x = ~x + 1，会把最低位 1 左侧全部取反、最低位 1 及其右侧的 0 保持不变，因此 x & (~x + 1) 只留下最低位的 1。"
+  },
+  {
+    "id": "L1M2",
+    "badge": "2026 模拟 · divpwr2",
+    "badgeClass": "hot",
+    "stem": "2026 年 DataLab 中 divpwr2(int x, int n) 计算 x / (2^n) 并向零舍入。当 x 为负数时，直接执行 x >> n 会向负无穷舍入，为修正为向零舍入需要加上偏置（bias）：",
+    "options": [
+      "2^n",
+      "2^n - 1",
+      "2^(n-1)",
+      "-1"
+    ],
+    "answer": 1,
+    "explain": "CS:APP 第二章经典结论：负数除以 2^n 向零舍入需先加偏置 bias = (1 << n) - 1，再算术右移 n 位；正数加 0。"
+  },
+  {
+    "id": "L1M3",
+    "badge": "2026 模拟 · grayToBinary",
+    "badgeClass": "hot",
+    "stem": "2026 年 DataLab 中 grayToBinary(int x) 用 5 次倍增异或移位（>>16, >>8, >>4, >>2, >>1）将格雷码转为二进制。若只执行了前两句 x = x ^ (x >> 16); x = x ^ (x >> 8);，则此时结果第 0 位等于原 x 的哪些位异或？",
+    "options": [
+      "x[0] ^ x[16]",
+      "x[0] ^ x[8] ^ x[16] ^ x[24]",
+      "x[0] ^ x[8]",
+      "x[0] ^ x[1] ^ x[2] ^ x[3]"
+    ],
+    "answer": 1,
+    "explain": "第一步后 b[0]=x[0]^x[16]，b[8]=x[8]^x[24]；第二步 b'[0] = b[0] ^ b[8] = x[0] ^ x[8] ^ x[16] ^ x[24]！"
+  },
+  {
+    "id": "L1M4",
+    "badge": "2026 模拟 · logicalShift",
+    "badgeClass": "hot",
+    "stem": "2026 年 DataLab 中 logicalShift(int x, int n) 实现逻辑右移，代码如下：return (x >> n) & ~(((1 << 31) >> n) << 1);。为什么要多写最后的 << 1？",
+    "options": [
+      "为了把结果乘以 2",
+      "因为当 n = 0 时，(1 << 31) >> 0 是 0x80000000，再 << 1 变成 0，取反得全 1，避免误清第 31 位",
+      "因为 C 语言不允许直接右移 n 位",
+      "为了把算术右移变成循环右移"
+    ],
+    "answer": 1,
+    "explain": "绝妙边界处理！若 n=0，(1<<31)>>0 = 0x80000000，再 <<1 恰好把最高位移出变成 0，~0=0xFFFFFFFF 完整保留 x；若 n>0，(1<<31)>>n 产生 n+1 个前导 1，<<1 变成恰好 n 个前导 1，取反后清掉高 n 位！"
+  },
+  {
+    "id": "L1M5",
+    "badge": "2026 模拟 · float_negpwr2",
+    "badgeClass": "hot",
+    "stem": "2026 年 DataLab 中 float_negpwr2(int x) 返回单精度浮点数 2.0^(-x) 的位模式。能表示的最小正非规格化数是 2^(-149)，因此当 x > 149 时应返回：",
+    "options": [
+      "0x7F800000 (+∞)",
+      "0x00000001",
+      "0x00000000 (+0.0)",
+      "0x80000000 (-0.0)"
+    ],
+    "answer": 2,
+    "explain": "单精度最小正非规格化数为 2^(-126) * 2^(-23) = 2^(-149)（对应 x=149，位模式 0x00000001）。当 x > 149 时发生下溢，返回 +0.0（0x00000000）。"
+  },
+  {
+    "id": "L1M6",
+    "badge": "2026 模拟 · float_greater",
+    "badgeClass": "hot",
+    "stem": "2026 年 DataLab 中 float_greater(unsigned x, unsigned y) 判断浮点数 x > y。下列哪种边界情况必须返回 0？",
+    "options": [
+      "x = +0.0 (0x00000000), y = -0.0 (0x80000000)",
+      "x = +1.0, y = -1.0",
+      "x = +Inf, y = 100.0",
+      "x = -1.0, y = -2.0"
+    ],
+    "answer": 0,
+    "explain": "IEEE 754 规定 +0.0 == -0.0，因此 +0.0 > -0.0 必须返回 0！此外只要 x 或 y 任一为 NaN，也必须返回 0。"
+  },
+  {
+    "id": "L1M7",
+    "badge": "2026 模拟 · 工具链与评测",
+    "badgeClass": "",
+    "stem": "关于 DataLab 提供的验证工具，下列哪项说法是错误的？",
+    "options": [
+      "dlc 用于检查代码是否遵守编码规范以及运算符个数是否超限",
+      "bddcheck (cbit) 利用二叉决策图对整数题进行穷举式形式化验证",
+      "为了用 printf 调试 bits.c，应该在 bits.c 顶部加上 #include <stdio.h>",
+      "浮点题使用 btest 而非 bddcheck 进行正确性评测"
+    ],
+    "answer": 2,
+    "explain": "datalab.pdf 明确警告：不要在 bits.c 中 #include <stdio.h>，否则会弄乱 dlc 编译器报莫名错误！调试时可直接调用 printf（忽略 gcc 警告），提交前删除即可。"
+  },
+  {
+    "id": "L1M8",
+    "badge": "2026 模拟 · float_f2i",
+    "badgeClass": "",
+    "stem": "2026 年 DataLab 的 float_f2i(unsigned uf) 将单精度浮点数转为 32 位有符号 int（超范围或 NaN 返回 0x80000000u）。若阶码字段 e = (uf >> 23) & 0xFF 满足 e < 127，则该函数应直接返回：",
+    "options": [
+      "0x80000000u",
+      "0",
+      "1",
+      "-1"
+    ],
+    "answer": 1,
+    "explain": "当 e < 127 时，真实指数 E = e - 127 <= -1，说明 |f| < 1.0，向零截断转为 int 必然是 0！"
+  }
+];
+
+    const allQuestions = [...realQuestions, ...mockQuestions];
+    const userAnswers = {};
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderQuizList(list, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const letters = ["A", "B", "C", "D"];
+      container.innerHTML = list.map((q, idx) => `
+        <article class="q-card" id="card-${q.id}">
+          <div class="q-meta">
+            <span class="q-tag ${q.badgeClass || ''}">${escapeHtml(q.badge)}</span>
+            <span style="font-size:0.8rem; color:var(--text-muted);" id="status-${q.id}">未作答</span>
+          </div>
+          <div class="q-stem">${idx + 1}. ${escapeHtml(q.stem)}</div>
+          ${q.code ? `<div class="q-code">${escapeHtml(q.code)}</div>` : ""}
+          <div class="options">
+            ${q.options.map((opt, i) => `
+              <button class="opt-btn" type="button" id="opt-${q.id}-${i}" onclick="selectOption('${q.id}', ${i})">
+                <span class="opt-letter">${letters[i]}</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="q-explain" id="exp-${q.id}">
+            <strong>参考答案：${q.alsoCorrect ? q.alsoCorrect.map(x => letters[x]).join(" 或 ") : letters[q.answer]}</strong><br>
+            ${escapeHtml(q.explain)}
+            ${q.multiNote ? `<div style="margin-top:6px; color:var(--amber);">${escapeHtml(q.multiNote)}</div>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function isCorrectAnswer(q, chosen) {
+      if (q.alsoCorrect) return q.alsoCorrect.includes(chosen);
+      return chosen === q.answer;
+    }
+
+    function selectOption(qid, chosenIdx) {
+      const q = allQuestions.find(item => item.id === qid);
+      if (!q) return;
+      userAnswers[qid] = chosenIdx;
+      const card = document.getElementById(`card-${qid}`);
+      const status = document.getElementById(`status-${qid}`);
+      const exp = document.getElementById(`exp-${qid}`);
+      const correct = isCorrectAnswer(q, chosenIdx);
+
+      card.classList.remove("correct", "wrong");
+      card.classList.add(correct ? "correct" : "wrong");
+
+      q.options.forEach((_, i) => {
+        const btn = document.getElementById(`opt-${qid}-${i}`);
+        btn.classList.remove("selected-correct", "selected-wrong", "reveal-correct");
+        if (i === chosenIdx) {
+          btn.classList.add(correct ? "selected-correct" : "selected-wrong");
+        } else if (!correct && isCorrectAnswer(q, i)) {
+          btn.classList.add("reveal-correct");
+        }
+      });
+
+      status.textContent = correct ? "回答正确 (+2分)" : "回答有误 (0分)";
+      status.style.color = correct ? "var(--green)" : "var(--red)";
+      status.style.fontWeight = "700";
+      exp.classList.add("show");
+      updateScore();
+    }
+
+    function updateScore() {
+      const total = allQuestions.length;
+      let answered = 0;
+      let score = 0;
+      allQuestions.forEach(q => {
+        if (userAnswers[q.id] !== undefined) {
+          answered++;
+          if (isCorrectAnswer(q, userAnswers[q.id])) score += 2;
+        }
+      });
+      document.getElementById("answeredCount").textContent = answered;
+      document.getElementById("totalCount").textContent = total;
+      document.getElementById("scoreNum").textContent = score;
+      document.getElementById("maxScoreNum").textContent = total * 2;
+      document.getElementById("progressFill").style.width = total ? `${Math.round((answered / total) * 100)}%` : "0%";
+    }
+
+    function toggleAllExplain(show) {
+      allQuestions.forEach(q => {
+        const exp = document.getElementById(`exp-${q.id}`);
+        if (exp) exp.classList.toggle("show", show);
+      });
+    }
+
+    function resetQuiz() {
+      allQuestions.forEach(q => {
+        delete userAnswers[q.id];
+        const card = document.getElementById(`card-${q.id}`);
+        const status = document.getElementById(`status-${q.id}`);
+        const exp = document.getElementById(`exp-${q.id}`);
+        card.classList.remove("correct", "wrong");
+        status.textContent = "未作答";
+        status.style.color = "var(--text-muted)";
+        status.style.fontWeight = "400";
+        exp.classList.remove("show");
+        q.options.forEach((_, i) => {
+          const btn = document.getElementById(`opt-${q.id}-${i}`);
+          btn.classList.remove("selected-correct", "selected-wrong", "reveal-correct");
+        });
+      });
+      updateScore();
+    }
+
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "浅色模式" : "深色模式";
+    });
+
+    const sections = document.querySelectorAll("section.card");
+    const navLinks = document.querySelectorAll(".toc a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top <= 120) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
+      });
+    }, { passive: true });
+
+    renderQuizList(realQuestions, "realQuizContainer");
+    renderQuizList(mockQuestions, "mockQuizContainer");
+    updateScore();
+
+  </script>
+</body>
+</html>

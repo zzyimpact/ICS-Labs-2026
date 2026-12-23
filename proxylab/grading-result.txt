@@ -1,0 +1,89 @@
+Building the tiny executable.
+gcc -O2 -Wall -I . -c csapp.c
+gcc -O2 -Wall -I . -o tiny tiny.c csapp.o -lpthread
+(cd cgi-bin; make)
+make[1]: Entering directory '/tmp/handin_verify/proxylab-handout/tiny/cgi-bin'
+gcc -O2 -Wall -I .. -o adder adder.c
+gcc -O2 -Wall -I .. -o pingpong pingpong.c
+gcc -O2 -Wall -I .. -o repeater repeater.c
+gcc -O2 -Wall -I .. -o forwarder forwarder.c ../csapp.c -lpthread
+gcc -O2 -Wall -I .. -o setblock setblock.c ../csapp.c -lpthread
+make[1]: Leaving directory '/tmp/handin_verify/proxylab-handout/tiny/cgi-bin'
+
+*** Basic ***
+Starting tiny on 32720
+Starting proxy on 17084
+1: home.html
+   Fetching ./tiny/home.html into ./.proxy using the proxy
+   Fetching ./tiny/home.html into ./.noproxy directly from Tiny
+   Comparing the two files
+   Success: Files are identical.
+2: csapp.c
+   Fetching ./tiny/csapp.c into ./.proxy using the proxy
+   Fetching ./tiny/csapp.c into ./.noproxy directly from Tiny
+   Comparing the two files
+   Success: Files are identical.
+3: tiny.c
+   Fetching ./tiny/tiny.c into ./.proxy using the proxy
+   Fetching ./tiny/tiny.c into ./.noproxy directly from Tiny
+   Comparing the two files
+   Success: Files are identical.
+4: godzilla.jpg
+   Fetching ./tiny/godzilla.jpg into ./.proxy using the proxy
+   Fetching ./tiny/godzilla.jpg into ./.noproxy directly from Tiny
+   Comparing the two files
+   Success: Files are identical.
+5: tiny
+   Fetching ./tiny/tiny into ./.proxy using the proxy
+   Fetching ./tiny/tiny into ./.noproxy directly from Tiny
+   Comparing the two files
+   Success: Files are identical.
+Killing tiny and proxy
+Basic: 40 / 40
+
+*** Concurrency ***
+Starting tiny on port 4073
+Starting proxy on port 29073
+Starting the blocking NOP server on port 4866
+Trying to fetch a file from the blocking nop-server
+Fetching ./tiny/home.html into ./.noproxy directly from Tiny
+Fetching ./tiny/home.html into ./.proxy using the proxy
+Checking whether the proxy fetch succeeded
+Success: Was able to fetch tiny/home.html from the proxy.
+Killing tiny, proxy, and nop-server
+Concurrency: 15 / 15
+
+*** Cache ***
+Starting tiny on port 16702
+Starting proxy on port 10581
+Fetching ./tiny/tiny.c into ./.proxy using the proxy
+Fetching ./tiny/home.html into ./.proxy using the proxy
+Fetching ./tiny/csapp.c into ./.proxy using the proxy
+Killing tiny
+Fetching a cached copy of ./tiny/home.html into ./.noproxy
+Success: Was able to fetch tiny/home.html from the cache.
+Killing proxy
+Cache: 15 / 15
+
+*** Real Pages ***
+Starting proxy on port 10682
+Starting tiny on 31936
+Setup done, running webdriver
+= launching chrome 1797227066.0398407
+no display available. going headless.
+= loading page 1797227066.652365
+url: http://127.0.0.1.nip.io:31936/browser-testbench/index.html
+title: Browser Testbench
+= running test 1797227067.4415407
+= retrieving score 1797227079.896832
+passed tests reported by browser: 10
+so you get 30 score
+Log:
+ 
+= finished 1797227079.9207506
+Killing tiny and proxy
+Real Pages: 30 / 30
+
+totalScore = 100 / 100
+
+{ "scores": {"Basic":40, "Concurrency":15, "Caching":15, "Real Pages":30},"scoreboard": [100, 40, 15, 15, 30]}

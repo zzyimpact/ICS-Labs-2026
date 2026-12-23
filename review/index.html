@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PKU-ICS 2026 Lab Test 闭卷复习总目录</title>
+  <style>
+
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4fa;
+      --border: #dfe5ef;
+      --text: #1b2432;
+      --text-muted: #5a677d;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-dark: #1d4ed8;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --code-bg: #1e2433;
+      --code-text: #e6edf7;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0f1420;
+      --surface: #171e2e;
+      --surface-alt: #1f293d;
+      --border: #2b3750;
+      --text: #e8eef9;
+      --text-muted: #9aa7bd;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-dark: #93c5fd;
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --code-bg: #0b0f19;
+      --code-text: #e2e8f0;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      max-width: 1320px;
+      margin: 0 auto;
+      gap: 28px;
+      padding: 24px 24px 80px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+    .hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+    }
+    .hub-link:hover { filter: brightness(0.95); }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    .toc-group {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 14px 0 6px;
+    }
+    .toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 2px;
+      transition: all 0.15s;
+    }
+    .toc a:hover, .toc a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .score-widget {
+      margin-top: 16px;
+      padding: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+    .score-widget .score-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .progress-bar {
+      height: 7px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s;
+    }
+
+    .lab-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .lab-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .lab-nav a:hover { color: var(--accent); }
+
+    main { min-width: 0; }
+
+    .hero {
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 32px 34px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.94;
+      font-size: 0.98rem;
+      max-width: 820px;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.38rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--surface-alt);
+    }
+    h2 .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    p { margin: 8px 0 12px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--accent-dark);
+    }
+    body.dark code { color: #93c5fd; }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 15px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      margin: 12px 0 16px;
+    }
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .callout {
+      border-radius: 11px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .callout.tip { border-left-color: var(--green); background: var(--green-soft); }
+    .callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+    .callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+    .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); }
+    .callout-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+    .mini-card .k {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .mini-card .v {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 4px 0;
+    }
+    .mini-card .d { font-size: 0.84rem; color: var(--text-muted); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface-alt); font-weight: 700; }
+
+    .diagram-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 16px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .diagram-box svg { max-width: 100%; height: auto; }
+
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 11px;
+      margin-bottom: 18px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn.primary:hover { filter: brightness(1.06); color: #ffffff; }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      transition: border-color 0.2s;
+    }
+    .q-card.correct { border-color: var(--green); }
+    .q-card.wrong { border-color: var(--red); }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .q-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .q-tag.real { background: var(--purple-soft); color: var(--purple); }
+    .q-tag.hot { background: var(--amber-soft); color: var(--amber); }
+
+    .q-stem { font-weight: 650; margin-bottom: 12px; font-size: 0.97rem; }
+    .q-code {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin: 8px 0 12px;
+      white-space: pre;
+    }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1.5px solid transparent;
+      border-radius: 9px;
+      padding: 10px 13px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.91rem;
+      line-height: 1.5;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .opt-btn.selected-correct { background: var(--green-soft); border-color: var(--green); }
+    .opt-btn.selected-correct .opt-letter { background: var(--green); color: #fff; border-color: var(--green); }
+    .opt-btn.selected-wrong { background: var(--red-soft); border-color: var(--red); }
+    .opt-btn.selected-wrong .opt-letter { background: var(--red); color: #fff; border-color: var(--red); }
+    .opt-btn.reveal-correct { border-color: var(--green); background: var(--green-soft); }
+
+    .q-explain {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border-left: 3.5px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .q-explain.show { display: block; }
+    .q-explain strong { color: var(--accent); }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .cheat-box {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px 16px;
+      background: var(--surface-alt);
+    }
+    .cheat-box h4 { margin: 0 0 8px; font-size: 0.95rem; color: var(--accent); }
+    .cheat-box ul { margin: 0; padding-left: 18px; font-size: 0.87rem; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 14px; }
+      .sidebar { position: static; max-height: none; }
+      .grid-2, .grid-3, .grid-4, .cheat-grid { grid-template-columns: 1fr; }
+    }
+
+    .hub-wrap { max-width: 1180px; margin: 0 auto; padding: 28px 22px 80px; }
+    .hub-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+    .lab-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      text-decoration: none; color: var(--text);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow);
+      transition: transform 0.16s, border-color 0.16s;
+    }
+    .lab-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .lab-card .tag-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .lab-pill {
+      font-size: 0.76rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; color: #fff;
+    }
+    .pts-pill {
+      font-size: 0.78rem; font-weight: 700; color: var(--text-muted);
+      background: var(--surface-alt); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);
+    }
+    .lab-card h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .lab-card p { margin: 0 0 14px; font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+    .lab-card .foot { font-size: 0.83rem; font-weight: 700; color: var(--accent); }
+    @media (max-width: 960px) { .cards-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="hub-wrap">
+    <div class="hub-top">
+      <div style="font-weight:800; color:var(--accent); font-size:1.05rem;">PKU-ICS 2026 · 闭卷 Lab Test 复习中枢</div>
+      <button class="theme-btn" id="themeToggle" type="button">深色模式</button>
+    </div>
+
+    <header class="hero" style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0ea5e9 100%);">
+      <div class="hero-badges">
+        <span class="badge">全部 8 个 Lab 满分 100/100</span>
+        <span class="badge">50 道选择题 · 满分 100 分</span>
+        <span class="badge">零代码阅读门槛</span>
+        <span class="badge">含 2025 全真题 + 2026 模拟题库</span>
+      </div>
+      <h1>PKU-ICS Lab Test 闭卷一站式复习中心（L0 ~ L8）</h1>
+      <p>
+        专为<strong>闭卷、不看代码、高效提分</strong>打造：每份 HTML 独立可离线打开，内含<strong>“一句话+一图看懂 Lab 做了什么”</strong>、<strong>2026 Writeup 高频考点</strong>、<strong>2025 原题交互刷题</strong>、<strong>高仿真模拟题</strong>与<strong>考前 3 分钟极速记忆卡</strong>！
+      </p>
+    </header>
+
+    <section class="card">
+      <h2><span class="sec-num">★</span>考情速览与最优复习顺序（按性价比排序）</h2>
+      <div class="grid-3">
+        <div class="mini-card">
+          <div class="k">第一梯队 · 极速拿满 40 分</div>
+          <div class="v">L0 + L5 + L7</div>
+          <div class="d"><strong>L0 独占 20 分！</strong>L5(CacheLab) 和 L7(MallocLab) 几乎全考 writeup 概念与数字，半小时可稳拿 38~40 分！</div>
+        </div>
+        <div class="mini-card">
+          <div class="k">第二梯队 · 原理记忆 30 分</div>
+          <div class="v">L6 + L8 + L3</div>
+          <div class="d">ShellLab 信号/waitpid/sigsuspend、ProxyLab HTTP/并发/缓存 + 网络基础、AttackLab 防线/栈帧，规律极强！</div>
+        </div>
+        <div class="mini-card">
+          <div class="k">第三梯队 · 现场推演 30 分</div>
+          <div class="v">L1 + L2 + L4</div>
+          <div class="d">DataLab 位运算/浮点填空、BombLab 读反汇编算输入、ArchLab 流水线/iopq/关键路径，掌握口诀就能现场推出！</div>
+        </div>
+      </div>
+      <div class="callout warn">
+        <div class="callout-title">⚠️ 2025 vs 2026 三大变化提醒</div>
+        <p style="margin-bottom:0;">
+          ① <strong>L1 DataLab</strong>：2026 年 16 道题已更换（如 <code>satSub / grayToBinary / float_twice / float_f2i / float_negpwr2 / float_greater</code>），L1 讲义已全部覆盖！<br>
+          ② <strong>L4 ArchLab</strong>：2026 年由 Rust HCL-rs 改为纯 <code>.hcl</code> 与预编译 <code>./bin/ysim</code>，流水线与 <code>c = cpe + 2*ac</code> 核心原理完全一致。<br>
+          ③ <strong>L8 ProxyLab</strong>：2025 年考网络基础，<strong>今年按同时考查 ProxyLab 本身规范（HTTP/1.0、并发、缓存、健壮性、工具链）+ 网络基础双保险准备</strong>！
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="sec-num">9</span>选择模块开始复习与刷题（共 9 份交互式 HTML）</h2>
+      <div class="cards-grid">
+        <a class="lab-card" href="lab0-linux-toolchain.html">
+          <div>
+            <div class="tag-row"><span class="lab-pill" style="background:#047857;">L0 工具链</span><span class="pts-pill">20 分（10题）</span></div>
+            <h3>Linux CLI、SSH/SCP、Makefile 与 Binutils</h3>
+            <p>ls/cd/chmod/rm/tar/grep、公私钥存放、scp -P 大写端口、Makefile 首规则与 %.o:%.c、gcc -c + objdump -d、ldd/nm/readelf/strings。</p>
+          </div>
+          <div class="foot">进入复习（10 真题 + 8 模拟）→</div>
+        </a>
+
+        <a class="lab-card" href="lab1-datalab.html">
+          <div>
+            <div class="tag-row"><span class="lab-pill" style="background:#7c3aed;">L1 DataLab</span><span class="pts-pill">10 分（5题）</span></div>
+            <h3>位运算套路、补码溢出与 IEEE 754 浮点</h3>
+            <p>6 大位掩码恒等式、IEEE 754 规格化/非规格化/偶舍入、2026 全部 16 题思想速览、dlc/bddcheck/btest/fshow 工具规则。</p>
+          </div>
+          <div class="foot">进入复习（5 真题 + 8 模拟）→</div>
+        </a>
+
+        <a class="lab-card" href="lab2-bomblab.html">
+          <div>
+            <div class="tag-row"><span class="lab-pill" style="background:#dc2626;">L2 BombLab</span><span class="pts-pill">10 分（5题）</span></div>
+            <h3>GDB 断点原理、命令速查与反汇编口诀</h3>
+            <p>INT3(0xCC) 断点底层机制、p vs x、ni vs si、AT&amp;T cmp 方向、LEA 算术、无符号 ja 与 PIE 跳转表速算、6 关全景图。</p>
+          </div>
+          <div class="foot">进入复习（5 真题 + 8 模拟）→</div>
+        </a>
+
+        <a class="lab-card" href="lab3-attacklab.html">
+          <div>
+            <div class="tag-row"><span class="lab-pill" style="background:#d97706;">L3 AttackLab</span><span class="pts-pill">10 分（5题）</span></div>
+            <h3>缓冲区溢出、CI/ROP 与金丝雀绕过</h3>
+            <p>ctarget/rtarget/starget 三层防线（ASLR/NX/Canary）、getbuf 栈帧计算、16B 对齐、hexmatch 9 字节、hex2raw 与 Gadget Farm。</p>
+          </div>
+          <div class="foot">进入复习（5 真题 + 8 模拟）→</div>
+        </a>
+
+        <a class="lab-card" href="lab4-archlab.html">
+          <div>
+            <div class="tag-row"><span class="lab-pill" style="background:#0f766e;">L4 ArchLab</span><span class="pts-pill">10 分（5题）</span></div>
+            <h3>Y86-64、iopq、流水线演化与关键路径 ac</h3>
+            <p>2026 .hcl 工具链、SEQ 扩展 iopq、pipe_s2→pipe_std 演化表、消除 Load/Use 冒险、c = cpe + 2·ac 与移走 reg_cc 降 ac 绝招。</p>
+          </div>
+          <div class="foot">进入复习（5 真题 + 8 模拟）→</div>
+        </a>
+
+        <a class="lab-card" href="lab5-cachelab.html">
+          <div>
+            <div class="tag-row"><span class="lab-pill" style="background:#0284c7;">L5 CacheLab</span><span class="pts-pill">10 分（5题）</span></div>
+            <h3>Cache 地址切分、Valgrind Trace 与分块转置</h3>
+            <p>(s,E,b) 位切分、I/L/S/M 处理与 getopt、LRU 替换、1KB 直接映射缓存分块与对角线冲突、12 个 int 变量上限与满分线。</p>
+          </div>
+          <div class="foot">进入复习（5 真题 + 8 模拟）→</div>
+        </a>
+
+        <a class="lab-card" href="lab6-shelllab.html">
+          <div>
+            <div class="tag-row"><span class="lab-pill" style="background:#15803d;">L6 ShellLab</span><span class="pts-pill">10 分（5题）</span></div>
+            <h3>进程组、信号防竞态、waitpid 与 sigsuspend</h3>
+            <p>tsh vs 真实 shell(tcsetpgrp)、6 个内建命令（kill 发 SIGTERM / nohup）、读写 job_list 必屏蔽信号、WIF* 四宏与原子等待。</p>
+          </div>
+          <div class="foot">进入复习（5 真题 + 8 模拟）→</div>
+        </a>
+
+        <a class="lab-card" href="lab7-malloclab.html">
+          <div>
+            <div class="tag-row"><span class="lab-pill" style="background:#be185d;">L7 MallocLab</span><span class="pts-pill">10 分（5题）</span></div>
+            <h3>动态分配器规范、空闲链表与 2^32 优化</h3>
+            <p>8 字节对齐坑、mem_sbrk 规则、free(NULL)/realloc/calloc 语义、4B 偏移量压缩、边界标记与去脚部、利用率/吞吐量权衡与 mm_checkheap。</p>
+          </div>
+          <div class="foot">进入复习（5 真题 + 8 模拟）→</div>
+        </a>
+
+        <a class="lab-card" href="lab8-proxylab.html">
+          <div>
+            <div class="tag-row"><span class="lab-pill" style="background:#2563eb;">L8 ProxyLab</span><span class="pts-pill">10 分（5题）</span></div>
+            <h3>HTTP/1.0 代理、并发缓存与网络基础双覆盖</h3>
+            <p>HTTP 改写与请求头、Pthreads 分离与防 fd 竞争、1MiB/100KiB 缓存与读者-写者锁、SIGPIPE/EPIPE 健壮性 + 2025 网络真题。</p>
+          </div>
+          <div class="foot">进入复习（5 真题 + 15 模拟）→</div>
+        </a>
+      </div>
+    </section>
+  </div>
+  <script>
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "浅色模式" : "深色模式";
+    });
+  </script>
+</body>
+</html>
